@@ -32,10 +32,11 @@ describe('E-Office Safe Spacing & Word Protection (วิจัยและพ�
     // ข้อ 2: MSO Letter Spacing Redundancy
     assert.ok(editorHtml.includes('mso-letter-spacing'), 'exportHtml ต้องใส่ mso-letter-spacing');
 
-    // ข้อ 3: Auto Word Joiner สำหรับคำราชการสำคัญ
+    // ข้อ 3: Auto Word Joiner สำหรับคำราชการสำคัญ และแผงช่องไฟแบบกระทัดรัดล็อกซ้ายตอนเปิด
     assert.ok(editorHtml.includes('AUTO_JOIN_WORDS'), 'ต้องมี AUTO_JOIN_WORDS');
     assert.ok(editorHtml.includes('toJoinedWord'), 'ต้องมีฟังก์ชัน toJoinedWord');
-    assert.ok(editorHtml.includes('id="lsLockWords"'), 'ต้องมีปุ่มล็อกคำราชการในแผงช่องไฟ');
+    assert.ok(!editorHtml.includes('id="lsLockWords"'), 'ต้องลบปุ่ม #lsLockWords ออกแล้ว');
+    assert.ok(!editorHtml.includes('id="lsAi"'), 'ต้องลบปุ่ม #lsAi ออกแล้ว');
     assert.ok(toolsJs.includes('ลงวันที่'), 'NOBREAK_DEFAULT ใน eoffice-tools.js ต้องมีคำว่า ลงวันที่');
     assert.ok(toolsJs.includes('ข้อหารือ'), 'NOBREAK_DEFAULT ใน eoffice-tools.js ต้องมีคำว่า ข้อหารือ');
     assert.ok(toolsJs.includes('คำปรึกษา'), 'NOBREAK_DEFAULT ใน eoffice-tools.js ต้องมีคำว่า คำปรึกษา');
@@ -177,24 +178,25 @@ describe('E-Office Safe Spacing & Word Protection (วิจัยและพ�
       assert.ok(resC.hasActiveAttr, 'ปุ่ม 15.85 pt ต้องมี aria-checked="true"');
       assert.ok(resC.has1585Exported, 'exportHtml ต้องคงค่า font-size 15.85pt ไว้');
 
-      // Test Case D: ทดสอบปุ่มล็อกคำราชการในแผงช่องไฟ
+      // Test Case D: ตรวจสอบว่าแผงช่องไฟล็อกซ้ายตอนเปิดและลบปุ่มที่สั่งเอาออกเรียบร้อย
       const testD = await send('Runtime.evaluate', {
         expression: `(() => {
-          const q = window.eofficeEditor.quill;
-          q.setText('ออกคำสั่งลงวันที่ ๗ กุมภาพันธ์\\n');
-          q.setSelection(0, 30);
-
-          const btnLock = document.querySelector('#lsLockWords');
-          if (btnLock) btnLock.click();
-
-          const textAfter = q.getText();
-          const hasWJ = textAfter.includes('\\u2060');
-          return JSON.stringify({ hasWJ, textAfter });
+          const panel = document.querySelector('#m-charspace');
+          const docked = document.body.classList.contains('ls-docked');
+          const left = panel ? panel.style.left : '';
+          const hasLock = Boolean(document.querySelector('#lsLockWords'));
+          const hasAi = Boolean(document.querySelector('#lsAi'));
+          const hasShowLsNum = Boolean(document.querySelector('#m-charspace [data-val="showLsNum"]'));
+          return JSON.stringify({ docked, left, hasLock, hasAi, hasShowLsNum });
         })()`,
         returnByValue: true
       });
       const resD = JSON.parse(testD.value);
-      assert.ok(resD.hasWJ, 'การกดปุ่ม #lsLockWords ต้องฝัง Word Joiner ลงในข้อความจริงของ Quill');
+      assert.ok(resD.docked, 'เมื่อเปิดแผงช่องไฟต้อง fix ด้านซ้าย (ls-docked)');
+      assert.equal(resD.left, '12px', 'แผงช่องไฟต้องอยู่ชิดซ้าย 12px');
+      assert.equal(resD.hasLock, false, 'ต้องไม่มีปุ่ม #lsLockWords');
+      assert.equal(resD.hasAi, false, 'ต้องไม่มีปุ่ม #lsAi');
+      assert.equal(resD.hasShowLsNum, false, 'ต้องไม่มีตัวเลือกแสดงช่องไฟบนกระดาษ');
 
       ws.close();
     } finally {
