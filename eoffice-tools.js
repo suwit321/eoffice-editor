@@ -576,26 +576,45 @@
       gray: { label: 'เทาลดแสง', paper: '#eceae6', ink: '#222222', page: '#d7d5d0' },
       night: { label: 'กลางคืน', paper: '#23272e', ink: '#e3e3e3', page: '#16191d' },
     };
+    const CHROME_LIGHT = {
+      panel: '#ffffff', line: '#dcdfe4', 'line-strong': '#b9bec6',
+      ink: '#1f2328', muted: '#5f6b7a', icon: '#454545',
+      hover: '#e9edf2', press: '#dfe6ef', 'press-line': '#aeb8c5',
+      ruler: '#d6d6d6', 'ruler-scale': '#f1f1f1', 'ruler-ink': '#5a5a5a',
+    };
+    const CHROME_NIGHT = {
+      panel: '#1c2026', line: '#2e3440', 'line-strong': '#434c5e',
+      ink: '#e6edf3', muted: '#94a3b8', icon: '#cbd5e1',
+      hover: '#272d37', press: '#2f394a', 'press-line': '#52627a',
+      ruler: '#252a33', 'ruler-scale': '#1c2026', 'ruler-ink': '#94a3b8',
+    };
     function applyTheme(key, warmth) {
       const t = THEMES[key] || THEMES.white;
+      const isNight = key === 'night';
+      const chrome = isNight ? CHROME_NIGHT : CHROME_LIGHT;
       const root = document.documentElement.style;
+      root.setProperty('color-scheme', isNight ? 'dark' : 'light');
+      for (const [k, v] of Object.entries(chrome)) root.setProperty(`--${k}`, v);
       root.setProperty('--paper', t.paper);
       root.setProperty('--paper-ink', t.ink);
       root.setProperty('--page', t.page);
-      $('.editor-box').style.filter = warmth > 0 ? `sepia(${warmth}%)` : '';
+      document.body.classList.toggle('theme-night', isNight);
+      const edBox = $('.editor-box');
+      if (edBox) edBox.style.filter = warmth > 0 ? `sepia(${warmth}%)` : '';
       for (const b of $$('.tt-theme')) b.setAttribute('aria-checked', String(b.dataset.theme === key));
     }
 
     // ================= แผงเครื่องมือ =================
     const css = document.createElement('style');
     css.textContent = `
-.tools{position:fixed;top:0;right:0;bottom:0;z-index:30;width:360px;max-width:100vw;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(20,30,50,.12);font-size:13px}
+.tools{position:fixed;top:0;right:0;bottom:0;z-index:30;width:360px;max-width:100vw;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(20,30,50,.12);font-size:13px;transition:background .18s,color .18s,border-color .18s}
 .tools[hidden]{display:none}
 body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-right:360px}
 @media (max-width:1100px){body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-right:0}}
 .tools-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
 .tools-head h2{margin:0;font-size:15px}
-.tools-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px}
+.tools-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:5px;transition:background .12s,color .12s}
+.tools-x:hover{background:var(--hover);color:var(--ink)}
 .tools-nav{display:flex;flex-direction:column;background:#f8fafc;border-bottom:1px solid var(--line)}
 .tools-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px;background:#edf2f7;border-bottom:1px solid var(--line)}
 .tgroup-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#4b5563;font:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all .12s}
@@ -640,17 +659,25 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .cloud-user .cloud-name{flex:1;min-width:0;overflow:hidden}
 .cloud-user .cloud-name strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cloud-user .cloud-name small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-folder-box{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cloud-folder-box a{color:#0369a1;font-weight:600;text-decoration:none}
+.cloud-folder-box a:hover{text-decoration:underline}
+.cloud-guide-box{margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:11.5px;line-height:1.55;color:#334155}
+.cloud-guide-box strong{color:#0f172a}
+.cloud-guide-box a{color:#2563eb}
+.cloud-guide-box code{background:#e2e8f0;padding:2px 6px;border-radius:4px;font-weight:600;display:inline-block;margin-top:2px}
 .cloud-login-btn{width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dadce0;border-radius:8px;background:#fff;cursor:pointer;font:500 13px/1 inherit;color:#3c4043;transition:all .15s}
 .cloud-login-btn:hover{background:#f7f8f8;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .cloud-login-btn svg{width:18px;height:18px;flex:none}
-.cloud-status{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;font-size:12px;margin:6px 0}
+.cloud-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:7px 10px;border-radius:7px;font-size:12px;margin:6px 0}
 .cloud-status.saving{background:#fef3c7;color:#92400e}
 .cloud-status.saved{background:#d1fae5;color:#065f46}
 .cloud-status.error{background:#fee2e2;color:#991b1b}
 .cloud-status.synced{background:#dbeafe;color:#1e40af}
+.cloud-status .tbtn{height:26px;padding:0 8px;font-size:11.5px}
 .cloud-doc-list{list-style:none;margin:8px 0 0;padding:0}
-.cloud-doc-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:background .12s,border-color .12s}
-.cloud-doc-list li:hover{background:var(--hover);border-color:var(--line-strong)}
+.cloud-doc-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.cloud-doc-list li:hover{background:var(--hover);border-color:var(--line-strong);box-shadow:0 1px 4px rgba(15,23,42,.06)}
 .cloud-doc-list li.current{border-color:var(--accent);background:#eff6ff}
 .cloud-doc-list .doc-name{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cloud-doc-list .doc-time{color:var(--muted);font-size:11px;flex:none;white-space:nowrap}
@@ -660,11 +687,11 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .cloud-doc-list .doc-shared{font-size:10px;padding:1px 6px;border-radius:4px;background:#dbeafe;color:#1e40af;font-weight:600;flex:none}
 
 /* Collapsible folds styling (ย่อส่วนที่ไม่จำเป็นลงเพื่อประหยัดพื้นที่) */
-.tools-fold{margin:10px 0;border:1px solid var(--line);border-radius:7px;background:#fafbfc;overflow:hidden;transition:border-color .15s}
+.tools-fold{margin:10px 0;border:1px solid var(--line);border-radius:8px;background:#fafbfc;overflow:hidden;transition:border-color .15s,box-shadow .15s,background .15s}
 .tools-fold:hover{border-color:var(--line-strong)}
-.tools-fold[open]{background:#fff;border-color:var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.tools-fold summary{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:12.5px;font-weight:600;color:#374151;cursor:pointer;user-select:none;background:#f3f4f6;border-radius:6px;transition:background .12s}
-.tools-fold[open] summary{background:#f8fafc;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+.tools-fold[open]{background:#fff;border-color:var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.tools-fold summary{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:12.5px;font-weight:600;color:#374151;cursor:pointer;user-select:none;background:#f3f4f6;border-radius:7px;transition:background .12s,color .12s}
+.tools-fold[open] summary{background:#f8fafc;border-bottom:1px solid var(--line);border-radius:7px 7px 0 0}
 .tools-fold summary:hover{background:#e5e7eb}
 .tools-fold .fold-body{padding:10px}
 .tools-fold summary::-webkit-details-marker{display:none}
@@ -677,29 +704,33 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .tools h3:first-child{margin-top:0}
 .tools p.hint{margin:4px 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
 .tools .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.tools .tbtn{height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;font:inherit}
-.tools .tbtn:hover{background:var(--hover)}
+.tools .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;transition:background .12s,border-color .12s,box-shadow .12s,color .12s}
+.tools .tbtn:hover:not(:disabled){background:var(--hover);border-color:var(--press-line)}
 .tools .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools .tbtn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
 .tools .tbtn:disabled{opacity:.5;cursor:default}
-.tools input[type=text],.tools input[type=password],.tools select{height:30px;border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;font:inherit;background:#fff;min-width:0}
+.tools input[type=text],.tools input[type=password],.tools input[type=search],.tools select{height:30px;border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;font:inherit;background:#fff;color:var(--ink);min-width:0;transition:border-color .15s,box-shadow .15s}
+.tools input[type=text]:focus,.tools input[type=password]:focus,.tools input[type=search]:focus,.tools select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(27,95,180,.15);outline:none}
 .tools input.grow{flex:1}
 .tools label.inline{display:inline-flex;align-items:center;gap:5px}
-.tools .out{margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#f8f9fb;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.tt-theme{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin:3px 0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font:inherit;text-align:left}
+.tools .out{margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#f8f9fb;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.tt-theme{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin:3px 0;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;text-align:left;transition:background .12s,border-color .12s}
+.tt-theme:hover{background:var(--hover);border-color:var(--line-strong)}
 .tt-theme[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .tt-theme i{width:34px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.15);flex:none}
 .find-list{list-style:none;margin:8px 0 0;padding:0}
-.find-list li{padding:7px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.find-list li{padding:7px 8px;border:1px solid var(--line);border-radius:7px;margin-bottom:6px;transition:border-color .12s,background .12s}
 .find-list .k{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;background:#eef2f7;color:#34506f;margin-right:4px}
 .find-list .w{color:#b42318;text-decoration:line-through;white-space:pre}
 .find-list .s{color:#1e6b2d;font-weight:600;white-space:pre}
 .find-list .n{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .find-list .acts{display:flex;gap:6px;margin-top:5px}
-.find-list .acts button{height:24px;padding:0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;cursor:pointer;font:inherit;font-size:12px}
-.warnbox{padding:8px 10px;border:1px solid #ead18e;border-radius:6px;background:#fff7df;color:#5f4a12;font-size:12px;line-height:1.55}
+.find-list .acts button{height:24px;padding:0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;cursor:pointer;font:inherit;font-size:12px;transition:background .12s,border-color .12s}
+.find-list .acts button:hover{background:var(--hover);border-color:var(--press-line)}
+.warnbox{padding:8px 10px;border:1px solid #ead18e;border-radius:7px;background:#fff7df;color:#5f4a12;font-size:12px;line-height:1.55}
 .symbols{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
-.symbols button{height:32px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;font:16px "TH SarabunPSK","TH Sarabun New",Tahoma,sans-serif}
-.symbols button:hover{background:var(--hover)}
+.symbols button{height:32px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;font:16px "TH SarabunPSK","TH Sarabun New",Tahoma,sans-serif;transition:background .12s,border-color .12s}
+.symbols button:hover{background:var(--hover);border-color:var(--line-strong)}
 .au-opts{display:grid;gap:5px;margin:6px 0 10px}
 .au-opts label{display:block;line-height:1.45;font-size:12.5px;cursor:pointer}
 .au-opts label.sub{margin-left:22px;color:var(--muted);font-size:12px}
@@ -714,7 +745,7 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .au-cnt.zero{background:#f1f5f9;color:#94a3b8}
 .au-ex{display:block;margin:2px 0 0 34px;color:var(--muted);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .steps{margin:4px 0 8px;padding-left:20px;color:var(--muted);font-size:12px;line-height:1.7}
-.paste-box{min-height:44px;margin:6px 0;padding:8px 10px;border:2px dashed var(--line-strong);border-radius:8px;background:#fafbfc;color:var(--ink);overflow:hidden;max-height:60px;outline:none;font-size:12px}
+.paste-box{min-height:44px;margin:6px 0;padding:8px 10px;border:2px dashed var(--line-strong);border-radius:8px;background:#fafbfc;color:var(--ink);overflow:hidden;max-height:60px;outline:none;font-size:12px;transition:border-color .15s,background .15s}
 .paste-box:empty::before{content:attr(data-placeholder);color:#9aa3ad}
 .paste-box:focus{border-color:var(--accent);background:#fff}
 .paste-frame{display:block;width:100%;height:320px;margin-top:8px;border:1px solid var(--line-strong);border-radius:6px;background:#fff}
@@ -729,12 +760,12 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .head-acts .tbtn{height:28px;padding:0 8px;font-size:12px}
 .preset-list,.phrase-list{list-style:none;margin:0;padding:0}
 .preset-list li,.phrase-list li{display:flex;gap:4px;margin-bottom:5px}
-.preset,.phrase{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.preset,.phrase{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .12s,border-color .12s}
 .preset:hover,.phrase:hover{background:var(--hover);border-color:var(--line-strong)}
 .preset strong{display:block;font-size:13px}
 .preset small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .phrase{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.preset-list .del,.phrase-list .del{width:28px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;font-size:15px}
+.preset-list .del,.phrase-list .del{width:28px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;font-size:15px;transition:color .12s,border-color .12s,background .12s}
 .preset-list .del:hover,.phrase-list .del:hover{color:#b42318;border-color:#e3b1ab}
 .calc{position:fixed;top:90px;right:380px;z-index:40;width:250px;padding:0 10px 10px;background:#fff;border:1px solid #c5cad3;border-radius:10px;box-shadow:0 10px 28px rgba(20,30,50,.22);font-size:13px}
 .calc[hidden]{display:none}
@@ -782,6 +813,109 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .btn-img-del:hover{background:#b91c1c}
 body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{margin-left:300px}
 @media (max-width:1100px){body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{margin-left:0}}
+
+/* Full Night Mode (กลางคืน) for Tools, Calc, Scratchpad */
+body.theme-night .tools{background:var(--panel);color:var(--ink);border-left-color:var(--line);box-shadow:-4px 0 22px rgba(0,0,0,.45)}
+body.theme-night .tools-nav{background:#171a20;border-bottom-color:var(--line)}
+body.theme-night .tools-groups{background:#14171c;border-bottom-color:var(--line)}
+body.theme-night .tgroup-btn{background:#222730;border-color:var(--line-strong);color:#cbd5e1}
+body.theme-night .tgroup-btn:hover{background:#2b323e;color:#f8fafc;border-color:#5b677c}
+body.theme-night .tgroup-btn[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+body.theme-night .tools-subtabs{background:var(--panel);border-bottom-color:var(--line)}
+body.theme-night .tools-tabs button,body.theme-night .tsub-btn{color:#94a3b8}
+body.theme-night .tools-tabs button:hover,body.theme-night .tsub-btn:hover{background:rgba(255,255,255,.06);color:var(--tab-color,#f1f5f9)}
+body.theme-night .tsub-btn[aria-selected="true"] .tab-dot{box-shadow:0 0 0 2px rgba(28,32,38,.9)}
+body.theme-night .tsub-btn[data-tab="num"]{--tab-color:#60a5fa;--tab-bg:#172554;--tab-bd:#1e40af}
+body.theme-night .tsub-btn[data-tab="find"]{--tab-color:#22d3ee;--tab-bg:#083344;--tab-bd:#155e75}
+body.theme-night .tsub-btn[data-tab="phrase"]{--tab-color:#fbbf24;--tab-bg:#451a03;--tab-bd:#92400e}
+body.theme-night .tsub-btn[data-tab="nobreak"]{--tab-color:#a78bfa;--tab-bg:#2e1065;--tab-bd:#5b21b6}
+body.theme-night .tsub-btn[data-tab="layout"]{--tab-color:#34d399;--tab-bg:#064e3b;--tab-bd:#065f46}
+body.theme-night .tsub-btn[data-tab="style"]{--tab-color:#818cf8;--tab-bg:#1e1b4b;--tab-bd:#3730a3}
+body.theme-night .tsub-btn[data-tab="theme"]{--tab-color:#fb7185;--tab-bg:#4c0519;--tab-bd:#881337}
+body.theme-night .tsub-btn[data-tab="auto"]{--tab-color:#fb923c;--tab-bg:#431407;--tab-bd:#9a3412}
+body.theme-night .tsub-btn[data-tab="check"]{--tab-color:#f87171;--tab-bg:#450a0a;--tab-bd:#991b1b}
+body.theme-night .tsub-btn[data-tab="ai"]{--tab-color:#c084fc;--tab-bg:#3b0764;--tab-bd:#6b21a8}
+body.theme-night .tsub-btn[data-tab="file"]{--tab-color:#cbd5e1;--tab-bg:#1e293b;--tab-bd:#475569}
+body.theme-night .tsub-btn[data-tab="paste"]{--tab-color:#2dd4bf;--tab-bg:#042f2e;--tab-bd:#115e59}
+body.theme-night .tsub-btn[data-tab="cloud"]{--tab-color:#60a5fa;--tab-bg:#172554;--tab-bd:#1e40af}
+body.theme-night .tools-fold{background:#171b22;border-color:var(--line)}
+body.theme-night .tools-fold[open]{background:var(--panel);border-color:var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+body.theme-night .tools-fold summary{background:#232832;color:#e2e8f0}
+body.theme-night .tools-fold[open] summary{background:#232832;border-bottom-color:var(--line)}
+body.theme-night .tools-fold summary:hover{background:#2b323e}
+body.theme-night .tools .tbtn,body.theme-night .calc .tbtn,body.theme-night .scratch .tbtn,body.theme-night .au-shield-card .tbtn{background:#252b36;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .tools .tbtn:hover:not(:disabled),body.theme-night .calc .tbtn:hover:not(:disabled),body.theme-night .scratch .tbtn:hover:not(:disabled){background:#2f3746;border-color:#5b677c}
+body.theme-night .tools .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+body.theme-night .tools .tbtn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+body.theme-night .tools input[type=text],body.theme-night .tools input[type=password],body.theme-night .tools input[type=search],body.theme-night .tools select,body.theme-night .calc-in{background:#14171c;color:var(--ink);border-color:var(--line-strong)}
+body.theme-night .tools .out{background:#161a20;border-color:var(--line);color:var(--ink)}
+body.theme-night .find-list li{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .find-list .k{background:#2d3748;color:#93c5fd}
+body.theme-night .find-list .w{color:#fca5a5}
+body.theme-night .find-list .s{color:#86efac}
+body.theme-night .find-list .acts button{background:#28303d;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .find-list .acts button:hover{background:#333d4e;border-color:#64748b}
+body.theme-night .preset,body.theme-night .phrase{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .preset:hover,body.theme-night .phrase:hover{background:#2a313e;border-color:var(--line-strong)}
+body.theme-night .preset-list .del,body.theme-night .phrase-list .del{background:#212630;border-color:var(--line);color:var(--muted)}
+body.theme-night .preset-list .del:hover,body.theme-night .phrase-list .del:hover{color:#fca5a5;border-color:#991b1b;background:#3b181c}
+body.theme-night .tt-theme{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .tt-theme:hover{background:#2a313e;border-color:var(--line-strong)}
+body.theme-night .tt-theme i{border-color:rgba(255,255,255,.2)}
+body.theme-night .symbols button{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .symbols button:hover{background:#2d3544;border-color:var(--line-strong)}
+body.theme-night .tools .chip{background:#212630;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .tools .chip[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+body.theme-night .calc{background:var(--panel);border-color:var(--line-strong);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+body.theme-night .calc-out{color:#60a5fa}
+body.theme-night .calc-out.err{color:#fca5a5}
+body.theme-night .calc-keys button{background:#252b36;border-color:var(--line);color:var(--ink)}
+body.theme-night .calc-keys button:hover{background:#303847}
+body.theme-night .calc-keys .op{background:#1e2d47;color:#93c5fd}
+body.theme-night .calc-keys .fn{background:#3a1d20;color:#fca5a5}
+body.theme-night .scratch{background:#1a1e24;border-right-color:var(--line);color:var(--ink);box-shadow:4px 0 22px rgba(0,0,0,.45)}
+body.theme-night .scratch .tools-head{background:#232832;border-bottom-color:var(--line)}
+body.theme-night .note{background:#212630;border-color:#3a4252}
+body.theme-night .note.drag-over{background:#172554!important}
+body.theme-night .note-head{border-bottom-color:#303746;color:#cbd5e1}
+body.theme-night .note-head button{background:#2a313f;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .note-head button:hover{background:#364052;border-color:#64748b;color:#fff}
+body.theme-night .note-head button.btn-note-del:hover{background:#450a0a;border-color:#991b1b;color:#fca5a5}
+body.theme-night .note textarea{background:repeating-linear-gradient(#212630 0 23px,#2c3340 23px 24px);color:var(--ink)}
+body.theme-night .note-images{border-top-color:#3a4252;background:#1a1e26}
+body.theme-night .note-img-wrap{border-color:#475569;background:#14171c}
+body.theme-night .cloud-user{background:#212630;border-color:var(--line)}
+body.theme-night .cloud-user img{border-color:#475569}
+body.theme-night .cloud-folder-box{background:#052e16;border-color:#166534;color:#bbf7d0}
+body.theme-night .cloud-folder-box a{color:#38bdf8}
+body.theme-night .cloud-guide-box{background:#161a20;border-color:var(--line);color:#cbd5e1}
+body.theme-night .cloud-guide-box strong{color:#f1f5f9}
+body.theme-night .cloud-guide-box a{color:#60a5fa}
+body.theme-night .cloud-guide-box code{background:#252b36;color:#e2e8f0}
+body.theme-night .cloud-login-btn{background:#252b36;border-color:var(--line-strong);color:#e2e8f0}
+body.theme-night .cloud-login-btn:hover{background:#2f3746}
+body.theme-night .cloud-status.saving{background:#422006;color:#fcd34d}
+body.theme-night .cloud-status.saved{background:#064e3b;color:#6ee7b7}
+body.theme-night .cloud-status.error{background:#450a0a;color:#fca5a5}
+body.theme-night .cloud-status.synced{background:#172554;color:#93c5fd}
+body.theme-night .cloud-doc-list li{background:#212630;border-color:var(--line)}
+body.theme-night .cloud-doc-list li:hover{background:#2a313e;border-color:var(--line-strong);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+body.theme-night .cloud-doc-list li.current{background:#172554;border-color:#3b82f6}
+body.theme-night .cloud-doc-list .doc-acts button{background:#28303d;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .cloud-doc-list .doc-acts button:hover{background:#364052}
+body.theme-night .cloud-doc-list .doc-shared{background:#1e3a8a;color:#bfdbfe}
+body.theme-night .paste-box{background:#14171c;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .paste-box:focus{background:#191d24;border-color:var(--accent)}
+body.theme-night .paste-box:empty::before{color:#64748b}
+body.theme-night .pt-ok{background:#064e3b;color:#6ee7b7}
+body.theme-night .pt-changed{background:#451a03;color:#fcd34d}
+body.theme-night .pt-lost{background:#450a0a;color:#fca5a5}
+body.theme-night .pt-missing{background:#1e293b;color:#94a3b8}
+body.theme-night .warnbox{background:#35290d;border-color:#7c5c1a;color:#fde68a}
+body.theme-night .au-shield-card{background:var(--panel);color:var(--ink);border:1px solid var(--line-strong)}
+body.theme-night .au-cnt{background:#064e3b;color:#6ee7b7}
+body.theme-night .au-cnt.zero{background:#1e293b;color:#64748b}
+body.theme-night .au-tag{background:#431407;color:#fdba74}
 @media print{.tools,.calc,.scratch{display:none!important}}
 `;
     document.head.append(css);
@@ -890,9 +1024,9 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     </div>
 
     <!-- แถบแสดงโฟลเดอร์เฉพาะใน Google Drive -->
-    <div id="cloudFolderBox" hidden style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:8px 10px;margin:8px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between">
+    <div id="cloudFolderBox" class="cloud-folder-box" hidden>
       <span>📁 โฟลเดอร์: <b id="cloudFolderName">E-Office Documents</b></span>
-      <a id="cloudFolderLink" href="https://drive.google.com" target="_blank" rel="noopener" style="color:#0369a1;font-weight:600;text-decoration:none">เปิดใน Drive ↗</a>
+      <a id="cloudFolderLink" href="https://drive.google.com" target="_blank" rel="noopener">เปิดใน Drive ↗</a>
     </div>
 
     <div id="cloudStatusMsg" class="cloud-status synced" hidden></div>
@@ -929,14 +1063,14 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
           <button type="button" class="tbtn" id="btnClearGdriveClient">ล้างค่า</button>
         </div>
         <p class="hint" id="cloudCfgStatus"></p>
-        <div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:11.5px;line-height:1.55;color:#334155">
-          <strong style="color:#0f172a">วิธีรับ Client ID ฟรี (ใช้โปรเจกต์เดิมได้ทันที ไม่ติด Limit):</strong>
+        <div class="cloud-guide-box">
+          <strong>วิธีรับ Client ID ฟรี (ใช้โปรเจกต์เดิมได้ทันที ไม่ติด Limit):</strong>
           <ol style="margin:4px 0 0;padding-left:18px">
-            <li>เปิด <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="color:#2563eb">Google Cloud Console &gt; Credentials</a> (เลือกโปรเจกต์เดิมที่มีอยู่)</li>
-            <li>ไปที่ <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener" style="color:#2563eb">Enabled APIs</a> ค้นหา <b>Google Drive API</b> แล้วกด <b>Enable</b></li>
+            <li>เปิด <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console &gt; Credentials</a> (เลือกโปรเจกต์เดิมที่มีอยู่)</li>
+            <li>ไปที่ <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Enabled APIs</a> ค้นหา <b>Google Drive API</b> แล้วกด <b>Enable</b></li>
             <li>คลิก <b>Create Credentials &gt; OAuth client ID</b></li>
             <li>เลือก Application type เป็น <b>Web application</b></li>
-            <li>ในช่อง <b>Authorized JavaScript origins</b> ให้ใส่ Origin นี้ของคุณ:<br><code id="currentOriginBadge" style="background:#e2e8f0;padding:2px 6px;border-radius:4px;font-weight:600;display:inline-block;margin-top:2px"></code></li>
+            <li>ในช่อง <b>Authorized JavaScript origins</b> ให้ใส่ Origin นี้ของคุณ:<br><code id="currentOriginBadge"></code></li>
             <li>กด Create แล้วคัดลอก Client ID มาวางในช่องด้านบน</li>
           </ol>
         </div>
@@ -950,6 +1084,20 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     <p class="hint">ชื่อนี้ใช้เป็นชื่อไฟล์ตอนบันทึก (ค่าเริ่มต้นเป็น ร่าง-วันเวลา)</p>
     <div class="row"><button type="button" class="tbtn primary" data-act="fileDownload">บันทึกเป็นไฟล์ (ดาวน์โหลด)</button><button type="button" class="tbtn" data-act="fileLink" id="fileLinkBtn">บันทึกลงไฟล์อัตโนมัติ</button></div>
     <div class="row"><button type="button" class="tbtn" data-act="fileOpen">เปิดไฟล์…</button></div>
+
+    <details class="tools-fold" id="snapFold" open>
+      <summary><span class="fold-icon">🕒</span> จุดกู้คืนอัตโนมัติ (Version History)</summary>
+      <div class="fold-body">
+        <p class="hint">บันทึกจุดกู้คืนอัตโนมัติในเบราว์เซอร์ (IndexedDB) ใช้ย้อนกลับเอกสารก่อนหน้าได้ทันที</p>
+        <div class="row">
+          <button type="button" class="tbtn primary" data-act="snapCreate">💾 บันทึกจุดกู้คืนตอนนี้</button>
+          <button type="button" class="tbtn" data-act="snapClear" id="snapClearBtn">ล้างประวัติ</button>
+        </div>
+        <ul class="find-list" id="snapList"></ul>
+        <p class="hint" id="snapHint"></p>
+      </div>
+    </details>
+
     <h3>ไฟล์ที่เคยบันทึก/เปิด</h3>
     <ul class="find-list" id="recentList"></ul>
     <p class="hint" id="recentHint"></p>
@@ -1060,6 +1208,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     <p class="hint">ทดสอบความเข้ากันได้ของรูปแบบเมื่อคัดลอกไปวางในระบบ e-Office จริง</p>
     <div class="row"><button type="button" class="tbtn primary" data-act="pasteCopy">1) คัดลอกชุดทดสอบ</button><button type="button" class="tbtn" data-act="pasteRead">4) อ่านจากคลิปบอร์ด</button></div>
     <div id="pasteBox" class="paste-box" contenteditable="true" role="textbox" aria-label="วางผลที่คัดลอกกลับมาจาก e-Office" data-placeholder="หรือคลิกที่นี่แล้วกด Ctrl+V…"></div>
+    <div class="row"><label class="inline"><input type="checkbox" id="pasteSafeFontAuto"> แปลงช่องไฟแคบเป็นบีบฟอนต์อัตโนมัติตอนคัดลอก (กัน e-Office ลบ)</label></div>
     <div id="pasteStatus" class="hint"></div>
     <div id="pasteSummary"></div>
     <ul class="find-list" id="pasteList"></ul>
@@ -1561,6 +1710,50 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     // ================= ไฟล์ =================
     let recent = [];
+    let snapItems = [];
+    const SNAP_REASON_TH = {
+      auto: 'อัตโนมัติ',
+      manual: 'บันทึกเอง',
+      'before-restore': 'ก่อนกู้คืน',
+      'before-new': 'ก่อนสร้างเอกสารใหม่',
+      'before-open': 'ก่อนเปิดไฟล์ใหม่',
+      'before-clear': 'ก่อนล้างเอกสาร',
+      cloud: 'ก่อนโหลดจาก Cloud',
+    };
+    async function renderSnapshots() {
+      const listEl = $('#snapList'), hintEl = $('#snapHint'), clearBtn = $('#snapClearBtn');
+      if (!listEl) return;
+      if (!ed.snapshots?.list) {
+        listEl.innerHTML = '';
+        if (hintEl) hintEl.textContent = 'เบราว์เซอร์นี้ไม่รองรับจุดกู้คืนอัตโนมัติ';
+        if (clearBtn) clearBtn.disabled = true;
+        return;
+      }
+      try {
+        const items = await ed.snapshots.list();
+        snapItems = Array.isArray(items) ? items : [];
+      } catch {
+        snapItems = [];
+      }
+      if (clearBtn) clearBtn.disabled = !snapItems.length;
+      if (!snapItems.length) {
+        listEl.innerHTML = '';
+        if (hintEl) hintEl.textContent = 'ยังไม่มีจุดกู้คืน — ระบบจะบันทึกให้อัตโนมัติระหว่างพิมพ์ หรือกด “💾 บันทึกจุดกู้คืนตอนนี้”';
+        return;
+      }
+      listEl.innerHTML = snapItems.map((s, i) => {
+        const tsStr = s.ts ? new Date(s.ts).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'medium' }) : '-';
+        const reasonLabel = SNAP_REASON_TH[s.reason] || s.reason || 'อัตโนมัติ';
+        const pages = s.pageCount ?? 1;
+        const chars = typeof s.chars === 'number' ? s.chars.toLocaleString('th-TH') : '0';
+        return `<li>
+          <span class="k">${esc(reasonLabel)}</span><strong>${esc(s.name || 'เอกสารไม่มีชื่อ')}</strong>
+          <span class="n">🕒 ${esc(tsStr)} · ${esc(String(pages))} หน้า · ${esc(chars)} ตัวอักษร</span>
+          <span class="acts"><button type="button" data-snap-idx="${i}">กู้คืน</button></span>
+        </li>`;
+      }).join('');
+      if (hintEl) hintEl.textContent = `มีทั้งหมด ${snapItems.length} จุดกู้คืน (เก็บในเครื่องนี้)`;
+    }
     async function renderRecent() {
       $('#fileName').value = ed.docName();
       $('#fileLinkBtn').hidden = !ed.canUseFiles;
@@ -1576,8 +1769,26 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         ? 'เปิดไฟล์ร่างของแอปนี้แล้ว การแก้ไขจะบันทึกทับไฟล์นั้นอัตโนมัติ (เบราว์เซอร์อาจถามสิทธิ์ก่อน)'
         : 'ยังไม่มี — ไฟล์ที่ผูกด้วย “บันทึกลงไฟล์อัตโนมัติ” หรือเปิดด้วย “เปิดไฟล์…” จะแสดงที่นี่ (ไฟล์ที่ดาวน์โหลดให้เปิดด้วย “เปิดไฟล์…”)';
     }
-    onTab.file = renderRecent;
+    onTab.file = () => { renderRecent(); renderSnapshots(); };
     document.addEventListener('eoffice:recent', () => { if (!$('section[data-panel="file"]', panel).hidden) renderRecent(); });
+    document.addEventListener('eoffice:snapshots-updated', () => { renderSnapshots(); });
+    $('#snapList')?.addEventListener('click', async e => {
+      const b = e.target.closest('[data-snap-idx]');
+      if (!b || !ed.snapshots?.restore) return;
+      const item = snapItems[+b.dataset.snapIdx];
+      if (!item) return;
+      const tsStr = item.ts ? new Date(item.ts).toLocaleString('th-TH') : '';
+      if (!confirm(`กู้คืนเอกสาร “${item.name || 'เอกสารไม่มีชื่อ'}” จากเวลา ${tsStr} ใช่หรือไม่?`)) return;
+      const ok = await ed.snapshots.restore(item.id);
+      if (ok) {
+        $('#fileName').value = ed.docName();
+        say('กู้คืนจุดบันทึกเรียบร้อยแล้ว');
+        await renderSnapshots();
+      } else {
+        say('ไม่พบจุดกู้คืนนี้แล้ว');
+      }
+    });
+    renderSnapshots();
     $('#recentList').addEventListener('click', async e => {
       const b = e.target.closest('[data-recent]');
       if (!b) return;
@@ -1616,16 +1827,42 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     const currentOriginBadge = $('#currentOriginBadge', panel);
 
     let cloudStatusTimer = null;
+    let cloudTokenExpiredAt = 0;
     function showCloudStatus(msg, type = 'synced', timeout = 4000) {
       if (!cloudStatusMsg) return;
+      clearTimeout(cloudStatusTimer);
       cloudStatusMsg.textContent = msg;
       cloudStatusMsg.className = `cloud-status ${type}`;
       cloudStatusMsg.hidden = false;
       if (timeout) {
-        clearTimeout(cloudStatusTimer);
         cloudStatusTimer = setTimeout(() => { cloudStatusMsg.hidden = true; }, timeout);
       }
     }
+    function showCloudTokenExpired(msg) {
+      if (!cloudStatusMsg) return;
+      clearTimeout(cloudStatusTimer);
+      cloudTokenExpiredAt = Date.now();
+      cloudStatusMsg.className = 'cloud-status error';
+      cloudStatusMsg.hidden = false;
+      cloudStatusMsg.innerHTML = `<span>⚠️ ${esc(msg || 'สิทธิ์การเชื่อมต่อ Google Drive หมดอายุแล้ว กรุณาต่ออายุสิทธิ์เพื่อบันทึกต่อ')}</span>`
+        + `<button type="button" class="tbtn" id="btnCloudRenewToken">🔄 ต่ออายุสิทธิ์ Google Drive</button>`;
+    }
+    cloudStatusMsg?.addEventListener('click', async e => {
+      const btn = e.target.closest('#btnCloudRenewToken');
+      if (!btn) return;
+      const c = window.eofficeCloud;
+      if (!c) return;
+      btn.disabled = true;
+      btn.textContent = 'กำลังต่ออายุสิทธิ์…';
+      try {
+        if (typeof c.refreshToken === 'function') await c.refreshToken();
+        else if (typeof c.signIn === 'function') await c.signIn();
+        cloudTokenExpiredAt = 0;
+        showCloudStatus('ต่ออายุสิทธิ์ Google Drive สำเร็จแล้ว', 'saved');
+      } catch (err) {
+        showCloudTokenExpired('ต่ออายุสิทธิ์ไม่สำเร็จ: ' + (err?.message || err));
+      }
+    });
 
     function renderCloudUser(u) {
       if (!cloudUserInfo) return;
@@ -1698,7 +1935,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
           ${sizeStr ? `<span style="font-size:11px;color:var(--muted)">${sizeStr}</span>` : ''}
           <span class="doc-time">${timeStr}</span>
           <span class="doc-acts">
-            ${d.webViewLink ? `<a href="${esc(d.webViewLink)}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;display:inline-flex;align-items:center;padding:2px 6px;font-size:11px" title="เปิดดูใน Google Drive" onclick="event.stopPropagation()">Drive ↗</a>` : ''}
+            ${d.webViewLink ? `<a href="${esc(d.webViewLink)}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;display:inline-flex;align-items:center;padding:2px 6px;font-size:11px" title="เปิดดูใน Google Drive">Drive ↗</a>` : ''}
             <button type="button" data-cloud-act="del" data-doc-id="${esc(d.id)}" data-doc-name="${esc(d.name)}" title="ลบไฟล์นี้">🗑️</button>
           </span>
         </li>`;
@@ -1724,28 +1961,38 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     // Bind Cloud Events
     document.addEventListener('eoffice:cloud:ready', e => {
+      cloudTokenExpiredAt = 0;
       renderCloudUser(e.detail?.user || window.eofficeCloud?.getUser());
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:saving', () => showCloudStatus('กำลังบันทึกไปยัง Google Drive…', 'saving', 0));
     document.addEventListener('eoffice:cloud:saved', e => {
+      cloudTokenExpiredAt = 0;
       showCloudStatus(`บันทึกเรียบร้อย (${e.detail.name})`, 'saved');
       updateCloudDocBadge();
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:loading', () => showCloudStatus('กำลังโหลดเอกสารจาก Google Drive…', 'saving', 0));
     document.addEventListener('eoffice:cloud:loaded', e => {
+      cloudTokenExpiredAt = 0;
       showCloudStatus(`โหลดสำเร็จ: ${e.detail.name}`, 'saved');
       updateCloudDocBadge();
       renderCloudDocList();
     });
-    document.addEventListener('eoffice:cloud:error', e => showCloudStatus(e.detail.message, 'error', 6000));
+    document.addEventListener('eoffice:cloud:token-expired', e => {
+      showCloudTokenExpired(e.detail?.message);
+    });
+    document.addEventListener('eoffice:cloud:error', e => {
+      if (cloudTokenExpiredAt && Date.now() - cloudTokenExpiredAt < 1000) return;
+      showCloudStatus(e.detail.message, 'error', 6000);
+    });
     document.addEventListener('eoffice:cloud:deleted', () => {
       updateCloudDocBadge();
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:new', () => updateCloudDocBadge());
     document.addEventListener('eoffice:cloud:signout', () => {
+      cloudTokenExpiredAt = 0;
       renderCloudUser(null);
       renderCloudDocList();
     });
@@ -1831,6 +2078,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     });
 
     cloudDocList?.addEventListener('click', async e => {
+      if (e.target.closest('a')) return;
       const c = window.eofficeCloud;
       if (!c) return;
       const actBtn = e.target.closest('[data-cloud-act]');
@@ -2060,6 +2308,19 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         ed.fileAutosave();
       },
       fileOpen() { ed.openPicker(); },
+      async snapCreate() {
+        if (!ed.snapshots?.create) { say('ระบบจุดกู้คืนยังไม่พร้อม'); return; }
+        await ed.snapshots.create('manual');
+        await renderSnapshots();
+        say('บันทึกจุดกู้คืนเรียบร้อยแล้ว');
+      },
+      async snapClear() {
+        if (!ed.snapshots?.clear) return;
+        if (!confirm('ล้างประวัติจุดกู้คืนทั้งหมดในเครื่องนี้ใช่หรือไม่?')) return;
+        await ed.snapshots.clear();
+        await renderSnapshots();
+        say('ล้างประวัติจุดกู้คืนแล้ว');
+      },
     });
 
     // ================= เครื่องคิดเลข =================
@@ -3040,25 +3301,44 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     });
 
     // ================= ทดสอบการวางใน e-Office =================
-    // ผลทดสอบเก็บในเบราว์เซอร์นี้ และใช้ปรับการส่งออก (ถอด Word Joiner / ใช้ช่องว่างแทนแท็บ) กับเตือนตอนคัดลอก
+    // ผลทดสอบเก็บในเบราว์เซอร์นี้ และใช้ปรับการส่งออก (ถอด Word Joiner / ใช้ช่องว่างแทนแท็บ / แปลงช่องไฟแคบเป็นบีบฟอนต์) กับเตือนตอนคัดลอก
     const PT = window.eofficePasteTest;
     const PASTE_KEY = 'eoffice-editor:pastetest';
+    const SAFE_FONT_KEY = 'eoffice-editor:safe-font-auto';
+    const pasteSafeFontAuto = $('#pasteSafeFontAuto');
     let pasteSaved = (() => { try { return JSON.parse(store.get(PASTE_KEY) || 'null'); } catch { return null; } })();
     const ICON = { ok: ['✓', 'pt-ok', 'รอด'], changed: ['≈', 'pt-changed', 'เปลี่ยน'], lost: ['✗', 'pt-lost', 'หาย'], missing: ['?', 'pt-missing', 'ไม่พบ'] };
+    function effectivePasteProfile() {
+      const results = pasteSaved?.results;
+      const base = results ? PT.profileOf(results) : { stripWJ: false, tabsAsSpaces: false, safeFontFallback: false };
+      const savedPref = store.get(SAFE_FONT_KEY);
+      const safeFontFallback = savedPref === '1' ? true : savedPref === '0' ? false : !!base.safeFontFallback;
+      return { ...base, safeFontFallback };
+    }
     function applyPasteProfile() {
       const results = pasteSaved?.results;
-      ed.setExportProfile(results ? PT.profileOf(results) : {});
-      ed.setCopyAdvisor(results ? html => PT.adviceFor(results, html) : null);
+      const prof = effectivePasteProfile();
+      if (pasteSafeFontAuto) pasteSafeFontAuto.checked = !!prof.safeFontFallback;
+      ed.setExportProfile(prof);
+      ed.setCopyAdvisor(results ? html => PT.adviceFor(results, html, prof) : null);
     }
     function renderPasteResults() {
       const sum = $('#pasteSummary'), list = $('#pasteList');
-      if (!pasteSaved) { sum.innerHTML = ''; list.innerHTML = ''; return; }
+      const profile = effectivePasteProfile();
+      if (!pasteSaved) {
+        sum.innerHTML = profile.safeFontFallback
+          ? '<div class="hint">ปรับการส่งออกอัตโนมัติ: แปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอก</div>'
+          : '';
+        list.innerHTML = '';
+        return;
+      }
       const rs = pasteSaved.results, count = s => rs.filter(r => r.state === s).length;
       sum.innerHTML = `<div class="hint">ผลทดสอบเมื่อ ${esc(new Date(pasteSaved.at).toLocaleString('th-TH'))} (เก็บในเบราว์เซอร์นี้)</div>
         <div class="pt-sum">${['ok', 'changed', 'lost', 'missing'].filter(s => count(s)).map(s => `<span class="pt-pill ${ICON[s][1]}">${ICON[s][0]} ${ICON[s][2]} ${count(s)}</span>`).join('')}<span class="pt-pill pt-missing">จาก ${rs.length} ข้อ</span></div>`;
-      const profile = PT.profileOf(rs), notes = [];
+      const notes = [];
       if (profile.stripWJ) notes.push('การส่งออกจะถอด Word Joiner ออก');
       if (profile.tabsAsSpaces) notes.push('การส่งออกจะใช้ช่องว่างห้ามตัด 8 ตัวแทนแท็บ');
+      if (profile.safeFontFallback) notes.push('แปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอก');
       if (notes.length) sum.innerHTML += `<div class="hint">ปรับการส่งออกอัตโนมัติ: ${notes.join(' · ')}</div>`;
       // ข้อที่ไม่ผ่านขึ้นก่อน เรียงตามความรุนแรง
       const order = { lost: 0, changed: 1, missing: 2, ok: 3 };
@@ -3067,6 +3347,14 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         return `<li><div class="pt-row"><span class="pt-icon ${cls}" style="background:none">${ic}</span><span><b>${esc(r.id)}</b> ${esc(r.label)} <span class="n" style="display:inline">— ${esc(r.detail || '')}</span></span>${r.state !== 'ok' ? `<span class="n">ผลกระทบ: ${esc(r.impact || '')}</span>` : ''}</div></li>`;
       }).join('');
     }
+    pasteSafeFontAuto?.addEventListener('change', () => {
+      store.set(SAFE_FONT_KEY, pasteSafeFontAuto.checked ? '1' : '0');
+      applyPasteProfile();
+      renderPasteResults();
+      say(pasteSafeFontAuto.checked
+        ? 'เปิดการแปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอกแล้ว'
+        : 'ปิดการแปลงช่องไฟแคบเป็นบีบฟอนต์อัตโนมัติแล้ว');
+    });
     function showPasteAnalysis(html) {
       const a = PT.analyze(html);
       if (a.found === 0) { $('#pasteStatus').textContent = 'ไม่พบรหัสทดสอบ [Txx] ในสิ่งที่วาง — ตรวจว่าคัดลอกจากหน้า e-Office ที่วางชุดทดสอบไว้'; return; }
@@ -3458,6 +3746,6 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     showTab(store.get(KEY.tab) || 'num');
     if (store.get(KEY.panel) === '1') setOpen(true);
-    window.eofficeTools = { bahtText, thaiDate, scanOffline, replaceInDoc, toThai, toArabic, showTab, setOpen };
+    window.eofficeTools = { bahtText, thaiDate, scanOffline, replaceInDoc, toThai, toArabic, showTab, setOpen, applyTheme };
   }
 })();

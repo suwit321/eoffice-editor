@@ -44,16 +44,18 @@ button,select,input{font:inherit;color:inherit}
 /* แถบคำสั่งบนสุด */
 .topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:8px;height:var(--topbar-h);padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);white-space:nowrap}
 .brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0;max-width:calc(50% - 76px)}
-.brand h1{margin:0;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;flex:none;color:#0f172a;letter-spacing:-0.2px}
+.brand h1{margin:0;font-size:14.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px;flex:none;color:var(--ink);letter-spacing:-0.2px}
 .brand-logo{display:inline-flex;align-items:center;justify-content:center;line-height:0;flex-shrink:0}
 .brand-icon{display:block;filter:drop-shadow(0 1px 3px rgba(30,58,138,.3))}
-.brand-title{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:#1e293b}
+.brand-title{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink)}
 .brand-sw{color:#1e3a8a;font-weight:800;letter-spacing:0.5px}
-.docname{flex:0 1 300px;min-width:70px;height:24px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:#f3f5f8;font:inherit;font-size:13px;font-weight:400}
+.docname{flex:0 1 300px;min-width:70px;height:24px;padding:0 8px;border:1px solid transparent;border-radius:5px;background:var(--hover);color:var(--ink);font:inherit;font-size:13px;font-weight:400}
 .docname:hover{border-color:var(--line)}
-.docname:focus{background:#fff;border-color:var(--accent);outline:none}
+.docname:focus{background:var(--panel);border-color:var(--accent);outline:none}
 .actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex:1 1 0;min-width:max-content;margin-left:auto}
 .topcenter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;z-index:2;pointer-events:auto}
+body.tools-open .topcenter,body.scratch-open .topcenter{position:static;transform:none;flex:none}
+body.tools-open .brand,body.scratch-open .brand{max-width:none}
 .topcenter .tb{width:28px;height:26px;min-width:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;border-width:1px}
 .topcenter .tb span{display:none}
 .topcenter .tb svg{width:16px;height:16px}
@@ -64,7 +66,7 @@ button,select,input{font:inherit;color:inherit}
 .topcenter .tc-save{background:#dcfce7;border-color:#86efac;color:#15803d}
 .topcenter .tc-save:hover{background:#bbf7d0;border-color:#15803d}
 .topcenter .tb:disabled{opacity:.4;background:#f1f5f9;border-color:#e2e8f0;color:#64748b}
-.btn{height:26px;padding:0 8px;font-size:13px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;cursor:pointer;white-space:nowrap}
+.btn{height:26px;padding:0 8px;font-size:13px;border:1px solid var(--line-strong);border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
 #btnMore{padding:0 7px;font-weight:700}
 #btnRuler,#btnTbColor{padding:0 6px;min-width:28px}
 #btnTools{padding:0 8px}
@@ -74,7 +76,7 @@ button,select,input{font:inherit;color:inherit}
 .cpy{display:flex}
 .cpy #btnCopy{border-top-right-radius:0;border-bottom-right-radius:0}
 .cpy #btnCopyMore{padding:0 6px;border-left:1px solid rgba(255,255,255,.45);border-top-left-radius:0;border-bottom-left-radius:0}
-.fm-pop{position:absolute;left:0;top:calc(100% + 4px);min-width:210px;display:flex;flex-direction:column;gap:2px;padding:5px;background:#fff;border:1px solid #c5cad3;border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18)}
+.fm-pop{position:absolute;left:0;top:calc(100% + 4px);min-width:210px;display:flex;flex-direction:column;gap:2px;padding:5px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18)}
 .fm-pop[hidden]{display:none}
 .fm-pop .btn{height:30px;text-align:left;border-color:transparent;background:transparent}
 .fm-pop .btn:hover{background:var(--hover)}
@@ -88,19 +90,19 @@ button,select,input{font:inherit;color:inherit}
 .btn.primary:hover{background:var(--accent-hover)}
 .zoom{display:inline-flex;align-items:center;font-size:13px}
 .btn:disabled{opacity:.5;cursor:default}
-.zoom select{height:26px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;padding:0 6px}
+.zoom select{height:26px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);color:var(--ink);padding:0 6px}
 
 /* พื้นที่เอกสาร */
 .desk{padding:0 16px 24px;overflow:visible}
-.sheet{position:relative;width:max-content;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-top:0;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sheet{position:relative;width:max-content;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-top:0;box-shadow:0 2px 12px rgba(15,23,42,.08)}
 .head{position:sticky;top:var(--topbar-h);z-index:20;background:var(--panel)}
 
 /* แถบเครื่องมือ */
 .toolbar,.pagebar{width:0;min-width:100%;box-sizing:border-box}
 .toolbar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:1px;padding:2px 4px;border-bottom:1px solid var(--line)}
 .tb-row{display:contents}
-.tb-row+.tb-row .grp:first-child{border-left:1px solid #dcdcdc;padding-left:3px}
-.grp{display:flex;align-items:center;gap:1px;padding:0 3px;border-left:1px solid #dcdcdc}
+.tb-row+.tb-row .grp:first-child{border-left:1px solid var(--line);padding-left:3px}
+.grp{display:flex;align-items:center;gap:1px;padding:0 3px;border-left:1px solid var(--line)}
 .grp:first-child{border-left:0;padding-left:0}
 .tb{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:24px;padding:0 1px;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--icon);cursor:pointer}
 .tb svg{width:16px;height:16px;fill:currentColor;flex:none}
@@ -129,20 +131,22 @@ button,select,input{font:inherit;color:inherit}
 .tb-split-arrow::after{content:"";border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid currentColor;opacity:.7}
 .tb-split .tb:hover{background:rgba(0,0,0,0.06);border-color:transparent}
 .tb-split .tb[aria-expanded="true"]{background:var(--press)}
-.sel{height:24px;border:1px solid #9a9a9a;background:#fff;padding:0 2px;font-size:13px;cursor:pointer}
-#fontSel{width:150px}
-#sizeSel{width:52px;margin-left:-1px}
+.sel{height:24px;border:1px solid var(--line-strong);border-radius:5px;padding:0 5px;background:var(--panel);color:var(--ink);font-size:13px;cursor:pointer;transition:border-color .15s,background .15s}
+.sel:hover{border-color:var(--accent);background:var(--hover)}
+.sel:focus{border-color:var(--accent);outline:none}
+#fontSel{width:146px}
+#sizeSel{width:56px;margin-left:3px}
 
 /* แท็บหน้า */
 .pagebar[hidden]{display:none}
-.pagebar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:2px 4px 0;font-size:12px;background:#eef1f5;border-bottom:1px solid var(--line)}
+.pagebar{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:2px 4px 0;font-size:12px;background:var(--page);border-bottom:1px solid var(--line)}
 .ptab{display:inline-flex;align-items:center;height:22px;border:1px solid transparent;border-bottom:0;border-radius:5px 5px 0 0;background:transparent;color:var(--muted)}
 .ptab[aria-selected="true"]{background:var(--panel);border-color:var(--line);color:var(--ink);font-weight:600;margin-bottom:-1px;height:23px}
 .ptab button{height:100%;padding:0 8px;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
-.ptab:not([aria-selected="true"]):hover{background:#e2e7ee}
+.ptab:not([aria-selected="true"]):hover{background:var(--hover)}
 .ptab .pclose{padding:0 8px 0 2px;font-size:15px;line-height:1;color:var(--muted)}
 .ptab .pclose:hover{color:#b42318}
-.padd{height:20px;margin:0 0 2px 4px;padding:0 8px;font-size:12px;border:1px dashed var(--line-strong);border-radius:5px;background:#fff;color:var(--accent);cursor:pointer}
+.padd{height:20px;margin:0 0 2px 4px;padding:0 8px;font-size:12px;border:1px dashed var(--line-strong);border-radius:5px;background:var(--panel);color:var(--accent);cursor:pointer}
 .padd:hover{background:var(--hover)}
 .btn.linked{border-color:#2e7d32;color:#1e5e22;background:#eef8ef}
 .btn.linked:hover{background:#e0f1e2}
@@ -190,6 +194,7 @@ button,select,input{font:inherit;color:inherit}
 .editor-box{flex:1;min-width:0;border:1px solid #c9c9c9;border-top-color:#8f8f8f;border-left-color:#8f8f8f;background:var(--paper)}
 #editor.ql-container{border:0;height:auto;color:var(--paper-ink)}
 #editor .ql-editor{padding:var(--pt) var(--pr) var(--pb) var(--pl);min-height:var(--min-h);height:auto;overflow:visible;tab-size:8;-moz-tab-size:8}
+#editor .ql-editor:focus-visible{outline:none}
 #editor .ql-editor p{margin:0;text-justify:inter-character}
 #editor .ql-editor.ql-blank::before{left:var(--pl);right:var(--pr);font-style:normal;color:#9aa3ad}
 #editor .ql-editor img{max-width:100%;cursor:pointer;transition:outline .15s}
@@ -214,14 +219,14 @@ button,select,input{font:inherit;color:inherit}
 .img-handle.w{left:0;top:50%;cursor:ew-resize}
 .img-handle:hover{background:var(--accent)}
 .img-size-badge{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.85);color:#fff;padding:2px 8px;border-radius:4px;font:600 11px/1.4 Consolas,sans-serif;pointer-events:none;white-space:nowrap;z-index:25}
-.img-toolbar{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);display:flex;align-items:center;gap:3px;padding:3px 6px;pointer-events:auto;z-index:30;white-space:nowrap}
+.img-toolbar{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.15);display:flex;align-items:center;gap:3px;padding:3px 6px;pointer-events:auto;z-index:30;white-space:nowrap}
 .img-tb-group{display:flex;align-items:center;gap:2px}
 .img-tb-btn{border:1px solid transparent;background:transparent;padding:3px 6px;border-radius:4px;font-size:11.5px;cursor:pointer;display:inline-flex;align-items:center;gap:2px;color:var(--ink);user-select:none;line-height:1.2}
 .img-tb-btn:hover{background:var(--hover);border-color:var(--line)}
 .img-tb-btn.active{background:rgba(27,95,180,.12);color:var(--accent);font-weight:600;border-color:var(--accent)}
 .img-tb-btn.danger:hover{background:#fee2e2;color:#dc2626;border-color:#fca5a5}
 .img-tb-sep{width:1px;height:16px;background:var(--line);margin:0 2px}
-.img-tb-sel{border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-size:11px;background:#fff;cursor:pointer}
+.img-tb-sel{border:1px solid var(--line);border-radius:4px;padding:2px 4px;font-size:11px;background:var(--panel);color:var(--ink);cursor:pointer}
 
 /* ครอบตัดรูปภาพ (Crop Mode) */
 .img-crop-overlay{position:absolute;inset:0;z-index:35;pointer-events:auto;overflow:hidden}
@@ -282,7 +287,7 @@ body.tbl-resizing-row,body.tbl-resizing-row *,#editor.tbl-cursor-row,#editor.tbl
 
 /* หน้ากระดาษ A4: ขอบกระดาษสีจาง + กรอบขอบพิมพ์เส้นประจาง */
 .editor-box{position:relative}
-body.a4 .editor-box{border:1px solid #d5d9df;box-shadow:0 1px 6px rgba(15,23,42,.10)}
+body.a4 .editor-box{border:1px solid var(--line);box-shadow:0 2px 12px rgba(15,23,42,.08)}
 body.a4 .editor-box::before{content:"";position:absolute;top:var(--pt);right:var(--pr);bottom:var(--pb);left:var(--pl);border:1px dashed rgba(100,116,139,.28);pointer-events:none}
 /* กระดาษกราฟ: ตาราง 1 ซม. เริ่มที่มุมพื้นที่ข้อความ */
 body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,246,.10) 1px,transparent 1px),linear-gradient(to bottom,rgba(59,130,246,.10) 1px,transparent 1px);
@@ -302,6 +307,9 @@ body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,2
 .gate-card code,.load-banner code{padding:0 5px;border-radius:4px;background:#f1f5f9;font:12.5px Consolas,monospace}
 .load-banner{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 16px;background:#fff7ed;border-bottom:1px solid #fdba74;color:#7c2d12;font-size:13px}
 .load-banner button{border:0;background:none;font-size:18px;line-height:1;color:inherit;cursor:pointer}
+.tab-conflict-banner{position:sticky;top:var(--topbar-h);z-index:58;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:#fff7ed;border-bottom:1px solid #f59e0b;color:#7c2d12;font-size:13px}
+.tab-conflict-banner .tcb-actions{display:flex;align-items:center;gap:6px;flex:none}
+.tab-conflict-banner .btn{height:24px;font-size:12px;padding:0 9px}
 .mk-wj{position:absolute;transform:translate(-50%,-35%);font:700 11px/1 Arial,sans-serif}
 .mk-zw::after{content:"⌀";position:absolute;top:-9px;left:-4px;font:10px/1 Arial,sans-serif;color:inherit}
 .mk-line{position:absolute;height:0;border-top:1px dashed}
@@ -329,20 +337,21 @@ body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,2
 .tb.menu-btn.on{background:linear-gradient(#fff,#e9edf2);border-color:#b3bac4}
 
 /* แถบสถานะ */
-.statusbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;height:26px;padding:0 8px;background:#f8f9fb;border-top:1px solid var(--line);font-size:11.5px;line-height:18px;white-space:nowrap;overflow:hidden}
+.statusbar{position:sticky;bottom:0;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;gap:4px;height:26px;padding:0 8px;background:var(--panel);border-top:1px solid var(--line);font-size:11.5px;line-height:18px;white-space:nowrap;overflow:hidden}
 /* ป้ายข้อมูลแต่ละชนิดคนละสี ป้ายว่างถูกซ่อน ข้อความยาวถูกตัดท้าย (ชี้เมาส์ดูเต็ม) */
 .st{flex:none;max-width:260px;padding:0 7px;border-radius:9px;overflow:hidden;text-overflow:ellipsis}
 .st:empty{display:none}
-.st-msg{flex:1 1 auto;min-width:0;max-width:none;padding-left:2px;border-radius:0;color:#1e3a5f}
+.st-msg{flex:1 1 auto;min-width:0;max-width:none;padding-left:2px;border-radius:0;color:var(--ink)}
 .st-pos{background:#f1f5f9;color:#475569;font-variant-numeric:tabular-nums}
 .st-para{background:#ecfdf5;color:#047857;font-variant-numeric:tabular-nums}
 .st-ls{background:#f5f3ff;color:#6d28d9;font-variant-numeric:tabular-nums}
 .st-count{background:#fff7ed;color:#c2410c;font-variant-numeric:tabular-nums}
-.st-save{background:#eff6ff;color:#1d4ed8}
+.st-save{background:#eff6ff;color:#1d4ed8;cursor:pointer;transition:filter .15s}
+.st-save:hover{filter:brightness(.94)}
 .st-save.warn{background:#fef2f2;color:#b91c1c}
 
 /* เมนูแบบเลื่อนลง */
-.menu{position:fixed;z-index:50;min-width:190px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;background:#fff;border:1px solid #c5cad3;border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18);padding:6px;font-size:13px}
+.menu{position:fixed;z-index:50;min-width:190px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18);padding:6px;font-size:13px}
 .menu[hidden]{display:none}
 .menu-title{font-size:12px;font-weight:600;color:var(--muted);padding:4px 8px}
 .mi{display:flex;align-items:center;gap:6px;width:100%;padding:5px 8px;border:0;border-radius:4px;background:none;text-align:left;cursor:pointer}
@@ -364,16 +373,16 @@ body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,2
 .tbc-row>span{width:52px;flex:none}
 .tbc-row input[type=range]{flex:1;min-width:0}
 .tbc-row input[type=color]{width:34px;height:22px;padding:0;border:1px solid #c5cad3;border-radius:4px;background:#fff}
-.more-pop{position:absolute;left:0;top:calc(100% + 4px);z-index:55;display:flex;flex-wrap:wrap;gap:2px;width:max-content;max-width:230px;padding:5px;background:#fff;border:1px solid #c5cad3;border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18)}
+.more-pop{position:absolute;left:0;top:calc(100% + 4px);z-index:55;display:flex;flex-wrap:wrap;gap:2px;width:max-content;max-width:230px;padding:5px;background:var(--panel);color:var(--ink);border:1px solid var(--line-strong);border-radius:6px;box-shadow:0 6px 20px rgba(20,30,50,.18)}
 .more-pop[hidden]{display:none}
 .sep{height:1px;background:var(--line);margin:5px 2px}
 .menu-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 8px}
 .menu-row.end{justify-content:flex-end}
-.menu-row input[type=number]{width:70px;height:26px;border:1px solid var(--line-strong);border-radius:4px;padding:0 4px}
+.menu-row input[type=number]{width:70px;height:26px;border:1px solid var(--line-strong);border-radius:4px;padding:0 4px;background:var(--panel);color:var(--ink)}
 .menu-field{display:grid;gap:4px;padding:4px 8px;font-size:12px;color:var(--muted)}
-.menu-field input{width:260px;max-width:100%;height:30px;border:1px solid var(--line-strong);border-radius:4px;padding:0 8px;color:var(--ink);font-size:14px}
+.menu-field input{width:260px;max-width:100%;height:30px;border:1px solid var(--line-strong);border-radius:4px;padding:0 8px;background:var(--panel);color:var(--ink);font-size:14px}
 .chips{display:flex;flex-wrap:wrap;gap:4px;padding:2px 8px 6px}
-.chip{min-width:38px;height:26px;padding:0 9px;border:1px solid #c5cad3;border-radius:13px;background:#fff;cursor:pointer;white-space:nowrap}
+.chip{min-width:38px;height:26px;padding:0 9px;border:1px solid var(--line-strong);border-radius:13px;background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
 .chip:hover{background:var(--hover)}
 .chip[aria-checked="true"],.chip.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .chip:disabled{opacity:.45;cursor:default}
@@ -381,11 +390,13 @@ body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,2
 .sw{width:18px;height:18px;padding:0;border:1px solid rgba(0,0,0,.2);border-radius:2px;cursor:pointer}
 .sw:hover{outline:2px solid var(--accent);outline-offset:1px}
 .menu-row input[type=color]{width:34px;height:24px;padding:0;border:1px solid var(--line-strong);background:#fff;cursor:pointer}
-.ls-menu{width:204px;padding:0 0 3px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(232,242,255,.84));backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(90,140,220,.35);box-shadow:0 8px 28px rgba(30,70,140,.22)}
+.ls-menu{width:214px;padding:0 0 3px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(232,242,255,.84));backdrop-filter:blur(8px) saturate(1.3);-webkit-backdrop-filter:blur(8px) saturate(1.3);border:1px solid rgba(90,140,220,.35);box-shadow:0 8px 28px rgba(30,70,140,.22)}
 .ls-menu .menu-title{margin:0 0 2px;padding:4px 8px;color:#fff;background:linear-gradient(90deg,#3b82f6,#8b5cf6)}
 .ls-menu .menu-row{padding:1px 6px;gap:3px;font-size:11.5px}
 .ls-menu .menu-row select{height:22px;font-size:11.5px;max-width:142px;background:rgba(255,255,255,.8);border:1px solid rgba(90,140,220,.4);border-radius:5px}
 .ls-menu .chips{padding:1px 6px 2px;gap:2px}
+.ls-menu .chips.ls-presets{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:2px 6px 3px}
+.ls-menu .chips.ls-presets .chip{width:100%;padding:0 2px;text-align:center;font-size:10px}
 .ls-menu .chip{min-width:0;height:19px;padding:0 5px;font-size:10.5px;border-radius:9px;background:rgba(255,255,255,.78);border-color:rgba(90,140,220,.4)}
 .ls-menu .chip:hover{background:#e3edff}
 .ls-menu .chip[aria-checked="true"],.ls-menu .chip.primary{background:linear-gradient(90deg,#3b82f6,#6366f1);border-color:transparent;color:#fff}
@@ -417,7 +428,9 @@ body.grid-on .editor-box{background-image:linear-gradient(to right,rgba(59,130,2
 .lh-menu .lh-show{margin:2px 4px;font-size:12px;border-radius:8px}
 .lh-menu .lh-show[aria-checked="true"]{background:rgba(239,68,68,.14)}
 body.ls-docked .desk{padding-left:240px}
-@media (max-width:900px){body.ls-docked .desk{padding-left:16px}}
+body.scratch-open.ls-docked .desk{padding-left:236px}
+@media (max-width:1100px){body.scratch-open.ls-docked .desk{padding-left:240px}}
+@media (max-width:900px){body.ls-docked .desk,body.scratch-open.ls-docked .desk{padding-left:16px}}
 .ls-menu .ls-steps{flex-wrap:nowrap}
 .ls-menu .ls-steps input{width:54px;height:24px;background:rgba(255,255,255,.85)}
 .ls-menu .ls-steps .chip{min-width:24px;padding:0 5px}
@@ -471,6 +484,86 @@ body.ls-docked .desk{padding-left:240px}
 .fr-row input[type=color]{width:34px;height:22px;padding:0;border:1px solid #c5cad3;border-radius:4px;background:#fff}
 .fr-sw{display:flex;gap:3px}
 .fr-sw i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);cursor:pointer}
+/* Night Mode — โทนมืดสมบูรณ์สำหรับส่วนควบคุมของเอดิเตอร์ */
+body.theme-night{
+  color-scheme:dark;
+  --page:#14171c;--panel:#1e2229;--line:#2e3440;--line-strong:#434c5e;
+  --ink:#e5e9f0;--muted:#9aa5b5;--icon:#cbd5e1;
+  --hover:#2a303c;--press:#333b4a;--press-line:#4f5a6e;
+  --ruler:#252a33;--ruler-scale:#1b1f26;--ruler-ink:#9aa5b5;
+  --paper:#23272e;--paper-ink:#e3e3e3;
+}
+body.theme-night .brand h1,body.theme-night .brand-title{color:#e2e8f0}
+body.theme-night .brand-sw{color:#60a5fa}
+body.theme-night .docname{background:#262b35;color:var(--ink)}
+body.theme-night .docname:focus{background:#181c23;border-color:#3b82f6}
+body.theme-night .topcenter .tc-undo{background:rgba(220,38,38,.2);border-color:rgba(248,113,113,.4);color:#fca5a5}
+body.theme-night .topcenter .tc-undo:hover:not(:disabled){background:rgba(220,38,38,.32);border-color:#f87171}
+body.theme-night .topcenter .tc-redo{background:rgba(37,99,235,.2);border-color:rgba(96,165,250,.4);color:#93c5fd}
+body.theme-night .topcenter .tc-redo:hover:not(:disabled){background:rgba(37,99,235,.32);border-color:#60a5fa}
+body.theme-night .topcenter .tc-save{background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.4);color:#86efac}
+body.theme-night .topcenter .tc-save:hover{background:rgba(22,163,74,.32);border-color:#4ade80}
+body.theme-night .topcenter .tb:disabled{background:#252a33;border-color:#323946;color:#64748b}
+body.theme-night .tb:hover{border-color:var(--press-line)}
+body.theme-night .tb[aria-pressed="true"],body.theme-night .tb.menu-btn.on,body.theme-night .tb-split.active{background:var(--press);border-color:var(--press-line)}
+body.theme-night .tb[data-menu="m-charspace"]{background:rgba(139,92,246,.22);border-color:rgba(167,139,250,.45);color:#ddd6fe}
+body.theme-night .tb[data-menu="m-charspace"]:hover,body.theme-night .tb[data-menu="m-charspace"][aria-expanded="true"]{background:rgba(139,92,246,.35);border-color:#a78bfa;color:#ede9fe}
+body.theme-night .tb[data-menu="m-paraspace"]{background:rgba(249,115,22,.22);border-color:rgba(251,146,60,.45);color:#fed7aa}
+body.theme-night .tb[data-menu="m-paraspace"]:hover,body.theme-night .tb[data-menu="m-paraspace"][aria-expanded="true"]{background:rgba(249,115,22,.35);border-color:#fb923c;color:#ffedd5}
+body.theme-night .tb[data-menu="m-lineheight"]{background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+body.theme-night .tb[data-menu="m-lineheight"]:hover,body.theme-night .tb[data-menu="m-lineheight"][aria-expanded="true"]{background:rgba(16,185,129,.35);border-color:#34d399;color:#d1fae5}
+body.theme-night .tb-split:hover{border-color:var(--press-line)}
+body.theme-night .tb-split:hover .tb-split-arrow,body.theme-night .tb-split.menu-open .tb-split-arrow{border-left-color:rgba(255,255,255,.18)}
+body.theme-night .tb-split .tb:hover{background:rgba(255,255,255,.08)}
+body.theme-night .pagebar{background:#181c22;border-bottom-color:var(--line)}
+body.theme-night .ptab:not([aria-selected="true"]):hover{background:#252a34}
+body.theme-night .padd{background:#232832;color:#93c5fd;border-color:var(--line-strong)}
+body.theme-night .rulerwrap::after,body.theme-night .editorwrap::after,body.theme-night .ruler-corner,body.theme-night .ruler,body.theme-night .vruler{border-color:#343b48}
+body.theme-night .mk svg{fill:#334155;stroke:#94a3b8}
+body.theme-night .mk:hover svg,body.theme-night .mk:focus-visible svg{fill:#1e3a8a;stroke:#60a5fa}
+body.theme-night .editor-box,body.theme-night.a4 .editor-box{border-color:#343b48;box-shadow:0 2px 16px rgba(0,0,0,.45)}
+body.theme-night.a4 .editor-box::before{border-color:rgba(148,163,184,.22)}
+body.theme-night #editor .ql-editor.ql-blank::before{color:#64748b}
+body.theme-night #editor table[data-border="none"] td{border-color:rgba(255,255,255,.22)!important}
+body.theme-night #editor table:not([data-border="none"]) td,body.theme-night #editor table[data-border="all"] td,body.theme-night #editor table[data-border="outside"],body.theme-night #editor table[data-border="topbottom"]{border-color:#64748b}
+body.theme-night #editor table td[style*="background-color"]{color:#111827}
+body.theme-night .tbl-handle-move,body.theme-night .tbl-handle-resize{background:#252a33;border-color:var(--line-strong);color:#93c5fd}
+body.theme-night .statusbar{background:#1a1e24;border-top-color:var(--line)}
+body.theme-night .st-msg{color:#cbd5e1}
+body.theme-night .st-pos{background:#252a34;color:#94a3b8}
+body.theme-night .st-para{background:rgba(16,185,129,.16);color:#6ee7b7}
+body.theme-night .st-ln{background:rgba(6,182,212,.16);color:#67e8f9}
+body.theme-night .st-ls{background:rgba(139,92,246,.2);color:#c4b5fd}
+body.theme-night .st-count{background:rgba(249,115,22,.18);color:#fdba74}
+body.theme-night .st-save{background:rgba(59,130,246,.2);color:#93c5fd}
+body.theme-night .st-save.warn{background:rgba(239,68,68,.24);color:#fca5a5}
+body.theme-night .menu,body.theme-night .fm-pop,body.theme-night .more-pop,body.theme-night .tbc-pop,body.theme-night .img-toolbar,body.theme-night .fr-pop{background:#222730;color:var(--ink);border-color:var(--line-strong);box-shadow:0 8px 24px rgba(0,0,0,.48)}
+body.theme-night .btn.linked,body.theme-night .fm-pop .btn.linked{background:rgba(34,197,94,.16);border-color:#4ade80;color:#86efac}
+body.theme-night .btn.warn,body.theme-night .fm-pop .btn.warn{background:rgba(245,158,11,.18);border-color:#fbbf24;color:#fde68a}
+body.theme-night .tgrid span{background:#1a1e25;border-color:var(--line-strong)}
+body.theme-night .tgrid span.on{background:#1e3a8a;border-color:#60a5fa}
+body.theme-night .ls-menu{background:linear-gradient(160deg,rgba(28,33,44,.96),rgba(30,38,56,.95));border-color:rgba(99,102,241,.48);box-shadow:0 10px 28px rgba(0,0,0,.5)}
+body.theme-night .ls-menu .menu-row select,body.theme-night .ls-menu .ls-steps input{background:#161a22;color:var(--ink);border-color:rgba(129,140,248,.45)}
+body.theme-night .ls-menu .chip{background:#262d3d;color:#e2e8f0;border-color:rgba(129,140,248,.38)}
+body.theme-night .ls-menu .chip:hover{background:#333d54}
+body.theme-night .ls-menu .chip[aria-checked="true"],body.theme-night .ls-menu .chip.primary{background:linear-gradient(90deg,#3b82f6,#6366f1);border-color:transparent;color:#fff}
+body.theme-night .ls-menu .ls-preview{background:rgba(15,23,42,.7);color:#e2e8f0;border-color:rgba(129,140,248,.45)}
+body.theme-night .ls-menu .ls-value strong{background:linear-gradient(90deg,#60a5fa,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-night .ls-menu .ls-hint{background:rgba(99,102,241,.28);color:#c7d2fe}
+body.theme-night .ls-menu .ls-eoffice-safe{background:rgba(30,58,138,.28);border-color:rgba(96,165,250,.38)}
+body.theme-night .ls-menu .ls-safe-head{color:#93c5fd}
+body.theme-night .ls-menu .ls-eoffice-safe .chip{background:#1e293b;color:#dbeafe;border-color:rgba(96,165,250,.4)}
+body.theme-night .ls-menu .ls-eoffice-safe .chip:hover{background:#1d4ed8;color:#fff}
+body.theme-night .ls-menu .ls-eoffice-safe .chip[aria-checked="true"]{background:linear-gradient(90deg,#2563eb,#3b82f6);border-color:transparent;color:#fff;font-weight:700}
+body.theme-night .lh-menu{background:linear-gradient(160deg,rgba(36,27,34,.96),rgba(46,28,36,.95));border-color:rgba(244,63,94,.48);box-shadow:0 10px 28px rgba(0,0,0,.5)}
+body.theme-night .lh-menu .menu-row select,body.theme-night .lh-menu .ls-steps input{background:#1a1518;color:var(--ink);border-color:rgba(244,63,94,.45)}
+body.theme-night .lh-menu .chip{background:#312229;color:#ffe4e6;border-color:rgba(244,63,94,.4)}
+body.theme-night .lh-menu .chip:hover{background:#482936}
+body.theme-night .lh-menu .chip[aria-checked="true"],body.theme-night .lh-menu .chip.primary{background:linear-gradient(90deg,#ef4444,#f43f5e);border-color:transparent;color:#fff}
+body.theme-night .lh-menu .ls-value strong{background:linear-gradient(90deg,#f87171,#fb923c);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.theme-night .lh-menu .ls-hint{background:rgba(244,63,94,.26);color:#fda4af}
+body.theme-night .lh-pt{color:#fda4af}
+body.theme-night .load-banner,body.theme-night .tab-conflict-banner{background:#3b2714;border-color:#b45309;color:#fde68a}
 @media print{
   @page{size:A4;margin:2.5cm 2cm 2cm 3cm}
   body{background:#fff}
@@ -807,8 +900,8 @@ body.ls-docked .desk{padding-left:240px}
     <button type="button" class="chip" data-ls-step="0.005" title="กว้างขึ้น 0.005 em (Ctrl+Shift+])">+</button>
     <button type="button" class="chip" data-ls-step="0.02" title="กว้างขึ้น 0.02 em">++</button>
   </div>
-  <div class="chips">
-    <button type="button" class="chip" data-ls-set="-0.05">แคบมาก</button><button type="button" class="chip" data-ls-set="-0.03">แคบ</button><button type="button" class="chip" data-ls-set="-0.015">แคบน้อย</button><button type="button" class="chip" data-ls-set="0">ปกติ</button><button type="button" class="chip" data-ls-set="0.015">กว้างน้อย</button><button type="button" class="chip" data-ls-set="0.03">กว้าง</button><button type="button" class="chip" data-ls-set="0.05">กว้างมาก</button><button type="button" class="chip" data-ls-set="0.1">พิเศษ</button><button type="button" class="chip" data-ls-set="0.2">ห่างมาก</button>
+  <div class="chips ls-presets">
+    <button type="button" class="chip" data-ls-set="-0.05">แคบมาก</button><button type="button" class="chip" data-ls-set="-0.03">แคบ</button><button type="button" class="chip" data-ls-set="-0.015">แคบน้อย</button><button type="button" class="chip" data-ls-set="0">ปกติ</button><button type="button" class="chip" data-ls-set="0.015">กว้างน้อย</button><button type="button" class="chip" data-ls-set="0.03">กว้าง</button><button type="button" class="chip" data-ls-set="0.05">กว้างมาก</button><button type="button" class="chip" data-ls-set="0.1">ห่างมาก</button>
   </div>
   <div class="ls-eoffice-safe" title="ปรับขนาดฟอนต์แทนช่องไฟ e-Office ไม่ลบทิ้ง 100%">
     <div class="ls-safe-head"><span>🛡️ เซฟ e-Office (บีบฟอนต์)</span></div>
@@ -821,7 +914,6 @@ body.ls-docked .desk{padding-left:240px}
   </div>
   <div class="menu-row end"><button type="button" class="chip" data-ls-revert title="กลับเป็นค่าก่อนเปิดแผงนี้">ยกเลิกการปรับ</button><button type="button" class="chip primary" data-ls-done>เสร็จ</button></div>
   <p class="ls-note">ลากแถบหรือกดปุ่มแล้วเห็นผลทันที · กดย้อนกลับ (Ctrl+Z) ครั้งเดียวได้ทั้งหมดที่ปรับในรอบนี้ · ปรับโดยไม่เปิดแผง: Ctrl+Shift+[ / ]</p>
-</div>
 </div>
 
 <div class="menu" id="m-paraspace" role="menu" aria-label="ระยะก่อนและหลังย่อหน้า" hidden>
@@ -1128,7 +1220,7 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
     },
     {
       id: 'T13', key: 'letterspacing', label: 'ช่องไฟตัวอักษร 0.1 em', short: 'ช่องไฟตัวอักษร', props: ['letter-spacing'], used: h => /letter-spacing/i.test(h),
-      impact: 'การปรับช่องไฟเพื่อดึงคำโดดหรือลดการยืดจะไม่มีผล',
+      impact: 'การปรับช่องไฟเพื่อดึงคำโดดหรือลดการยืดจะไม่มีผล (แอปจะช่วยแปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt ให้อัตโนมัติ)',
       html: `<p><span style="letter-spacing:0.1em">[T13] ช่องไฟกว้างหนึ่งในสิบ</span></p>`,
       check: b => { const v = styleOf(b, 'letter-spacing'); if (!v || /^(normal|0(px|em)?)$/i.test(v)) return lost('ไม่มี letter-spacing'); return ok(v); },
     },
@@ -1301,15 +1393,33 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
   // โปรไฟล์การส่งออกจากผลทดสอบ (ใช้ตั้ง ed.setExportProfile)
   const profileOf = results => {
     const st = Object.fromEntries((results || []).map(r => [r.id, r.state]));
-    return { stripWJ: !!st.T15 && st.T15 !== 'ok', tabsAsSpaces: !!st.T17 && st.T17 !== 'ok' };
+    return {
+      stripWJ: !!st.T15 && st.T15 !== 'ok',
+      tabsAsSpaces: !!st.T17 && st.T17 !== 'ok',
+      safeFontFallback: !!st.T13 && st.T13 !== 'ok',
+    };
   };
   // ฟีเจอร์ที่เอกสาร (HTML ที่ส่งออก) ใช้อยู่ แต่ e-Office จะไม่รองรับ — ใช้เป็นคำเตือนตอนคัดลอก
-  // (Word Joiner กับแท็บมีวิธีสำรองในตัวส่งออกอยู่แล้ว จึงไม่ต้องเตือน)
-  const adviceFor = (results, html) => (results || [])
-    .filter(r => r.state !== 'ok' && r.state !== 'missing')
-    .map(r => ({ r, p: PROBES.find(p => p.id === r.id) }))
-    .filter(({ p }) => p && !p.wj && !p.tab && (p.used ? p.used(html) : true))
-    .map(({ r }) => r.short || r.label);
+  // (Word Joiner กับแท็บมีวิธีสำรองในตัวส่งออกอยู่แล้ว ส่วนช่องไฟแคบมีตัวช่วยบีบฟอนต์ 15.8–15.9 pt สำรองเมื่อเปิด safeFontFallback)
+  const adviceFor = (results, html, profile) => {
+    const st = Object.fromEntries((results || []).map(r => [r.id, r.state]));
+    const prof = profile || profileOf(results);
+    const fontSizeOk = !st.T10 || st.T10 === 'ok';
+    const hasPositiveLS = [...String(html || '').matchAll(/(?:^|[;"'\s])letter-spacing\s*:\s*([^;"']+)/gi)]
+      .some(([, val]) => {
+        const n = parseFloat(val);
+        return Number.isFinite(n) && n > 0;
+      });
+    return (results || [])
+      .filter(r => r.state !== 'ok' && r.state !== 'missing')
+      .map(r => ({ r, p: PROBES.find(p => p.id === r.id) }))
+      .filter(({ r, p }) => {
+        if (!p || p.wj || p.tab) return false;
+        if (r.id === 'T13' && prof.safeFontFallback && fontSizeOk && !hasPositiveLS) return false;
+        return p.used ? p.used(html) : true;
+      })
+      .map(({ r }) => r.short || r.label);
+  };
 
   window.eofficePasteTest = { PROBES, buildHtml, buildText, analyze, simulate, profileOf, adviceFor };
 })();
@@ -1894,26 +2004,45 @@ new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
       gray: { label: 'เทาลดแสง', paper: '#eceae6', ink: '#222222', page: '#d7d5d0' },
       night: { label: 'กลางคืน', paper: '#23272e', ink: '#e3e3e3', page: '#16191d' },
     };
+    const CHROME_LIGHT = {
+      panel: '#ffffff', line: '#dcdfe4', 'line-strong': '#b9bec6',
+      ink: '#1f2328', muted: '#5f6b7a', icon: '#454545',
+      hover: '#e9edf2', press: '#dfe6ef', 'press-line': '#aeb8c5',
+      ruler: '#d6d6d6', 'ruler-scale': '#f1f1f1', 'ruler-ink': '#5a5a5a',
+    };
+    const CHROME_NIGHT = {
+      panel: '#1c2026', line: '#2e3440', 'line-strong': '#434c5e',
+      ink: '#e6edf3', muted: '#94a3b8', icon: '#cbd5e1',
+      hover: '#272d37', press: '#2f394a', 'press-line': '#52627a',
+      ruler: '#252a33', 'ruler-scale': '#1c2026', 'ruler-ink': '#94a3b8',
+    };
     function applyTheme(key, warmth) {
       const t = THEMES[key] || THEMES.white;
+      const isNight = key === 'night';
+      const chrome = isNight ? CHROME_NIGHT : CHROME_LIGHT;
       const root = document.documentElement.style;
+      root.setProperty('color-scheme', isNight ? 'dark' : 'light');
+      for (const [k, v] of Object.entries(chrome)) root.setProperty(`--${k}`, v);
       root.setProperty('--paper', t.paper);
       root.setProperty('--paper-ink', t.ink);
       root.setProperty('--page', t.page);
-      $('.editor-box').style.filter = warmth > 0 ? `sepia(${warmth}%)` : '';
+      document.body.classList.toggle('theme-night', isNight);
+      const edBox = $('.editor-box');
+      if (edBox) edBox.style.filter = warmth > 0 ? `sepia(${warmth}%)` : '';
       for (const b of $$('.tt-theme')) b.setAttribute('aria-checked', String(b.dataset.theme === key));
     }
 
     // ================= แผงเครื่องมือ =================
     const css = document.createElement('style');
     css.textContent = `
-.tools{position:fixed;top:0;right:0;bottom:0;z-index:30;width:360px;max-width:100vw;display:flex;flex-direction:column;background:#fff;border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(20,30,50,.12);font-size:13px}
+.tools{position:fixed;top:0;right:0;bottom:0;z-index:30;width:360px;max-width:100vw;display:flex;flex-direction:column;background:var(--panel);color:var(--ink);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(20,30,50,.12);font-size:13px;transition:background .18s,color .18s,border-color .18s}
 .tools[hidden]{display:none}
 body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-right:360px}
 @media (max-width:1100px){body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-right:0}}
 .tools-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--line)}
 .tools-head h2{margin:0;font-size:15px}
-.tools-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px}
+.tools-x{border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:5px;transition:background .12s,color .12s}
+.tools-x:hover{background:var(--hover);color:var(--ink)}
 .tools-nav{display:flex;flex-direction:column;background:#f8fafc;border-bottom:1px solid var(--line)}
 .tools-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px 8px;background:#edf2f7;border-bottom:1px solid var(--line)}
 .tgroup-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:1px solid #d1d5db;border-radius:6px;background:#fff;color:#4b5563;font:inherit;font-size:12px;font-weight:500;cursor:pointer;transition:all .12s}
@@ -1958,17 +2087,25 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .cloud-user .cloud-name{flex:1;min-width:0;overflow:hidden}
 .cloud-user .cloud-name strong{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cloud-user .cloud-name small{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cloud-folder-box{background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cloud-folder-box a{color:#0369a1;font-weight:600;text-decoration:none}
+.cloud-folder-box a:hover{text-decoration:underline}
+.cloud-guide-box{margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:7px;font-size:11.5px;line-height:1.55;color:#334155}
+.cloud-guide-box strong{color:#0f172a}
+.cloud-guide-box a{color:#2563eb}
+.cloud-guide-box code{background:#e2e8f0;padding:2px 6px;border-radius:4px;font-weight:600;display:inline-block;margin-top:2px}
 .cloud-login-btn{width:100%;height:38px;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid #dadce0;border-radius:8px;background:#fff;cursor:pointer;font:500 13px/1 inherit;color:#3c4043;transition:all .15s}
 .cloud-login-btn:hover{background:#f7f8f8;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .cloud-login-btn svg{width:18px;height:18px;flex:none}
-.cloud-status{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:6px;font-size:12px;margin:6px 0}
+.cloud-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:7px 10px;border-radius:7px;font-size:12px;margin:6px 0}
 .cloud-status.saving{background:#fef3c7;color:#92400e}
 .cloud-status.saved{background:#d1fae5;color:#065f46}
 .cloud-status.error{background:#fee2e2;color:#991b1b}
 .cloud-status.synced{background:#dbeafe;color:#1e40af}
+.cloud-status .tbtn{height:26px;padding:0 8px;font-size:11.5px}
 .cloud-doc-list{list-style:none;margin:8px 0 0;padding:0}
-.cloud-doc-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:background .12s,border-color .12s}
-.cloud-doc-list li:hover{background:var(--hover);border-color:var(--line-strong)}
+.cloud-doc-list li{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;font-size:12.5px;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.cloud-doc-list li:hover{background:var(--hover);border-color:var(--line-strong);box-shadow:0 1px 4px rgba(15,23,42,.06)}
 .cloud-doc-list li.current{border-color:var(--accent);background:#eff6ff}
 .cloud-doc-list .doc-name{flex:1;min-width:0;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cloud-doc-list .doc-time{color:var(--muted);font-size:11px;flex:none;white-space:nowrap}
@@ -1978,11 +2115,11 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .cloud-doc-list .doc-shared{font-size:10px;padding:1px 6px;border-radius:4px;background:#dbeafe;color:#1e40af;font-weight:600;flex:none}
 
 /* Collapsible folds styling (ย่อส่วนที่ไม่จำเป็นลงเพื่อประหยัดพื้นที่) */
-.tools-fold{margin:10px 0;border:1px solid var(--line);border-radius:7px;background:#fafbfc;overflow:hidden;transition:border-color .15s}
+.tools-fold{margin:10px 0;border:1px solid var(--line);border-radius:8px;background:#fafbfc;overflow:hidden;transition:border-color .15s,box-shadow .15s,background .15s}
 .tools-fold:hover{border-color:var(--line-strong)}
-.tools-fold[open]{background:#fff;border-color:var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.tools-fold summary{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:12.5px;font-weight:600;color:#374151;cursor:pointer;user-select:none;background:#f3f4f6;border-radius:6px;transition:background .12s}
-.tools-fold[open] summary{background:#f8fafc;border-bottom:1px solid var(--line);border-radius:6px 6px 0 0}
+.tools-fold[open]{background:#fff;border-color:var(--line-strong);box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.tools-fold summary{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:12.5px;font-weight:600;color:#374151;cursor:pointer;user-select:none;background:#f3f4f6;border-radius:7px;transition:background .12s,color .12s}
+.tools-fold[open] summary{background:#f8fafc;border-bottom:1px solid var(--line);border-radius:7px 7px 0 0}
 .tools-fold summary:hover{background:#e5e7eb}
 .tools-fold .fold-body{padding:10px}
 .tools-fold summary::-webkit-details-marker{display:none}
@@ -1995,29 +2132,33 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .tools h3:first-child{margin-top:0}
 .tools p.hint{margin:4px 0 8px;color:var(--muted);font-size:12px;line-height:1.5}
 .tools .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}
-.tools .tbtn{height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;cursor:pointer;font:inherit}
-.tools .tbtn:hover{background:var(--hover)}
+.tools .tbtn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;transition:background .12s,border-color .12s,box-shadow .12s,color .12s}
+.tools .tbtn:hover:not(:disabled){background:var(--hover);border-color:var(--press-line)}
 .tools .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools .tbtn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
 .tools .tbtn:disabled{opacity:.5;cursor:default}
-.tools input[type=text],.tools input[type=password],.tools select{height:30px;border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;font:inherit;background:#fff;min-width:0}
+.tools input[type=text],.tools input[type=password],.tools input[type=search],.tools select{height:30px;border:1px solid var(--line-strong);border-radius:6px;padding:0 8px;font:inherit;background:#fff;color:var(--ink);min-width:0;transition:border-color .15s,box-shadow .15s}
+.tools input[type=text]:focus,.tools input[type=password]:focus,.tools input[type=search]:focus,.tools select:focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(27,95,180,.15);outline:none}
 .tools input.grow{flex:1}
 .tools label.inline{display:inline-flex;align-items:center;gap:5px}
-.tools .out{margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#f8f9fb;line-height:1.6;white-space:pre-wrap;word-break:break-word}
-.tt-theme{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin:3px 0;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;font:inherit;text-align:left}
+.tools .out{margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#f8f9fb;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.tt-theme{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;margin:3px 0;border:1px solid var(--line);border-radius:7px;background:#fff;cursor:pointer;font:inherit;text-align:left;transition:background .12s,border-color .12s}
+.tt-theme:hover{background:var(--hover);border-color:var(--line-strong)}
 .tt-theme[aria-checked="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .tt-theme i{width:34px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.15);flex:none}
 .find-list{list-style:none;margin:8px 0 0;padding:0}
-.find-list li{padding:7px 8px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.find-list li{padding:7px 8px;border:1px solid var(--line);border-radius:7px;margin-bottom:6px;transition:border-color .12s,background .12s}
 .find-list .k{display:inline-block;font-size:11px;padding:0 6px;border-radius:9px;background:#eef2f7;color:#34506f;margin-right:4px}
 .find-list .w{color:#b42318;text-decoration:line-through;white-space:pre}
 .find-list .s{color:#1e6b2d;font-weight:600;white-space:pre}
 .find-list .n{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .find-list .acts{display:flex;gap:6px;margin-top:5px}
-.find-list .acts button{height:24px;padding:0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;cursor:pointer;font:inherit;font-size:12px}
-.warnbox{padding:8px 10px;border:1px solid #ead18e;border-radius:6px;background:#fff7df;color:#5f4a12;font-size:12px;line-height:1.55}
+.find-list .acts button{height:24px;padding:0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;cursor:pointer;font:inherit;font-size:12px;transition:background .12s,border-color .12s}
+.find-list .acts button:hover{background:var(--hover);border-color:var(--press-line)}
+.warnbox{padding:8px 10px;border:1px solid #ead18e;border-radius:7px;background:#fff7df;color:#5f4a12;font-size:12px;line-height:1.55}
 .symbols{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
-.symbols button{height:32px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;font:16px "TH SarabunPSK","TH Sarabun New",Tahoma,sans-serif}
-.symbols button:hover{background:var(--hover)}
+.symbols button{height:32px;border:1px solid var(--line);border-radius:5px;background:#fff;cursor:pointer;font:16px "TH SarabunPSK","TH Sarabun New",Tahoma,sans-serif;transition:background .12s,border-color .12s}
+.symbols button:hover{background:var(--hover);border-color:var(--line-strong)}
 .au-opts{display:grid;gap:5px;margin:6px 0 10px}
 .au-opts label{display:block;line-height:1.45;font-size:12.5px;cursor:pointer}
 .au-opts label.sub{margin-left:22px;color:var(--muted);font-size:12px}
@@ -2032,7 +2173,7 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .au-cnt.zero{background:#f1f5f9;color:#94a3b8}
 .au-ex{display:block;margin:2px 0 0 34px;color:var(--muted);font-size:11.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
 .steps{margin:4px 0 8px;padding-left:20px;color:var(--muted);font-size:12px;line-height:1.7}
-.paste-box{min-height:44px;margin:6px 0;padding:8px 10px;border:2px dashed var(--line-strong);border-radius:8px;background:#fafbfc;color:var(--ink);overflow:hidden;max-height:60px;outline:none;font-size:12px}
+.paste-box{min-height:44px;margin:6px 0;padding:8px 10px;border:2px dashed var(--line-strong);border-radius:8px;background:#fafbfc;color:var(--ink);overflow:hidden;max-height:60px;outline:none;font-size:12px;transition:border-color .15s,background .15s}
 .paste-box:empty::before{content:attr(data-placeholder);color:#9aa3ad}
 .paste-box:focus{border-color:var(--accent);background:#fff}
 .paste-frame{display:block;width:100%;height:320px;margin-top:8px;border:1px solid var(--line-strong);border-radius:6px;background:#fff}
@@ -2047,12 +2188,12 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .head-acts .tbtn{height:28px;padding:0 8px;font-size:12px}
 .preset-list,.phrase-list{list-style:none;margin:0;padding:0}
 .preset-list li,.phrase-list li{display:flex;gap:4px;margin-bottom:5px}
-.preset,.phrase{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+.preset,.phrase{flex:1;min-width:0;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;text-align:left;cursor:pointer;font:inherit;transition:background .12s,border-color .12s}
 .preset:hover,.phrase:hover{background:var(--hover);border-color:var(--line-strong)}
 .preset strong{display:block;font-size:13px}
 .preset small{display:block;color:var(--muted);font-size:11.5px;margin-top:1px}
 .phrase{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.preset-list .del,.phrase-list .del{width:28px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;font-size:15px}
+.preset-list .del,.phrase-list .del{width:28px;flex:none;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);cursor:pointer;font-size:15px;transition:color .12s,border-color .12s,background .12s}
 .preset-list .del:hover,.phrase-list .del:hover{color:#b42318;border-color:#e3b1ab}
 .calc{position:fixed;top:90px;right:380px;z-index:40;width:250px;padding:0 10px 10px;background:#fff;border:1px solid #c5cad3;border-radius:10px;box-shadow:0 10px 28px rgba(20,30,50,.22);font-size:13px}
 .calc[hidden]{display:none}
@@ -2100,6 +2241,109 @@ body.tools-open .topbar,body.tools-open .desk,body.tools-open .statusbar{margin-
 .btn-img-del:hover{background:#b91c1c}
 body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{margin-left:300px}
 @media (max-width:1100px){body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{margin-left:0}}
+
+/* Full Night Mode (กลางคืน) for Tools, Calc, Scratchpad */
+body.theme-night .tools{background:var(--panel);color:var(--ink);border-left-color:var(--line);box-shadow:-4px 0 22px rgba(0,0,0,.45)}
+body.theme-night .tools-nav{background:#171a20;border-bottom-color:var(--line)}
+body.theme-night .tools-groups{background:#14171c;border-bottom-color:var(--line)}
+body.theme-night .tgroup-btn{background:#222730;border-color:var(--line-strong);color:#cbd5e1}
+body.theme-night .tgroup-btn:hover{background:#2b323e;color:#f8fafc;border-color:#5b677c}
+body.theme-night .tgroup-btn[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+body.theme-night .tools-subtabs{background:var(--panel);border-bottom-color:var(--line)}
+body.theme-night .tools-tabs button,body.theme-night .tsub-btn{color:#94a3b8}
+body.theme-night .tools-tabs button:hover,body.theme-night .tsub-btn:hover{background:rgba(255,255,255,.06);color:var(--tab-color,#f1f5f9)}
+body.theme-night .tsub-btn[aria-selected="true"] .tab-dot{box-shadow:0 0 0 2px rgba(28,32,38,.9)}
+body.theme-night .tsub-btn[data-tab="num"]{--tab-color:#60a5fa;--tab-bg:#172554;--tab-bd:#1e40af}
+body.theme-night .tsub-btn[data-tab="find"]{--tab-color:#22d3ee;--tab-bg:#083344;--tab-bd:#155e75}
+body.theme-night .tsub-btn[data-tab="phrase"]{--tab-color:#fbbf24;--tab-bg:#451a03;--tab-bd:#92400e}
+body.theme-night .tsub-btn[data-tab="nobreak"]{--tab-color:#a78bfa;--tab-bg:#2e1065;--tab-bd:#5b21b6}
+body.theme-night .tsub-btn[data-tab="layout"]{--tab-color:#34d399;--tab-bg:#064e3b;--tab-bd:#065f46}
+body.theme-night .tsub-btn[data-tab="style"]{--tab-color:#818cf8;--tab-bg:#1e1b4b;--tab-bd:#3730a3}
+body.theme-night .tsub-btn[data-tab="theme"]{--tab-color:#fb7185;--tab-bg:#4c0519;--tab-bd:#881337}
+body.theme-night .tsub-btn[data-tab="auto"]{--tab-color:#fb923c;--tab-bg:#431407;--tab-bd:#9a3412}
+body.theme-night .tsub-btn[data-tab="check"]{--tab-color:#f87171;--tab-bg:#450a0a;--tab-bd:#991b1b}
+body.theme-night .tsub-btn[data-tab="ai"]{--tab-color:#c084fc;--tab-bg:#3b0764;--tab-bd:#6b21a8}
+body.theme-night .tsub-btn[data-tab="file"]{--tab-color:#cbd5e1;--tab-bg:#1e293b;--tab-bd:#475569}
+body.theme-night .tsub-btn[data-tab="paste"]{--tab-color:#2dd4bf;--tab-bg:#042f2e;--tab-bd:#115e59}
+body.theme-night .tsub-btn[data-tab="cloud"]{--tab-color:#60a5fa;--tab-bg:#172554;--tab-bd:#1e40af}
+body.theme-night .tools-fold{background:#171b22;border-color:var(--line)}
+body.theme-night .tools-fold[open]{background:var(--panel);border-color:var(--line-strong);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+body.theme-night .tools-fold summary{background:#232832;color:#e2e8f0}
+body.theme-night .tools-fold[open] summary{background:#232832;border-bottom-color:var(--line)}
+body.theme-night .tools-fold summary:hover{background:#2b323e}
+body.theme-night .tools .tbtn,body.theme-night .calc .tbtn,body.theme-night .scratch .tbtn,body.theme-night .au-shield-card .tbtn{background:#252b36;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .tools .tbtn:hover:not(:disabled),body.theme-night .calc .tbtn:hover:not(:disabled),body.theme-night .scratch .tbtn:hover:not(:disabled){background:#2f3746;border-color:#5b677c}
+body.theme-night .tools .tbtn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+body.theme-night .tools .tbtn.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+body.theme-night .tools input[type=text],body.theme-night .tools input[type=password],body.theme-night .tools input[type=search],body.theme-night .tools select,body.theme-night .calc-in{background:#14171c;color:var(--ink);border-color:var(--line-strong)}
+body.theme-night .tools .out{background:#161a20;border-color:var(--line);color:var(--ink)}
+body.theme-night .find-list li{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .find-list .k{background:#2d3748;color:#93c5fd}
+body.theme-night .find-list .w{color:#fca5a5}
+body.theme-night .find-list .s{color:#86efac}
+body.theme-night .find-list .acts button{background:#28303d;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .find-list .acts button:hover{background:#333d4e;border-color:#64748b}
+body.theme-night .preset,body.theme-night .phrase{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .preset:hover,body.theme-night .phrase:hover{background:#2a313e;border-color:var(--line-strong)}
+body.theme-night .preset-list .del,body.theme-night .phrase-list .del{background:#212630;border-color:var(--line);color:var(--muted)}
+body.theme-night .preset-list .del:hover,body.theme-night .phrase-list .del:hover{color:#fca5a5;border-color:#991b1b;background:#3b181c}
+body.theme-night .tt-theme{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .tt-theme:hover{background:#2a313e;border-color:var(--line-strong)}
+body.theme-night .tt-theme i{border-color:rgba(255,255,255,.2)}
+body.theme-night .symbols button{background:#212630;border-color:var(--line);color:var(--ink)}
+body.theme-night .symbols button:hover{background:#2d3544;border-color:var(--line-strong)}
+body.theme-night .tools .chip{background:#212630;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .tools .chip[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+body.theme-night .calc{background:var(--panel);border-color:var(--line-strong);color:var(--ink);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+body.theme-night .calc-out{color:#60a5fa}
+body.theme-night .calc-out.err{color:#fca5a5}
+body.theme-night .calc-keys button{background:#252b36;border-color:var(--line);color:var(--ink)}
+body.theme-night .calc-keys button:hover{background:#303847}
+body.theme-night .calc-keys .op{background:#1e2d47;color:#93c5fd}
+body.theme-night .calc-keys .fn{background:#3a1d20;color:#fca5a5}
+body.theme-night .scratch{background:#1a1e24;border-right-color:var(--line);color:var(--ink);box-shadow:4px 0 22px rgba(0,0,0,.45)}
+body.theme-night .scratch .tools-head{background:#232832;border-bottom-color:var(--line)}
+body.theme-night .note{background:#212630;border-color:#3a4252}
+body.theme-night .note.drag-over{background:#172554!important}
+body.theme-night .note-head{border-bottom-color:#303746;color:#cbd5e1}
+body.theme-night .note-head button{background:#2a313f;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .note-head button:hover{background:#364052;border-color:#64748b;color:#fff}
+body.theme-night .note-head button.btn-note-del:hover{background:#450a0a;border-color:#991b1b;color:#fca5a5}
+body.theme-night .note textarea{background:repeating-linear-gradient(#212630 0 23px,#2c3340 23px 24px);color:var(--ink)}
+body.theme-night .note-images{border-top-color:#3a4252;background:#1a1e26}
+body.theme-night .note-img-wrap{border-color:#475569;background:#14171c}
+body.theme-night .cloud-user{background:#212630;border-color:var(--line)}
+body.theme-night .cloud-user img{border-color:#475569}
+body.theme-night .cloud-folder-box{background:#052e16;border-color:#166534;color:#bbf7d0}
+body.theme-night .cloud-folder-box a{color:#38bdf8}
+body.theme-night .cloud-guide-box{background:#161a20;border-color:var(--line);color:#cbd5e1}
+body.theme-night .cloud-guide-box strong{color:#f1f5f9}
+body.theme-night .cloud-guide-box a{color:#60a5fa}
+body.theme-night .cloud-guide-box code{background:#252b36;color:#e2e8f0}
+body.theme-night .cloud-login-btn{background:#252b36;border-color:var(--line-strong);color:#e2e8f0}
+body.theme-night .cloud-login-btn:hover{background:#2f3746}
+body.theme-night .cloud-status.saving{background:#422006;color:#fcd34d}
+body.theme-night .cloud-status.saved{background:#064e3b;color:#6ee7b7}
+body.theme-night .cloud-status.error{background:#450a0a;color:#fca5a5}
+body.theme-night .cloud-status.synced{background:#172554;color:#93c5fd}
+body.theme-night .cloud-doc-list li{background:#212630;border-color:var(--line)}
+body.theme-night .cloud-doc-list li:hover{background:#2a313e;border-color:var(--line-strong);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+body.theme-night .cloud-doc-list li.current{background:#172554;border-color:#3b82f6}
+body.theme-night .cloud-doc-list .doc-acts button{background:#28303d;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .cloud-doc-list .doc-acts button:hover{background:#364052}
+body.theme-night .cloud-doc-list .doc-shared{background:#1e3a8a;color:#bfdbfe}
+body.theme-night .paste-box{background:#14171c;border-color:var(--line-strong);color:var(--ink)}
+body.theme-night .paste-box:focus{background:#191d24;border-color:var(--accent)}
+body.theme-night .paste-box:empty::before{color:#64748b}
+body.theme-night .pt-ok{background:#064e3b;color:#6ee7b7}
+body.theme-night .pt-changed{background:#451a03;color:#fcd34d}
+body.theme-night .pt-lost{background:#450a0a;color:#fca5a5}
+body.theme-night .pt-missing{background:#1e293b;color:#94a3b8}
+body.theme-night .warnbox{background:#35290d;border-color:#7c5c1a;color:#fde68a}
+body.theme-night .au-shield-card{background:var(--panel);color:var(--ink);border:1px solid var(--line-strong)}
+body.theme-night .au-cnt{background:#064e3b;color:#6ee7b7}
+body.theme-night .au-cnt.zero{background:#1e293b;color:#64748b}
+body.theme-night .au-tag{background:#431407;color:#fdba74}
 @media print{.tools,.calc,.scratch{display:none!important}}
 `;
     document.head.append(css);
@@ -2208,9 +2452,9 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     </div>
 
     <\!-- แถบแสดงโฟลเดอร์เฉพาะใน Google Drive -->
-    <div id="cloudFolderBox" hidden style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:8px 10px;margin:8px 0;font-size:12px;display:flex;align-items:center;justify-content:space-between">
+    <div id="cloudFolderBox" class="cloud-folder-box" hidden>
       <span>📁 โฟลเดอร์: <b id="cloudFolderName">E-Office Documents</b></span>
-      <a id="cloudFolderLink" href="https://drive.google.com" target="_blank" rel="noopener" style="color:#0369a1;font-weight:600;text-decoration:none">เปิดใน Drive ↗</a>
+      <a id="cloudFolderLink" href="https://drive.google.com" target="_blank" rel="noopener">เปิดใน Drive ↗</a>
     </div>
 
     <div id="cloudStatusMsg" class="cloud-status synced" hidden></div>
@@ -2247,14 +2491,14 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
           <button type="button" class="tbtn" id="btnClearGdriveClient">ล้างค่า</button>
         </div>
         <p class="hint" id="cloudCfgStatus"></p>
-        <div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:11.5px;line-height:1.55;color:#334155">
-          <strong style="color:#0f172a">วิธีรับ Client ID ฟรี (ใช้โปรเจกต์เดิมได้ทันที ไม่ติด Limit):</strong>
+        <div class="cloud-guide-box">
+          <strong>วิธีรับ Client ID ฟรี (ใช้โปรเจกต์เดิมได้ทันที ไม่ติด Limit):</strong>
           <ol style="margin:4px 0 0;padding-left:18px">
-            <li>เปิด <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener" style="color:#2563eb">Google Cloud Console &gt; Credentials</a> (เลือกโปรเจกต์เดิมที่มีอยู่)</li>
-            <li>ไปที่ <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener" style="color:#2563eb">Enabled APIs</a> ค้นหา <b>Google Drive API</b> แล้วกด <b>Enable</b></li>
+            <li>เปิด <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Google Cloud Console &gt; Credentials</a> (เลือกโปรเจกต์เดิมที่มีอยู่)</li>
+            <li>ไปที่ <a href="https://console.cloud.google.com/apis/library/drive.googleapis.com" target="_blank" rel="noopener">Enabled APIs</a> ค้นหา <b>Google Drive API</b> แล้วกด <b>Enable</b></li>
             <li>คลิก <b>Create Credentials &gt; OAuth client ID</b></li>
             <li>เลือก Application type เป็น <b>Web application</b></li>
-            <li>ในช่อง <b>Authorized JavaScript origins</b> ให้ใส่ Origin นี้ของคุณ:<br><code id="currentOriginBadge" style="background:#e2e8f0;padding:2px 6px;border-radius:4px;font-weight:600;display:inline-block;margin-top:2px"></code></li>
+            <li>ในช่อง <b>Authorized JavaScript origins</b> ให้ใส่ Origin นี้ของคุณ:<br><code id="currentOriginBadge"></code></li>
             <li>กด Create แล้วคัดลอก Client ID มาวางในช่องด้านบน</li>
           </ol>
         </div>
@@ -2268,6 +2512,20 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     <p class="hint">ชื่อนี้ใช้เป็นชื่อไฟล์ตอนบันทึก (ค่าเริ่มต้นเป็น ร่าง-วันเวลา)</p>
     <div class="row"><button type="button" class="tbtn primary" data-act="fileDownload">บันทึกเป็นไฟล์ (ดาวน์โหลด)</button><button type="button" class="tbtn" data-act="fileLink" id="fileLinkBtn">บันทึกลงไฟล์อัตโนมัติ</button></div>
     <div class="row"><button type="button" class="tbtn" data-act="fileOpen">เปิดไฟล์…</button></div>
+
+    <details class="tools-fold" id="snapFold" open>
+      <summary><span class="fold-icon">🕒</span> จุดกู้คืนอัตโนมัติ (Version History)</summary>
+      <div class="fold-body">
+        <p class="hint">บันทึกจุดกู้คืนอัตโนมัติในเบราว์เซอร์ (IndexedDB) ใช้ย้อนกลับเอกสารก่อนหน้าได้ทันที</p>
+        <div class="row">
+          <button type="button" class="tbtn primary" data-act="snapCreate">💾 บันทึกจุดกู้คืนตอนนี้</button>
+          <button type="button" class="tbtn" data-act="snapClear" id="snapClearBtn">ล้างประวัติ</button>
+        </div>
+        <ul class="find-list" id="snapList"></ul>
+        <p class="hint" id="snapHint"></p>
+      </div>
+    </details>
+
     <h3>ไฟล์ที่เคยบันทึก/เปิด</h3>
     <ul class="find-list" id="recentList"></ul>
     <p class="hint" id="recentHint"></p>
@@ -2378,6 +2636,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     <p class="hint">ทดสอบความเข้ากันได้ของรูปแบบเมื่อคัดลอกไปวางในระบบ e-Office จริง</p>
     <div class="row"><button type="button" class="tbtn primary" data-act="pasteCopy">1) คัดลอกชุดทดสอบ</button><button type="button" class="tbtn" data-act="pasteRead">4) อ่านจากคลิปบอร์ด</button></div>
     <div id="pasteBox" class="paste-box" contenteditable="true" role="textbox" aria-label="วางผลที่คัดลอกกลับมาจาก e-Office" data-placeholder="หรือคลิกที่นี่แล้วกด Ctrl+V…"></div>
+    <div class="row"><label class="inline"><input type="checkbox" id="pasteSafeFontAuto"> แปลงช่องไฟแคบเป็นบีบฟอนต์อัตโนมัติตอนคัดลอก (กัน e-Office ลบ)</label></div>
     <div id="pasteStatus" class="hint"></div>
     <div id="pasteSummary"></div>
     <ul class="find-list" id="pasteList"></ul>
@@ -2879,6 +3138,50 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     // ================= ไฟล์ =================
     let recent = [];
+    let snapItems = [];
+    const SNAP_REASON_TH = {
+      auto: 'อัตโนมัติ',
+      manual: 'บันทึกเอง',
+      'before-restore': 'ก่อนกู้คืน',
+      'before-new': 'ก่อนสร้างเอกสารใหม่',
+      'before-open': 'ก่อนเปิดไฟล์ใหม่',
+      'before-clear': 'ก่อนล้างเอกสาร',
+      cloud: 'ก่อนโหลดจาก Cloud',
+    };
+    async function renderSnapshots() {
+      const listEl = $('#snapList'), hintEl = $('#snapHint'), clearBtn = $('#snapClearBtn');
+      if (!listEl) return;
+      if (!ed.snapshots?.list) {
+        listEl.innerHTML = '';
+        if (hintEl) hintEl.textContent = 'เบราว์เซอร์นี้ไม่รองรับจุดกู้คืนอัตโนมัติ';
+        if (clearBtn) clearBtn.disabled = true;
+        return;
+      }
+      try {
+        const items = await ed.snapshots.list();
+        snapItems = Array.isArray(items) ? items : [];
+      } catch {
+        snapItems = [];
+      }
+      if (clearBtn) clearBtn.disabled = !snapItems.length;
+      if (!snapItems.length) {
+        listEl.innerHTML = '';
+        if (hintEl) hintEl.textContent = 'ยังไม่มีจุดกู้คืน — ระบบจะบันทึกให้อัตโนมัติระหว่างพิมพ์ หรือกด “💾 บันทึกจุดกู้คืนตอนนี้”';
+        return;
+      }
+      listEl.innerHTML = snapItems.map((s, i) => {
+        const tsStr = s.ts ? new Date(s.ts).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'medium' }) : '-';
+        const reasonLabel = SNAP_REASON_TH[s.reason] || s.reason || 'อัตโนมัติ';
+        const pages = s.pageCount ?? 1;
+        const chars = typeof s.chars === 'number' ? s.chars.toLocaleString('th-TH') : '0';
+        return `<li>
+          <span class="k">${esc(reasonLabel)}</span><strong>${esc(s.name || 'เอกสารไม่มีชื่อ')}</strong>
+          <span class="n">🕒 ${esc(tsStr)} · ${esc(String(pages))} หน้า · ${esc(chars)} ตัวอักษร</span>
+          <span class="acts"><button type="button" data-snap-idx="${i}">กู้คืน</button></span>
+        </li>`;
+      }).join('');
+      if (hintEl) hintEl.textContent = `มีทั้งหมด ${snapItems.length} จุดกู้คืน (เก็บในเครื่องนี้)`;
+    }
     async function renderRecent() {
       $('#fileName').value = ed.docName();
       $('#fileLinkBtn').hidden = !ed.canUseFiles;
@@ -2894,8 +3197,26 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         ? 'เปิดไฟล์ร่างของแอปนี้แล้ว การแก้ไขจะบันทึกทับไฟล์นั้นอัตโนมัติ (เบราว์เซอร์อาจถามสิทธิ์ก่อน)'
         : 'ยังไม่มี — ไฟล์ที่ผูกด้วย “บันทึกลงไฟล์อัตโนมัติ” หรือเปิดด้วย “เปิดไฟล์…” จะแสดงที่นี่ (ไฟล์ที่ดาวน์โหลดให้เปิดด้วย “เปิดไฟล์…”)';
     }
-    onTab.file = renderRecent;
+    onTab.file = () => { renderRecent(); renderSnapshots(); };
     document.addEventListener('eoffice:recent', () => { if (!$('section[data-panel="file"]', panel).hidden) renderRecent(); });
+    document.addEventListener('eoffice:snapshots-updated', () => { renderSnapshots(); });
+    $('#snapList')?.addEventListener('click', async e => {
+      const b = e.target.closest('[data-snap-idx]');
+      if (!b || !ed.snapshots?.restore) return;
+      const item = snapItems[+b.dataset.snapIdx];
+      if (!item) return;
+      const tsStr = item.ts ? new Date(item.ts).toLocaleString('th-TH') : '';
+      if (!confirm(`กู้คืนเอกสาร “${item.name || 'เอกสารไม่มีชื่อ'}” จากเวลา ${tsStr} ใช่หรือไม่?`)) return;
+      const ok = await ed.snapshots.restore(item.id);
+      if (ok) {
+        $('#fileName').value = ed.docName();
+        say('กู้คืนจุดบันทึกเรียบร้อยแล้ว');
+        await renderSnapshots();
+      } else {
+        say('ไม่พบจุดกู้คืนนี้แล้ว');
+      }
+    });
+    renderSnapshots();
     $('#recentList').addEventListener('click', async e => {
       const b = e.target.closest('[data-recent]');
       if (!b) return;
@@ -2934,16 +3255,42 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     const currentOriginBadge = $('#currentOriginBadge', panel);
 
     let cloudStatusTimer = null;
+    let cloudTokenExpiredAt = 0;
     function showCloudStatus(msg, type = 'synced', timeout = 4000) {
       if (!cloudStatusMsg) return;
+      clearTimeout(cloudStatusTimer);
       cloudStatusMsg.textContent = msg;
       cloudStatusMsg.className = `cloud-status ${type}`;
       cloudStatusMsg.hidden = false;
       if (timeout) {
-        clearTimeout(cloudStatusTimer);
         cloudStatusTimer = setTimeout(() => { cloudStatusMsg.hidden = true; }, timeout);
       }
     }
+    function showCloudTokenExpired(msg) {
+      if (!cloudStatusMsg) return;
+      clearTimeout(cloudStatusTimer);
+      cloudTokenExpiredAt = Date.now();
+      cloudStatusMsg.className = 'cloud-status error';
+      cloudStatusMsg.hidden = false;
+      cloudStatusMsg.innerHTML = `<span>⚠️ ${esc(msg || 'สิทธิ์การเชื่อมต่อ Google Drive หมดอายุแล้ว กรุณาต่ออายุสิทธิ์เพื่อบันทึกต่อ')}</span>`
+        + `<button type="button" class="tbtn" id="btnCloudRenewToken">🔄 ต่ออายุสิทธิ์ Google Drive</button>`;
+    }
+    cloudStatusMsg?.addEventListener('click', async e => {
+      const btn = e.target.closest('#btnCloudRenewToken');
+      if (!btn) return;
+      const c = window.eofficeCloud;
+      if (!c) return;
+      btn.disabled = true;
+      btn.textContent = 'กำลังต่ออายุสิทธิ์…';
+      try {
+        if (typeof c.refreshToken === 'function') await c.refreshToken();
+        else if (typeof c.signIn === 'function') await c.signIn();
+        cloudTokenExpiredAt = 0;
+        showCloudStatus('ต่ออายุสิทธิ์ Google Drive สำเร็จแล้ว', 'saved');
+      } catch (err) {
+        showCloudTokenExpired('ต่ออายุสิทธิ์ไม่สำเร็จ: ' + (err?.message || err));
+      }
+    });
 
     function renderCloudUser(u) {
       if (!cloudUserInfo) return;
@@ -3016,7 +3363,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
           ${sizeStr ? `<span style="font-size:11px;color:var(--muted)">${sizeStr}</span>` : ''}
           <span class="doc-time">${timeStr}</span>
           <span class="doc-acts">
-            ${d.webViewLink ? `<a href="${esc(d.webViewLink)}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;display:inline-flex;align-items:center;padding:2px 6px;font-size:11px" title="เปิดดูใน Google Drive" onclick="event.stopPropagation()">Drive ↗</a>` : ''}
+            ${d.webViewLink ? `<a href="${esc(d.webViewLink)}" target="_blank" rel="noopener" class="tbtn" style="text-decoration:none;display:inline-flex;align-items:center;padding:2px 6px;font-size:11px" title="เปิดดูใน Google Drive">Drive ↗</a>` : ''}
             <button type="button" data-cloud-act="del" data-doc-id="${esc(d.id)}" data-doc-name="${esc(d.name)}" title="ลบไฟล์นี้">🗑️</button>
           </span>
         </li>`;
@@ -3042,28 +3389,38 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     // Bind Cloud Events
     document.addEventListener('eoffice:cloud:ready', e => {
+      cloudTokenExpiredAt = 0;
       renderCloudUser(e.detail?.user || window.eofficeCloud?.getUser());
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:saving', () => showCloudStatus('กำลังบันทึกไปยัง Google Drive…', 'saving', 0));
     document.addEventListener('eoffice:cloud:saved', e => {
+      cloudTokenExpiredAt = 0;
       showCloudStatus(`บันทึกเรียบร้อย (${e.detail.name})`, 'saved');
       updateCloudDocBadge();
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:loading', () => showCloudStatus('กำลังโหลดเอกสารจาก Google Drive…', 'saving', 0));
     document.addEventListener('eoffice:cloud:loaded', e => {
+      cloudTokenExpiredAt = 0;
       showCloudStatus(`โหลดสำเร็จ: ${e.detail.name}`, 'saved');
       updateCloudDocBadge();
       renderCloudDocList();
     });
-    document.addEventListener('eoffice:cloud:error', e => showCloudStatus(e.detail.message, 'error', 6000));
+    document.addEventListener('eoffice:cloud:token-expired', e => {
+      showCloudTokenExpired(e.detail?.message);
+    });
+    document.addEventListener('eoffice:cloud:error', e => {
+      if (cloudTokenExpiredAt && Date.now() - cloudTokenExpiredAt < 1000) return;
+      showCloudStatus(e.detail.message, 'error', 6000);
+    });
     document.addEventListener('eoffice:cloud:deleted', () => {
       updateCloudDocBadge();
       renderCloudDocList();
     });
     document.addEventListener('eoffice:cloud:new', () => updateCloudDocBadge());
     document.addEventListener('eoffice:cloud:signout', () => {
+      cloudTokenExpiredAt = 0;
       renderCloudUser(null);
       renderCloudDocList();
     });
@@ -3149,6 +3506,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     });
 
     cloudDocList?.addEventListener('click', async e => {
+      if (e.target.closest('a')) return;
       const c = window.eofficeCloud;
       if (!c) return;
       const actBtn = e.target.closest('[data-cloud-act]');
@@ -3378,6 +3736,19 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         ed.fileAutosave();
       },
       fileOpen() { ed.openPicker(); },
+      async snapCreate() {
+        if (!ed.snapshots?.create) { say('ระบบจุดกู้คืนยังไม่พร้อม'); return; }
+        await ed.snapshots.create('manual');
+        await renderSnapshots();
+        say('บันทึกจุดกู้คืนเรียบร้อยแล้ว');
+      },
+      async snapClear() {
+        if (!ed.snapshots?.clear) return;
+        if (!confirm('ล้างประวัติจุดกู้คืนทั้งหมดในเครื่องนี้ใช่หรือไม่?')) return;
+        await ed.snapshots.clear();
+        await renderSnapshots();
+        say('ล้างประวัติจุดกู้คืนแล้ว');
+      },
     });
 
     // ================= เครื่องคิดเลข =================
@@ -4358,25 +4729,44 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     });
 
     // ================= ทดสอบการวางใน e-Office =================
-    // ผลทดสอบเก็บในเบราว์เซอร์นี้ และใช้ปรับการส่งออก (ถอด Word Joiner / ใช้ช่องว่างแทนแท็บ) กับเตือนตอนคัดลอก
+    // ผลทดสอบเก็บในเบราว์เซอร์นี้ และใช้ปรับการส่งออก (ถอด Word Joiner / ใช้ช่องว่างแทนแท็บ / แปลงช่องไฟแคบเป็นบีบฟอนต์) กับเตือนตอนคัดลอก
     const PT = window.eofficePasteTest;
     const PASTE_KEY = 'eoffice-editor:pastetest';
+    const SAFE_FONT_KEY = 'eoffice-editor:safe-font-auto';
+    const pasteSafeFontAuto = $('#pasteSafeFontAuto');
     let pasteSaved = (() => { try { return JSON.parse(store.get(PASTE_KEY) || 'null'); } catch { return null; } })();
     const ICON = { ok: ['✓', 'pt-ok', 'รอด'], changed: ['≈', 'pt-changed', 'เปลี่ยน'], lost: ['✗', 'pt-lost', 'หาย'], missing: ['?', 'pt-missing', 'ไม่พบ'] };
+    function effectivePasteProfile() {
+      const results = pasteSaved?.results;
+      const base = results ? PT.profileOf(results) : { stripWJ: false, tabsAsSpaces: false, safeFontFallback: false };
+      const savedPref = store.get(SAFE_FONT_KEY);
+      const safeFontFallback = savedPref === '1' ? true : savedPref === '0' ? false : !!base.safeFontFallback;
+      return { ...base, safeFontFallback };
+    }
     function applyPasteProfile() {
       const results = pasteSaved?.results;
-      ed.setExportProfile(results ? PT.profileOf(results) : {});
-      ed.setCopyAdvisor(results ? html => PT.adviceFor(results, html) : null);
+      const prof = effectivePasteProfile();
+      if (pasteSafeFontAuto) pasteSafeFontAuto.checked = !!prof.safeFontFallback;
+      ed.setExportProfile(prof);
+      ed.setCopyAdvisor(results ? html => PT.adviceFor(results, html, prof) : null);
     }
     function renderPasteResults() {
       const sum = $('#pasteSummary'), list = $('#pasteList');
-      if (!pasteSaved) { sum.innerHTML = ''; list.innerHTML = ''; return; }
+      const profile = effectivePasteProfile();
+      if (!pasteSaved) {
+        sum.innerHTML = profile.safeFontFallback
+          ? '<div class="hint">ปรับการส่งออกอัตโนมัติ: แปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอก</div>'
+          : '';
+        list.innerHTML = '';
+        return;
+      }
       const rs = pasteSaved.results, count = s => rs.filter(r => r.state === s).length;
       sum.innerHTML = `<div class="hint">ผลทดสอบเมื่อ ${esc(new Date(pasteSaved.at).toLocaleString('th-TH'))} (เก็บในเบราว์เซอร์นี้)</div>
         <div class="pt-sum">${['ok', 'changed', 'lost', 'missing'].filter(s => count(s)).map(s => `<span class="pt-pill ${ICON[s][1]}">${ICON[s][0]} ${ICON[s][2]} ${count(s)}</span>`).join('')}<span class="pt-pill pt-missing">จาก ${rs.length} ข้อ</span></div>`;
-      const profile = PT.profileOf(rs), notes = [];
+      const notes = [];
       if (profile.stripWJ) notes.push('การส่งออกจะถอด Word Joiner ออก');
       if (profile.tabsAsSpaces) notes.push('การส่งออกจะใช้ช่องว่างห้ามตัด 8 ตัวแทนแท็บ');
+      if (profile.safeFontFallback) notes.push('แปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอก');
       if (notes.length) sum.innerHTML += `<div class="hint">ปรับการส่งออกอัตโนมัติ: ${notes.join(' · ')}</div>`;
       // ข้อที่ไม่ผ่านขึ้นก่อน เรียงตามความรุนแรง
       const order = { lost: 0, changed: 1, missing: 2, ok: 3 };
@@ -4385,6 +4775,14 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         return `<li><div class="pt-row"><span class="pt-icon ${cls}" style="background:none">${ic}</span><span><b>${esc(r.id)}</b> ${esc(r.label)} <span class="n" style="display:inline">— ${esc(r.detail || '')}</span></span>${r.state !== 'ok' ? `<span class="n">ผลกระทบ: ${esc(r.impact || '')}</span>` : ''}</div></li>`;
       }).join('');
     }
+    pasteSafeFontAuto?.addEventListener('change', () => {
+      store.set(SAFE_FONT_KEY, pasteSafeFontAuto.checked ? '1' : '0');
+      applyPasteProfile();
+      renderPasteResults();
+      say(pasteSafeFontAuto.checked
+        ? 'เปิดการแปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt อัตโนมัติเมื่อคัดลอกแล้ว'
+        : 'ปิดการแปลงช่องไฟแคบเป็นบีบฟอนต์อัตโนมัติแล้ว');
+    });
     function showPasteAnalysis(html) {
       const a = PT.analyze(html);
       if (a.found === 0) { $('#pasteStatus').textContent = 'ไม่พบรหัสทดสอบ [Txx] ในสิ่งที่วาง — ตรวจว่าคัดลอกจากหน้า e-Office ที่วางชุดทดสอบไว้'; return; }
@@ -4776,7 +5174,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
     showTab(store.get(KEY.tab) || 'num');
     if (store.get(KEY.panel) === '1') setOpen(true);
-    window.eofficeTools = { bahtText, thaiDate, scanOffline, replaceInDoc, toThai, toArabic, showTab, setOpen };
+    window.eofficeTools = { bahtText, thaiDate, scanOffline, replaceInDoc, toThai, toArabic, showTab, setOpen, applyTheme };
   }
 })();
 
@@ -4828,7 +5226,10 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
   let folderLink = null;              // ลิงก์ไปยังโฟลเดอร์ใน Google Drive
   let autoSaveEnabled = false;
   let autoSaveTimer = null;
+  let autoSaveBound = false;
   let isSaving = false;
+  let pendingSave = false;
+  let isLoadingDoc = false;
   let lastSavedJson = '';
 
   // Google Drive State
@@ -4862,13 +5263,15 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
   // ================= Serialization =================
   function serializeDoc() {
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
     if (!ed) return null;
     const snap = ed.snapshotAll();
     const data = {
       v: 2,
       name: ed.docName(),
       cur: snap.cur,
-      pages: snap.pages.map(p => p.delta.ops),
+      pages: snap.pages.map(p => (p.delta && Array.isArray(p.delta.ops) ? p.delta.ops : p.delta)),
+      pageMeta: snap.pages.map(p => p.meta || null),
     };
     try {
       const s = ed.settings();
@@ -4878,18 +5281,77 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
   }
 
   function deserializeDoc(docData) {
-    if (!ed || !docData || !Array.isArray(docData.pages)) return false;
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
+    if (typeof docData === 'string') {
+      try { docData = JSON.parse(docData); } catch { return false; }
+    }
+    if (!ed || !docData || !Array.isArray(docData.pages) || !docData.pages.length) return false;
     const { Delta } = ed;
-    if (docData.name) {
-      const cleanName = docData.name.replace(/\.eoffice$/i, '');
-      ed.docName(cleanName);
+    isLoadingDoc = true;
+    try {
+      if (docData.name) {
+        const cleanName = String(docData.name).replace(/\.eoffice$/i, '');
+        if (typeof ed.setDocName === 'function') ed.setDocName(cleanName);
+        else if (typeof ed.docName === 'function') ed.docName(cleanName);
+      }
+      if (docData.settings && typeof docData.settings === 'object') {
+        try {
+          if (typeof ed.applySettings === 'function') {
+            ed.applySettings(docData.settings);
+          } else if (typeof ed.setSetting === 'function') {
+            const allowed = ['profile', 'listDigits', 'pageNumbers', 'pageDigits', 'textWidth', 'marginPreset'];
+            for (const k of allowed) {
+              if (docData.settings[k] !== undefined) {
+                if (k === 'textWidth' && typeof ed.setTextWidth === 'function') ed.setTextWidth(docData.settings[k]);
+                else if (k === 'marginPreset' && typeof ed.setMarginPreset === 'function') ed.setMarginPreset(docData.settings[k]);
+                else ed.setSetting(k, docData.settings[k]);
+              }
+            }
+          }
+        } catch {}
+      }
+      const pageDeltas = docData.pages.map(ops => (ops instanceof Delta ? ops : new Delta(ops)));
+      const pageMetas = Array.isArray(docData.pageMeta) ? docData.pageMeta : null;
+      const curIdx = Number.isInteger(docData.cur) && docData.cur >= 0
+        ? Math.min(docData.cur, pageDeltas.length - 1)
+        : 0;
+      if (typeof ed.loadPages === 'function') {
+        ed.loadPages(pageDeltas, curIdx, pageMetas);
+      } else if (typeof ed.restoreAll === 'function') {
+        ed.restoreAll({
+          cur: curIdx,
+          pages: pageDeltas.map((d, i) => ({
+            delta: d,
+            stack: { undo: [], redo: [] },
+            meta: pageMetas ? (pageMetas[i] || null) : null
+          }))
+        });
+      } else {
+        return false;
+      }
+      return true;
+    } finally {
+      isLoadingDoc = false;
     }
-    if (docData.settings) {
-      try { ed.settings(docData.settings); } catch {}
-    }
-    const pageDeltas = docData.pages.map(ops => new Delta(ops));
-    ed.loadPages(pageDeltas, docData.cur || 0);
-    return true;
+  }
+
+  // ================= Token Validity & 401 Recovery =================
+  function isTokenValid() {
+    return !!accessToken && (!tokenExpiry || tokenExpiry > Date.now() + 60000);
+  }
+
+  function handleAuthExpired(contextMsg = '') {
+    accessToken = null;
+    tokenExpiry = 0;
+    try {
+      sessionStorage.removeItem(KEY_SESSION_TOKEN);
+      sessionStorage.removeItem(KEY_SESSION_EXPIRY);
+    } catch {}
+    const base = 'สิทธิ์การเชื่อมต่อ Google Drive หมดอายุ กรุณาต่ออายุสิทธิ์เพื่อใช้งานต่อ (งานในเครื่องยังอยู่ครบ)';
+    const message = contextMsg ? `${base} — ${contextMsg}` : base;
+    emit('eoffice:cloud:error', { message, code: 401, expired: true });
+    emit('eoffice:cloud:token-expired', { message });
+    if (ed) ed.say(`🔑 ${message}`);
   }
 
   // ================= Google Identity Services (GIS) =================
@@ -4909,8 +5371,13 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     if (gisLoaded && window.google?.accounts?.oauth2) return;
     if (gisLoading) return gisLoading;
     gisLoading = (async () => {
-      await loadScript(GIS_SRC);
-      gisLoaded = true;
+      try {
+        await loadScript(GIS_SRC);
+        gisLoaded = true;
+      } catch (err) {
+        gisLoading = null;
+        throw err;
+      }
     })();
     return gisLoading;
   }
@@ -4940,10 +5407,21 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
           sessionStorage.setItem(KEY_SESSION_EXPIRY, String(tokenExpiry));
         } catch {}
 
-        await fetchUserProfile();
-        await ensureFolder();
-        await listMyDocs();
-        emit('eoffice:cloud:ready', { user, folderLink });
+        try {
+          await fetchUserProfile();
+          if (isTokenValid()) {
+            await ensureFolder();
+            await listMyDocs();
+            if (autoSaveEnabled && currentDocId && !autoSaveBound) setupAutoSave();
+            emit('eoffice:cloud:ready', { user, folderLink });
+          }
+        } catch (err) {
+          emit('eoffice:cloud:error', { message: 'เชื่อมต่อ Google Drive ไม่สำเร็จ: ' + (err?.message || err) });
+        }
+      },
+      error_callback: (err) => {
+        console.warn('[E-Office Cloud] Google Auth popup/token error:', err);
+        emit('eoffice:cloud:error', { message: 'ไม่สามารถยืนยันตัวตน Google ได้: ' + (err?.message || err?.type || 'ถูกยกเลิก') });
       }
     });
 
@@ -4955,7 +5433,17 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         accessToken = savedToken;
         tokenExpiry = savedExp;
         await fetchUserProfile();
-        await ensureFolder();
+        if (isTokenValid()) {
+          await ensureFolder();
+          try {
+            if (!currentDocId) currentDocId = localStorage.getItem(KEY_CURRENT_DOC) || null;
+          } catch {}
+          if (autoSaveEnabled && currentDocId && !autoSaveBound) setupAutoSave();
+          if (user) emit('eoffice:cloud:ready', { user, folderLink });
+        }
+      } else if (savedToken) {
+        sessionStorage.removeItem(KEY_SESSION_TOKEN);
+        sessionStorage.removeItem(KEY_SESSION_EXPIRY);
       }
     } catch {}
 
@@ -4963,11 +5451,15 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
   }
 
   async function fetchUserProfile() {
-    if (!accessToken) return null;
+    if (!isTokenValid()) return null;
     try {
       const res = await fetch(USERINFO_API, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('ยืนยันตัวตน Google ไม่ผ่าน');
+        return null;
+      }
       if (!res.ok) throw new Error('ไม่สามารถดึงข้อมูลโปรไฟล์ได้');
       const info = await res.json();
       user = {
@@ -4986,8 +5478,11 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
   // ================= Google Drive Folder & File CRUD =================
   async function ensureFolder() {
+    if (!isTokenValid()) {
+      if (accessToken || user) handleAuthExpired('ตรวจสอบโฟลเดอร์ Google Drive');
+      return null;
+    }
     if (folderId) return folderId;
-    if (!accessToken) return null;
 
     try {
       // 1. ค้นหาว่ามีโฟลเดอร์ "E-Office Documents" อยู่แล้วหรือไม่
@@ -4995,6 +5490,11 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       const searchRes = await fetch(`${DRIVE_API}/files?q=${q}&fields=files(id,name,webViewLink)`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+
+      if (searchRes.status === 401) {
+        handleAuthExpired('ค้นหาโฟลเดอร์ Google Drive');
+        return null;
+      }
 
       if (searchRes.ok) {
         const data = await searchRes.json();
@@ -5019,6 +5519,11 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         })
       });
 
+      if (createRes.status === 401) {
+        handleAuthExpired('สร้างโฟลเดอร์ Google Drive');
+        return null;
+      }
+
       if (!createRes.ok) {
         const err = await createRes.text();
         throw new Error(`สร้างโฟลเดอร์ Google Drive ไม่สำเร็จ: ${err}`);
@@ -5034,12 +5539,34 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     }
   }
 
+  function flushPendingSave() {
+    if (!pendingSave) return;
+    pendingSave = false;
+    if (!user) return;
+    if (provider === 'gdrive' && !isTokenValid()) return;
+    const latestJson = serializeDoc();
+    if (latestJson && latestJson !== lastSavedJson) {
+      setTimeout(() => { saveToCloud(); }, 0);
+    }
+  }
+
   async function saveToDrive(options = {}) {
-    if (!accessToken || !user) {
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถบันทึกลง Google Drive ได้');
+      } else {
+        emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนบันทึก' });
+      }
+      return null;
+    }
+    if (!user) {
       emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนบันทึก' });
       return null;
     }
-    if (isSaving) return currentDocId;
+    if (isSaving) {
+      pendingSave = true;
+      return currentDocId;
+    }
     isSaving = true;
     emit('eoffice:cloud:saving', {});
 
@@ -5048,6 +5575,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       if (!json) throw new Error('ไม่สามารถอ่านเนื้อหาเอกสารได้');
 
       const fid = await ensureFolder();
+      if (!fid) return null;
       const docName = (ed?.docName() || 'เอกสารไม่มีชื่อ').trim();
       const fileName = docName.endsWith('.eoffice') ? docName : `${docName}.eoffice`;
 
@@ -5094,6 +5622,11 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         body: multipartBody
       });
 
+      if (res.status === 401) {
+        handleAuthExpired('บันทึกเอกสารไม่สำเร็จ (401)');
+        return null;
+      }
+
       if (!res.ok) {
         const errText = await res.text();
         throw new Error(`Google Drive API error (${res.status}): ${errText}`);
@@ -5104,6 +5637,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       currentDocLink = file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`;
       lastSavedJson = json;
       try { localStorage.setItem(KEY_CURRENT_DOC, file.id); } catch {}
+      if (autoSaveEnabled && !autoSaveBound) setupAutoSave();
 
       emit('eoffice:cloud:saved', {
         docId: file.id,
@@ -5113,17 +5647,22 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       if (ed) ed.say(`📁 บันทึกลง Google Drive แล้ว — ${docName}`);
       return file.id;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + err.message });
-      if (ed) ed.say('❌ บันทึกลง Google Drive ไม่สำเร็จ: ' + err.message);
+      emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + (err?.message || err) });
+      if (ed) ed.say('❌ บันทึกลง Google Drive ไม่สำเร็จ: ' + (err?.message || err));
       return null;
     } finally {
       isSaving = false;
+      flushPendingSave();
     }
   }
 
   async function loadFromDrive(fileId) {
-    if (!accessToken) {
-      emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนเปิดไฟล์' });
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถเปิดไฟล์จาก Google Drive ได้');
+      } else {
+        emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนเปิดไฟล์' });
+      }
       return null;
     }
     emit('eoffice:cloud:loading', {});
@@ -5133,6 +5672,10 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       const metaRes = await fetch(`${DRIVE_API}/files/${fileId}?fields=id,name,webViewLink`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (metaRes.status === 401) {
+        handleAuthExpired('เปิดไฟล์ไม่สำเร็จ (401)');
+        return null;
+      }
       if (!metaRes.ok) throw new Error('ไม่พบไฟล์นี้ใน Google Drive');
       const meta = await metaRes.json();
 
@@ -5140,16 +5683,23 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       const contentRes = await fetch(`${DRIVE_API}/files/${fileId}?alt=media`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (contentRes.status === 401) {
+        handleAuthExpired('ดาวน์โหลดเนื้อหาไฟล์ไม่สำเร็จ (401)');
+        return null;
+      }
       if (!contentRes.ok) throw new Error('ไม่สามารถดาวน์โหลดเนื้อหาไฟล์ได้');
       const data = await contentRes.json();
 
-      if (!data || !data.pages) throw new Error('รูปแบบเอกสาร E-Office ไม่ถูกต้อง');
+      if (!data || !Array.isArray(data.pages)) throw new Error('รูปแบบเอกสาร E-Office ไม่ถูกต้อง');
+
+      if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+      pendingSave = false;
 
       deserializeDoc(data);
 
       currentDocId = fileId;
       currentDocLink = meta.webViewLink || `https://drive.google.com/file/d/${fileId}/view`;
-      lastSavedJson = JSON.stringify(data);
+      lastSavedJson = serializeDoc() || JSON.stringify(data);
       try { localStorage.setItem(KEY_CURRENT_DOC, fileId); } catch {}
 
       if (autoSaveEnabled) setupAutoSave();
@@ -5162,20 +5712,30 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       if (ed) ed.say(`📂 เปิดเอกสารจาก Google Drive สำเร็จ — ${meta.name}`);
       return data;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + err.message });
-      if (ed) ed.say('❌ เปิดจาก Google Drive ไม่สำเร็จ: ' + err.message);
+      emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+      if (ed) ed.say('❌ เปิดจาก Google Drive ไม่สำเร็จ: ' + (err?.message || err));
       return null;
     }
   }
 
   async function listDriveDocs() {
-    if (!accessToken) return [];
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถโหลดรายการไฟล์จาก Google Drive ได้');
+      }
+      return [];
+    }
     try {
       const fid = await ensureFolder();
+      if (!fid) return [];
       const q = encodeURIComponent(`'${fid}' in parents and trashed = false`);
       const res = await fetch(`${DRIVE_API}/files?q=${q}&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,size,webViewLink)`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('โหลดรายการไฟล์ไม่สำเร็จ (401)');
+        return [];
+      }
       if (!res.ok) throw new Error('ไม่สามารถอ่านรายการไฟล์ได้');
       const data = await res.json();
       const files = (data.files || []).map(f => ({
@@ -5189,18 +5749,27 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       emit('eoffice:cloud:list', { docs: files, folderLink });
       return files;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + err.message });
+      emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
       return [];
     }
   }
 
   async function deleteDriveDoc(fileId) {
-    if (!accessToken) return false;
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถลบไฟล์ใน Google Drive ได้');
+      }
+      return false;
+    }
     try {
       const res = await fetch(`${DRIVE_API}/files/${fileId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('ลบไฟล์ไม่สำเร็จ (401)');
+        return false;
+      }
       if (!res.ok && res.status !== 404) throw new Error('ลบไฟล์ไม่สำเร็จ');
 
       if (currentDocId === fileId) {
@@ -5213,7 +5782,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       await listDriveDocs();
       return true;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + err.message });
+      emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
       return false;
     }
   }
@@ -5273,12 +5842,17 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
         if (ed) ed.say('⚙️ กรุณาใส่ Google Client ID ก่อนเข้าสู่ระบบ');
         return false;
       }
-      if (!tokenClient) await initGIS();
-      if (tokenClient) {
-        tokenClient.requestAccessToken({ prompt: 'select_account' });
-        return true;
+      try {
+        if (!tokenClient) await initGIS();
+        if (tokenClient) {
+          tokenClient.requestAccessToken({ prompt: 'select_account' });
+          return true;
+        }
+        return false;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'ล็อกอินไม่สำเร็จ: ' + (err?.message || err) });
+        return false;
       }
-      return false;
     } else {
       if (!fbInitialized && !(await initFirebase())) {
         emit('eoffice:cloud:need-config', { provider: 'firebase' });
@@ -5298,10 +5872,35 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     }
   }
 
+  async function refreshToken() {
+    if (provider !== 'gdrive') return false;
+    const clientId = getGdriveClientId();
+    if (!clientId) {
+      emit('eoffice:cloud:need-config', { provider: 'gdrive' });
+      if (ed) ed.say('⚙️ กรุณาใส่ Google Client ID ก่อนเข้าสู่ระบบ');
+      return false;
+    }
+    try {
+      if (!tokenClient) await initGIS();
+      if (tokenClient) {
+        tokenClient.requestAccessToken({ prompt: '' });
+        return true;
+      }
+      return false;
+    } catch (err) {
+      emit('eoffice:cloud:error', { message: 'ต่ออายุสิทธิ์ไม่สำเร็จ: ' + (err?.message || err) });
+      return false;
+    }
+  }
+
   async function signOut() {
     teardownAutoSave();
+    pendingSave = false;
     currentDocId = null;
     currentDocLink = null;
+    folderId = null;
+    folderLink = null;
+    lastSavedJson = '';
     user = null;
     try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
 
@@ -5328,25 +5927,42 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       return saveToDrive(options);
     } else {
       if (!user) { emit('eoffice:cloud:error', { message: 'กรุณาล็อกอินก่อนบันทึก' }); return null; }
-      const json = serializeDoc();
-      if (!json) return null;
-      const now = firebase.firestore.FieldValue.serverTimestamp();
-      const name = ed.docName() || 'เอกสารไม่มีชื่อ';
-      const docData = { uid: user.uid, ownerName: user.name, name, content: json, updatedAt: now };
-      let docId = options.docId || currentDocId;
-      if (docId) {
-        await db.collection(FIREBASE_COLLECTION).doc(docId).set(docData, { merge: true });
-      } else {
-        docData.createdAt = now;
-        const newDoc = await db.collection(FIREBASE_COLLECTION).add(docData);
-        docId = newDoc.id;
+      if (isSaving) {
+        pendingSave = true;
+        return currentDocId;
       }
-      currentDocId = docId;
-      lastSavedJson = json;
-      try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
-      emit('eoffice:cloud:saved', { docId, name });
-      if (ed) ed.say(`☁️ บันทึกลง Firebase แล้ว — ${name}`);
-      return docId;
+      isSaving = true;
+      emit('eoffice:cloud:saving', {});
+      try {
+        if (!db) throw new Error('ยังไม่ได้เชื่อมต่อฐานข้อมูล Firebase');
+        const json = serializeDoc();
+        if (!json) throw new Error('ไม่สามารถอ่านเนื้อหาเอกสารได้');
+        const now = firebase.firestore.FieldValue.serverTimestamp();
+        const name = (ed?.docName() || 'เอกสารไม่มีชื่อ').trim();
+        const docData = { uid: user.uid, ownerName: user.name, name, content: json, updatedAt: now };
+        let docId = options.docId || currentDocId;
+        if (docId) {
+          await db.collection(FIREBASE_COLLECTION).doc(docId).set(docData, { merge: true });
+        } else {
+          docData.createdAt = now;
+          const newDoc = await db.collection(FIREBASE_COLLECTION).add(docData);
+          docId = newDoc.id;
+        }
+        currentDocId = docId;
+        lastSavedJson = json;
+        try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
+        if (autoSaveEnabled && !autoSaveBound) setupAutoSave();
+        emit('eoffice:cloud:saved', { docId, name });
+        if (ed) ed.say(`☁️ บันทึกลง Firebase แล้ว — ${name}`);
+        return docId;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + (err?.message || err) });
+        if (ed) ed.say('❌ บันทึกลง Firebase ไม่สำเร็จ: ' + (err?.message || err));
+        return null;
+      } finally {
+        isSaving = false;
+        flushPendingSave();
+      }
     }
   }
 
@@ -5354,21 +5970,28 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     if (provider === 'gdrive') {
       return loadFromDrive(docId);
     } else {
-      if (!fbInitialized && !(await initFirebase())) return null;
-      emit('eoffice:cloud:loading', {});
-      const snap = await db.collection(FIREBASE_COLLECTION).doc(docId).get();
-      if (!snap.exists) { emit('eoffice:cloud:error', { message: 'ไม่พบเอกสารนี้' }); return null; }
-      const data = snap.data();
-      let doc;
-      try { doc = JSON.parse(data.content); } catch { doc = null; }
-      if (!doc) return null;
-      deserializeDoc(doc);
-      currentDocId = docId;
-      lastSavedJson = data.content;
-      try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
-      if (autoSaveEnabled) setupAutoSave();
-      emit('eoffice:cloud:loaded', { docId, name: data.name });
-      return doc;
+      try {
+        if (!fbInitialized && !(await initFirebase())) return null;
+        emit('eoffice:cloud:loading', {});
+        const snap = await db.collection(FIREBASE_COLLECTION).doc(docId).get();
+        if (!snap.exists) { emit('eoffice:cloud:error', { message: 'ไม่พบเอกสารนี้' }); return null; }
+        const data = snap.data();
+        let doc;
+        try { doc = JSON.parse(data.content); } catch { doc = null; }
+        if (!doc) { emit('eoffice:cloud:error', { message: 'รูปแบบเอกสารไม่ถูกต้อง' }); return null; }
+        if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+        pendingSave = false;
+        deserializeDoc(doc);
+        currentDocId = docId;
+        lastSavedJson = serializeDoc() || data.content;
+        try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
+        if (autoSaveEnabled) setupAutoSave();
+        emit('eoffice:cloud:loaded', { docId, name: data.name });
+        return doc;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return null;
+      }
     }
   }
 
@@ -5377,21 +6000,26 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       return listDriveDocs();
     } else {
       if (!user || !db) return [];
-      const snap = await db.collection(FIREBASE_COLLECTION)
-        .where('uid', '==', user.uid)
-        .orderBy('updatedAt', 'desc')
-        .get();
-      const docs = snap.docs.map(d => {
-        const item = d.data();
-        return {
-          id: d.id,
-          name: item.name,
-          updatedAt: item.updatedAt ? item.updatedAt.toDate() : new Date(),
-          size: (item.content || '').length
-        };
-      });
-      emit('eoffice:cloud:list', { docs });
-      return docs;
+      try {
+        const snap = await db.collection(FIREBASE_COLLECTION)
+          .where('uid', '==', user.uid)
+          .orderBy('updatedAt', 'desc')
+          .get();
+        const docs = snap.docs.map(d => {
+          const item = d.data();
+          return {
+            id: d.id,
+            name: item.name,
+            updatedAt: item.updatedAt ? item.updatedAt.toDate() : new Date(),
+            size: (item.content || '').length
+          };
+        });
+        emit('eoffice:cloud:list', { docs });
+        return docs;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return [];
+      }
     }
   }
 
@@ -5400,18 +6028,25 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
       return deleteDriveDoc(docId);
     } else {
       if (!db) return false;
-      await db.collection(FIREBASE_COLLECTION).doc(docId).delete();
-      if (currentDocId === docId) {
-        currentDocId = null;
-        try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
+      try {
+        await db.collection(FIREBASE_COLLECTION).doc(docId).delete();
+        if (currentDocId === docId) {
+          currentDocId = null;
+          try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
+        }
+        emit('eoffice:cloud:deleted', { docId });
+        await listMyDocs();
+        return true;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return false;
       }
-      emit('eoffice:cloud:deleted', { docId });
-      await listMyDocs();
-      return true;
     }
   }
 
   async function newCloudDoc() {
+    if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+    pendingSave = false;
     currentDocId = null;
     currentDocLink = null;
     lastSavedJson = '';
@@ -5422,29 +6057,66 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
 
   // ================= Auto-save (Debounce 3s) =================
   function scheduleCloudSave() {
-    if (!autoSaveEnabled || !currentDocId || !user || isSaving) return;
+    if (isLoadingDoc || !autoSaveEnabled || !currentDocId || !user) return;
+    if (isSaving) {
+      pendingSave = true;
+      return;
+    }
     if (autoSaveTimer) clearTimeout(autoSaveTimer);
     autoSaveTimer = setTimeout(async () => {
+      autoSaveTimer = null;
+      if (isSaving) {
+        pendingSave = true;
+        return;
+      }
+      if (provider === 'gdrive' && !accessToken) return;
       const json = serializeDoc();
       if (json && json !== lastSavedJson) await saveToCloud();
     }, AUTOSAVE_DELAY);
   }
 
+  function handleVisibilityChange() {
+    if (document.visibilityState !== 'hidden') return;
+    if (!autoSaveEnabled || !autoSaveTimer || !currentDocId || !user) return;
+    if (provider === 'gdrive' && !isTokenValid()) return;
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
+    if (isSaving) {
+      pendingSave = true;
+      return;
+    }
+    const json = serializeDoc();
+    if (json && json !== lastSavedJson) {
+      saveToCloud().catch(() => {});
+    }
+  }
+
   function setupAutoSave() {
     teardownAutoSave();
-    if (!ed || !ed.quill) return;
-    ed.quill.on('text-change', scheduleCloudSave);
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
+    if (!ed) return;
+    if (ed.quill) ed.quill.on('text-change', scheduleCloudSave);
+    document.addEventListener('eoffice:doc-changed', scheduleCloudSave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    autoSaveBound = true;
   }
 
   function teardownAutoSave() {
     if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
     if (ed?.quill) ed.quill.off('text-change', scheduleCloudSave);
+    document.removeEventListener('eoffice:doc-changed', scheduleCloudSave);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    autoSaveBound = false;
   }
 
   function setAutoSave(enabled) {
     autoSaveEnabled = !!enabled;
     try { localStorage.setItem(KEY_AUTOSAVE, enabled ? '1' : '0'); } catch {}
-    if (enabled && currentDocId) setupAutoSave(); else teardownAutoSave();
+    if (enabled && currentDocId) setupAutoSave();
+    else {
+      pendingSave = false;
+      teardownAutoSave();
+    }
     emit('eoffice:cloud:autosave', { enabled: autoSaveEnabled });
   }
 
@@ -5457,7 +6129,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     if (!target) return;
 
     const doLoad = async () => {
-      if (provider === 'gdrive' && accessToken) {
+      if (provider === 'gdrive' && isTokenValid()) {
         await loadFromDrive(target);
       } else if (provider === 'firebase') {
         if (!fbInitialized) await initFirebase();
@@ -5502,6 +6174,8 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     // Auth
     signIn,
     signOut,
+    refreshToken,
+    isTokenValid,
     getUser: () => user,
 
     // Document CRUD
@@ -5524,6 +6198,7 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     // Auto-save
     scheduleCloudSave,
     setupAutoSave,
+    teardownAutoSave,
     setAutoSave,
     getAutoSave: () => autoSaveEnabled,
 
@@ -5576,7 +6251,6 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
     };
     try {
       const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
-      if (saved.textWidth === 16) saved.textWidth = 16.25;
       return { ...base, ...saved, marks: { ...base.marks, ...saved.marks }, markColors: { ...base.markColors, ...saved.markColors } };
     } catch { return base; }
   })();
@@ -5741,19 +6415,25 @@ body.scratch-open .topbar,body.scratch-open .desk,body.scratch-open .statusbar{m
   buildRuler();
   bootQuill();
 
+  function applyZoom() {
+    const sel = $('#zoomSel');
+    const desk = $('#desk');
+    if (!sel || !desk) return;
+    const cs = getComputedStyle(desk);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const avail = Math.max(240, desk.clientWidth - padX - 4);   // หัก padding ซ้าย-ขวาจริงของ #desk (รวม ls-docked) และขอบ sheet
+    const paperWInCm = settings.paper === 'a4' ? rulerCm + 5 : rulerCm + 16 / CM;
+    const z = clamp(Math.min(+sel.value / 100, avail / (paperWInCm * CM + 2 + 40)), 0.4, 3);
+    document.documentElement.style.setProperty('--z', z.toFixed(3));
+  }
+
   function setupZoom() {
     const sel = $('#zoomSel');
     const saved = store.get(KEY.zoom);
     if (saved && [...sel.options].some(o => o.value === saved)) sel.value = saved;
-    const apply = () => {
-      const avail = $('#desk').clientWidth - 34;          // หัก padding ของ desk และขอบ sheet
-      const paperWInCm = settings.paper === 'a4' ? rulerCm + 5 : rulerCm + 16 / CM;
-      const z = clamp(Math.min(+sel.value / 100, avail / (paperWInCm * CM + 2 + 20)), 0.4, 3);
-      document.documentElement.style.setProperty('--z', z.toFixed(3));
-    };
-    sel.addEventListener('change', () => { store.set(KEY.zoom, sel.value); apply(); });
-    addEventListener('resize', apply);
-    apply();
+    sel.addEventListener('change', () => { store.set(KEY.zoom, sel.value); applyZoom(); });
+    addEventListener('resize', applyZoom);
+    applyZoom();
   }
 
   function buildRuler() {
@@ -5897,10 +6577,45 @@ ${listCss}
       return new Delta(ops);
     });
 
-    // ข้อความที่วางจากที่อื่น (เช่น Word) มัก &nbsp; ปนมาจำนวนมาก — แปลงเป็นช่องว่างปกติ ให้ภาษาไทยตัดบรรทัดได้
-    // เว้นวรรคห้ามตัดบรรทัดที่ตั้งใจใส่ ให้ใช้ Ctrl+Shift+Space แทน
-    quill.clipboard.addMatcher(Node.TEXT_NODE, (node, delta) => new Delta(delta.ops.map(op => (
-      typeof op.insert === 'string' && op.insert.includes(' ') ? { ...op, insert: op.insert.replace(/ /g, ' ') } : op))));
+    // ข้อความที่วางจากที่อื่น (Word / PDF / Web): ทำความสะอาดอักขระขยะ &nbsp;/ZWSP/BOM, แก้สระ PDF (เเ→แ, ํา→ำ), ยุบวรรณยุกต์ซ้ำ
+    // คง \u2060 (Word Joiner) ไว้ — ทำความสะอาดก่อนตัว matcher พื้นฐานของ Quill (ซึ่งแปลง \uFEFF เป็นช่องว่าง) และครอบคลุมทั้ง HTML และ plain text
+    function sanitizePastedText(str) {
+      if (typeof str !== 'string') return str;
+      return str
+        .replace(/[\u200B\u200C\u200D\uFEFF]/g, '')
+        .replace(/เเ/g, 'แ')
+        .replace(/\u0E4D\u0E32/g, 'ำ')
+        .replace(/([่-๋])\1+/g, '$1')
+        .replace(/\u00A0/g, ' ');
+    }
+    const origConvert = quill.clipboard.convert.bind(quill.clipboard);
+    quill.clipboard.convert = (input, formats) => {
+      if (input && typeof input === 'object') {
+        const next = { ...input };
+        if (typeof next.text === 'string') next.text = sanitizePastedText(next.text);
+        if (typeof next.html === 'string') {
+          next.html = next.html
+            .replace(/[\u200B\u200C\u200D\uFEFF]/g, '')
+            .replace(/เเ/g, 'แ')
+            .replace(/\u0E4D\u0E32/g, 'ำ')
+            .replace(/([่-๋])\1+/g, '$1');
+        }
+        return origConvert(next, formats);
+      }
+      return origConvert(input, formats);
+    };
+    quill.clipboard.matchers.unshift([Node.TEXT_NODE, (node, delta) => {
+      if (typeof node?.data === 'string') {
+        const cleanNode = sanitizePastedText(node.data);
+        if (cleanNode !== node.data) node.data = cleanNode;
+      }
+      return delta;
+    }]);
+    quill.clipboard.addMatcher(Node.TEXT_NODE, (node, delta) => new Delta(delta.ops.map(op => {
+      if (typeof op.insert !== 'string') return op;
+      const cleaned = sanitizePastedText(op.insert);
+      return cleaned === op.insert ? op : { ...op, insert: cleaned };
+    })));
 
     // ---------- ช่วงที่เลือก ----------
     let lastRange = { index: 0, length: 0 };
@@ -6474,6 +7189,7 @@ ${listCss}
       const labels = { all: 'มีเส้นขอบทุกช่อง', none: 'ไม่มีเส้นขอบ (สำหรับฟอร์มลงนาม)', outside: 'เฉพาะกรอบนอก', topbottom: 'เฉพาะเส้นขอบบน-ล่าง' };
       say(`ตั้งค่าเส้นขอบตาราง: ${labels[mode] || mode}`);
       schedule();
+      scheduleSave();
     }
 
     function setTableCellBg(color) {
@@ -6487,6 +7203,7 @@ ${listCss}
       }
       say(color ? `ใส่สีพื้นหลังเซลล์แล้ว` : 'ล้างสีพื้นหลังเซลล์แล้ว');
       schedule();
+      scheduleSave();
     }
 
     function setTableAlign(align, tbl = getActiveTable()) {
@@ -6501,6 +7218,7 @@ ${listCss}
       }
       say(`จัดตำแหน่งตาราง: ${align === 'center' ? 'กึ่งกลาง' : align === 'right' ? 'ชิดขวา' : 'ชิดซ้าย'}`);
       schedule();
+      scheduleSave();
     }
 
     function setTableCellVAlign(valign) {
@@ -6514,6 +7232,7 @@ ${listCss}
       }
       say(`จัดแนวข้อความในเซลล์: ${valign === 'middle' ? 'กึ่งกลาง' : valign === 'bottom' ? 'ชิดล่าง' : 'ชิดบน'}`);
       schedule();
+      scheduleSave();
     }
 
     function distributeColumns() {
@@ -6531,6 +7250,7 @@ ${listCss}
       updateTableOverlay(tbl);
       say('กระจายความกว้างคอลัมน์เท่ากันแล้ว (100%)');
       schedule();
+      scheduleSave();
     }
 
     function resizeTableColumn(tbl = getActiveTable(), colIndex = 0, deltaX = 0) {
@@ -6578,6 +7298,7 @@ ${listCss}
       }
       updateTableOverlay(tbl);
       schedule();
+      scheduleSave();
     }
 
     function resizeTableRow(tbl = getActiveTable(), rowIndex = 0, deltaY = 0) {
@@ -6596,6 +7317,122 @@ ${listCss}
       }
       updateTableOverlay(tbl);
       schedule();
+      scheduleSave();
+    }
+
+    function editorZoom() {
+      const box = $('.editor-box');
+      if (!box) return 1;
+      const rect = box.getBoundingClientRect();
+      return rect.width / (box.offsetWidth || rect.width) || 1;
+    }
+
+    // ---------- บันทึก/คืนค่ารูปแบบตารางและรูปภาพ (Page Meta) ----------
+    function capturePageMeta(rootEl) {
+      if (!rootEl) return null;
+      const tables = [...rootEl.querySelectorAll('table')].map(tbl => {
+        const rows = [...tbl.querySelectorAll('tr')].map(tr => tr.style.height || tr.getAttribute('height') || '');
+        const cells = [...tbl.querySelectorAll('td')].map(td => ({
+          bg: td.style.backgroundColor || '',
+          w: td.style.width || '',
+          h: td.style.height || '',
+          va: td.style.verticalAlign || '',
+        }));
+        return {
+          border: tbl.dataset.border || '',
+          align: tbl.dataset.align || '',
+          w: tbl.style.width || '',
+          layout: tbl.style.tableLayout || '',
+          rows,
+          cells,
+        };
+      });
+      const imgs = [...rootEl.querySelectorAll('img')].map(img => ({
+        align: img.dataset.align || '',
+        wrap: img.dataset.wrap || '',
+        w: img.style.width || '',
+        h: img.style.height || '',
+        attrW: img.getAttribute('width') || '',
+        attrH: img.getAttribute('height') || '',
+      }));
+      const hasTbl = tables.some(t => t.border || t.align || t.w || t.layout || t.rows.some(Boolean) || t.cells.some(c => c.bg || c.w || c.h || c.va));
+      const hasImg = imgs.some(im => im.align || im.wrap || im.w || im.h || im.attrW || im.attrH);
+      if (!hasTbl && !hasImg) return null;
+      return { tables, imgs };
+    }
+
+    function applyTableMetaToEl(tbl, m) {
+      if (!tbl || !m) return;
+      if (m.border) {
+        tbl.dataset.border = m.border;
+        for (const td of tbl.querySelectorAll('td')) {
+          if (m.border === 'none' || m.border === 'outside' || m.border === 'topbottom') td.style.border = 'none';
+          else td.style.border = '1px solid #000';
+        }
+        if (m.border === 'outside') tbl.style.border = '1px solid #000';
+        else if (m.border === 'topbottom') {
+          tbl.style.borderTop = '1px solid #000';
+          tbl.style.borderBottom = '1px solid #000';
+          tbl.style.borderLeft = 'none';
+          tbl.style.borderRight = 'none';
+        } else tbl.style.border = 'none';
+      }
+      if (m.align) {
+        tbl.dataset.align = m.align;
+        if (m.align === 'center') { tbl.style.marginLeft = 'auto'; tbl.style.marginRight = 'auto'; }
+        else if (m.align === 'right') { tbl.style.marginLeft = 'auto'; tbl.style.marginRight = '0'; }
+        else { tbl.style.marginLeft = '0'; tbl.style.marginRight = 'auto'; }
+      }
+      if (m.w) tbl.style.width = m.w;
+      if (m.layout) tbl.style.tableLayout = m.layout;
+      if (Array.isArray(m.rows)) {
+        const trs = tbl.querySelectorAll('tr');
+        m.rows.forEach((rh, idx) => {
+          if (rh && trs[idx]) {
+            const val = /^\d+$/.test(String(rh)) ? `${rh}px` : rh;
+            trs[idx].style.height = val;
+            trs[idx].setAttribute('height', String(parseInt(rh, 10) || rh));
+          }
+        });
+      }
+      if (Array.isArray(m.cells)) {
+        const tds = tbl.querySelectorAll('td');
+        m.cells.forEach((c, idx) => {
+          const td = tds[idx];
+          if (!td || !c) return;
+          if (c.bg) td.style.backgroundColor = c.bg;
+          if (c.w) td.style.width = c.w;
+          if (c.h) td.style.height = c.h;
+          if (c.va) td.style.verticalAlign = c.va;
+        });
+      }
+    }
+
+    function applyImgMetaToEl(img, m) {
+      if (!img || !m) return;
+      if (m.align) {
+        img.dataset.align = m.align;
+        delete img.dataset.wrap;
+      } else if (m.wrap) {
+        img.dataset.wrap = m.wrap;
+        delete img.dataset.align;
+      }
+      if (m.w) img.style.width = m.w;
+      if (m.h) img.style.height = m.h;
+      if (m.attrW) img.setAttribute('width', m.attrW);
+      if (m.attrH) img.setAttribute('height', m.attrH);
+    }
+
+    function applyPageMeta(rootEl, meta) {
+      if (!rootEl || !meta) return;
+      if (Array.isArray(meta.tables)) {
+        const tbls = rootEl.querySelectorAll('table');
+        meta.tables.forEach((m, i) => { if (tbls[i]) applyTableMetaToEl(tbls[i], m); });
+      }
+      if (Array.isArray(meta.imgs)) {
+        const imgs = rootEl.querySelectorAll('img');
+        meta.imgs.forEach((m, i) => { if (imgs[i]) applyImgMetaToEl(imgs[i], m); });
+      }
     }
 
     // ---------- ตัวจัดการตารางลอย (Table Overlay ✥ & ⤡) ----------
@@ -6609,13 +7446,16 @@ ${listCss}
       activeTableEl = tbl;
       const box = $('.editor-box');
       if (!box) return;
+      const z = editorZoom();
       const boxRect = box.getBoundingClientRect();
       const tblRect = tbl.getBoundingClientRect();
+      const w = tblRect.width / z;
+      const h = tblRect.height / z;
 
-      overlay.style.left = `${tblRect.left - boxRect.left}px`;
-      overlay.style.top = `${tblRect.top - boxRect.top}px`;
-      overlay.style.width = `${tblRect.width}px`;
-      overlay.style.height = `${tblRect.height}px`;
+      overlay.style.left = `${(tblRect.left - boxRect.left) / z}px`;
+      overlay.style.top = `${(tblRect.top - boxRect.top) / z}px`;
+      overlay.style.width = `${w}px`;
+      overlay.style.height = `${h}px`;
       overlay.hidden = false;
 
       const moveBtn = $('#tblHandleMove');
@@ -6625,8 +7465,8 @@ ${listCss}
       }
       const resizeHandle = $('#tblHandleResize');
       if (resizeHandle) {
-        resizeHandle.style.left = `${tblRect.width - 16}px`;
-        resizeHandle.style.top = `${tblRect.height - 16}px`;
+        resizeHandle.style.left = `${w - 16}px`;
+        resizeHandle.style.top = `${h - 16}px`;
       }
     }
 
@@ -6688,7 +7528,7 @@ ${listCss}
 
     // ---------- ส่งออก ----------
     const KEEP_TAGS = new Set(['P', 'SPAN', 'STRONG', 'EM', 'U', 'S', 'SUB', 'SUP', 'BR', 'OL', 'UL', 'LI', 'A', 'TABLE', 'TBODY', 'TR', 'TD', 'IMG']);
-    const KEEP_ATTRS = new Set(['style', 'href', 'src', 'alt', 'colspan', 'rowspan', 'width', 'height', 'data-border', 'data-align', 'data-wrap']);
+    const KEEP_ATTRS = new Set(['style', 'href', 'src', 'alt', 'colspan', 'rowspan', 'width', 'height', 'border', 'cellspacing', 'cellpadding', 'data-border', 'data-align', 'data-wrap']);
     const DROP_TAGS = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'TEMPLATE', 'NOSCRIPT']);
     const TO_P = new Set(['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BLOCKQUOTE', 'PRE', 'DIV']);
     const EXPORT_FONT = `"${DEFAULTS.font}", "TH Sarabun PSK", sans-serif`;
@@ -6714,13 +7554,23 @@ ${listCss}
     }
     let noBreakWords = [];
     // โปรไฟล์การส่งออกจากผลทดสอบการวางใน e-Office (ตั้งโดย eoffice-tools.js แท็บ “ทดสอบวาง”)
-    const exportProfile = { stripWJ: false, tabsAsSpaces: false };
+    const exportProfile = { stripWJ: false, tabsAsSpaces: false, safeFontFallback: false };
     let copyAdvisor = null;         // (html) => ข้อความเตือนที่จะต่อท้ายสถานะหลังคัดลอก
-    function exportHtml(q = quill, partial = null) {
+    function mapNegativeLsToSafePt(lsVal) {
+      const m = /^(-?\d*\.?\d+)em$/.exec(String(lsVal || '').trim());
+      if (!m) return null;
+      const v = parseFloat(m[1]);
+      if (!(v < -0.0005)) return null;
+      if (v >= -0.01) return '15.9pt';
+      if (v >= -0.02) return '15.85pt';
+      if (v >= -0.035) return '15.8pt';
+      return '15.75pt';
+    }
+    function exportHtml(q = quill, partial = null, opts = {}) {
       let src = q;
       const contents = partial || q.getContents();
-      if (partial || contents.ops.some(op => typeof op.insert === 'string' && op.insert.includes(' '))) {
-        renderer.setContents(new Delta(contents.ops.map(op => (typeof op.insert === 'string' ? { ...op, insert: op.insert.replace(/ /g, NB) } : op))), 'silent');
+      if (partial || contents.ops.some(op => typeof op.insert === 'string' && op.insert.includes('\u00A0'))) {
+        renderer.setContents(new Delta(contents.ops.map(op => (typeof op.insert === 'string' ? { ...op, insert: op.insert.replace(/\u00A0/g, NB) } : op))), 'silent');
         src = renderer;
       }
       const doc = new DOMParser().parseFromString(`<body>${src.getSemanticHTML()}</body>`, 'text/html');
@@ -6731,69 +7581,122 @@ ${listCss}
       if (srcItems.length === outItems.length) {
         srcItems.forEach((li, i) => { const st = li.getAttribute('style'); if (st) outItems[i].setAttribute('style', st); });
       }
-      // getSemanticHTML ทิ้ง attributes/styles ของ table และ td (data-border, dataset.align, สีพื้นหลัง, ความกว้าง) — คัดลอกกลับตามลำดับ
-      const srcTables = (q?.root || quill.root).querySelectorAll('table'), outTables = root.querySelectorAll('table');
-      if (srcTables.length === outTables.length) {
-        srcTables.forEach((srcTbl, i) => {
-          const outTbl = outTables[i];
+      // getSemanticHTML ทิ้ง attributes/styles ของ table และ td — รองรับทั้งทั้งหน้า, หน้าอื่น (meta), และคัดลอกบางส่วน (partial)
+      const outTables = [...root.querySelectorAll('table')];
+      if (outTables.length) {
+        const meta = opts.meta || (q === quill ? capturePageMeta(quill.root) : null);
+        let srcTables = [...(q?.root || quill.root).querySelectorAll('table')];
+        if (partial && opts.range && q === quill) {
+          const seen = new Set();
+          const inRange = [];
+          for (const line of linesIn(opts.range)) {
+            const tbl = line.domNode?.closest?.('table');
+            if (tbl && !seen.has(tbl)) { seen.add(tbl); inRange.push(tbl); }
+          }
+          if (inRange.length === outTables.length) srcTables = inRange;
+          else if (inRange.length) srcTables = inRange;
+        }
+        const copyTableProps = (srcTbl, outTbl) => {
           if (srcTbl.dataset.border) outTbl.dataset.border = srcTbl.dataset.border;
           if (srcTbl.dataset.align) outTbl.dataset.align = srcTbl.dataset.align;
           if (srcTbl.style.width) outTbl.style.width = srcTbl.style.width;
+          if (srcTbl.style.tableLayout) outTbl.style.tableLayout = srcTbl.style.tableLayout;
+          const srcRows = srcTbl.querySelectorAll('tr'), outRows = outTbl.querySelectorAll('tr');
+          if (srcRows.length === outRows.length) {
+            srcRows.forEach((sr, rIdx) => {
+              if (sr.style.height) outRows[rIdx].style.height = sr.style.height;
+              if (sr.getAttribute('height')) outRows[rIdx].setAttribute('height', sr.getAttribute('height'));
+            });
+          }
           const srcCells = srcTbl.querySelectorAll('td'), outCells = outTbl.querySelectorAll('td');
           if (srcCells.length === outCells.length) {
             srcCells.forEach((srcTd, j) => {
               const outTd = outCells[j];
               if (srcTd.style.backgroundColor) outTd.style.backgroundColor = srcTd.style.backgroundColor;
               if (srcTd.style.width) outTd.style.width = srcTd.style.width;
+              if (srcTd.style.height) outTd.style.height = srcTd.style.height;
               if (srcTd.style.verticalAlign) outTd.style.verticalAlign = srcTd.style.verticalAlign;
             });
           }
-        });
+        };
+        if (srcTables.length === outTables.length && srcTables.length > 0) {
+          srcTables.forEach((srcTbl, i) => copyTableProps(srcTbl, outTables[i]));
+        } else if (partial && srcTables.length > 0) {
+          // จับคู่ตารางที่คัดลอกบางส่วนตามเนื้อหา/ลำดับ
+          const used = new Set();
+          const norm = el => (el.textContent || '').replace(/\s+/g, '');
+          outTables.forEach(outTbl => {
+            const outTxt = norm(outTbl);
+            let idx = srcTables.findIndex((st, k) => !used.has(k) && norm(st) === outTxt);
+            if (idx < 0 && outTxt) idx = srcTables.findIndex((st, k) => !used.has(k) && norm(st).includes(outTxt));
+            if (idx < 0) idx = srcTables.findIndex((_, k) => !used.has(k));
+            if (idx >= 0) { used.add(idx); copyTableProps(srcTables[idx], outTbl); }
+          });
+        } else if (meta?.tables?.length) {
+          outTables.forEach((outTbl, i) => { if (meta.tables[i]) applyTableMetaToEl(outTbl, meta.tables[i]); });
+        }
       }
-      // getSemanticHTML ทิ้ง attributes/styles ของ img (data-align, data-wrap, width, height, style) — คัดลอกกลับตามลำดับ
-      const srcImgs = (q?.root || quill.root).querySelectorAll('img'), outImgs = root.querySelectorAll('img');
-      if (srcImgs.length === outImgs.length) {
-        srcImgs.forEach((srcImg, i) => {
-          const outImg = outImgs[i];
-          if (srcImg.dataset.align) {
-            outImg.dataset.align = srcImg.dataset.align;
-            if (srcImg.dataset.align === 'center') {
+      // getSemanticHTML ทิ้ง attributes/styles ของ img — รองรับทั้งทั้งหน้า, หน้าอื่น (meta), และคัดลอกบางส่วน (partial)
+      const outImgs = [...root.querySelectorAll('img')];
+      if (outImgs.length) {
+        const meta = opts.meta || (q === quill ? capturePageMeta(quill.root) : null);
+        const srcImgs = [...(q?.root || quill.root).querySelectorAll('img')];
+        const copyImgProps = (srcImg, outImg) => {
+          if (srcImg.dataset.align) outImg.dataset.align = srcImg.dataset.align;
+          if (srcImg.dataset.wrap) outImg.dataset.wrap = srcImg.dataset.wrap;
+          if (srcImg.style.width) outImg.style.width = srcImg.style.width;
+          if (srcImg.style.height) outImg.style.height = srcImg.style.height;
+          if (srcImg.getAttribute('width')) outImg.setAttribute('width', srcImg.getAttribute('width'));
+          if (srcImg.getAttribute('height')) outImg.setAttribute('height', srcImg.getAttribute('height'));
+        };
+        if (srcImgs.length === outImgs.length && srcImgs.length > 0) {
+          srcImgs.forEach((srcImg, i) => copyImgProps(srcImg, outImgs[i]));
+        } else if (partial && srcImgs.length > 0) {
+          const used = new Set();
+          outImgs.forEach(outImg => {
+            const s = outImg.getAttribute('src') || '';
+            let idx = srcImgs.findIndex((si, k) => !used.has(k) && (si.getAttribute('src') || '') === s);
+            if (idx < 0) idx = srcImgs.findIndex((_, k) => !used.has(k));
+            if (idx >= 0) { used.add(idx); copyImgProps(srcImgs[idx], outImg); }
+          });
+        } else if (meta?.imgs?.length) {
+          outImgs.forEach((outImg, i) => { if (meta.imgs[i]) applyImgMetaToEl(outImg, meta.imgs[i]); });
+        }
+        // แปลง data-align / data-wrap ของ img เป็น inline style ให้ปลายทางคงการจัดวาง
+        outImgs.forEach(outImg => {
+          if (outImg.dataset.align) {
+            if (outImg.dataset.align === 'center') {
               outImg.style.display = 'block';
               outImg.style.marginLeft = 'auto';
               outImg.style.marginRight = 'auto';
               outImg.style.float = 'none';
-            } else if (srcImg.dataset.align === 'right') {
+            } else if (outImg.dataset.align === 'right') {
               outImg.style.display = 'block';
               outImg.style.marginLeft = 'auto';
               outImg.style.marginRight = '0';
               outImg.style.float = 'none';
-            } else if (srcImg.dataset.align === 'left') {
+            } else if (outImg.dataset.align === 'left') {
               outImg.style.display = 'block';
               outImg.style.marginLeft = '0';
               outImg.style.marginRight = 'auto';
               outImg.style.float = 'none';
             }
           }
-          if (srcImg.dataset.wrap) {
-            outImg.dataset.wrap = srcImg.dataset.wrap;
-            if (srcImg.dataset.wrap === 'left') {
+          if (outImg.dataset.wrap) {
+            if (outImg.dataset.wrap === 'left') {
               outImg.style.float = 'left';
               outImg.style.margin = '4px 16px 8px 0';
               outImg.style.display = 'inline-block';
-            } else if (srcImg.dataset.wrap === 'right') {
+            } else if (outImg.dataset.wrap === 'right') {
               outImg.style.float = 'right';
               outImg.style.margin = '4px 0 8px 16px';
               outImg.style.display = 'inline-block';
-            } else if (srcImg.dataset.wrap === 'inline') {
+            } else if (outImg.dataset.wrap === 'inline') {
               outImg.style.float = 'none';
               outImg.style.display = 'inline-block';
               outImg.style.margin = '4px 0';
             }
           }
-          if (srcImg.style.width) outImg.style.width = srcImg.style.width;
-          if (srcImg.style.height) outImg.style.height = srcImg.style.height;
-          if (srcImg.getAttribute('width')) outImg.setAttribute('width', srcImg.getAttribute('width'));
-          if (srcImg.getAttribute('height')) outImg.setAttribute('height', srcImg.getAttribute('height'));
         });
       }
       for (const el of [...root.querySelectorAll('*')].reverse()) {
@@ -6823,8 +7726,6 @@ ${listCss}
       for (let n = walker.nextNode(); n; n = walker.nextNode()) {
         if (!/[\u00A0\t]/.test(n.data)) continue;
         const before = charBefore(n), after = charAfter(n);
-        // \u0E22\u0E48\u0E2D\u0E2B\u0E19\u0E49\u0E32\u0E17\u0E35\u0E48\u0E15\u0E31\u0E49\u0E07\u0E08\u0E38\u0E14\u0E41\u0E17\u0E47\u0E1A\u0E44\u0E27\u0E49: \u0E40\u0E01\u0E47\u0E1A Tab \u0E08\u0E23\u0E34\u0E07\u0E44\u0E27\u0E49 (\u0E2B\u0E48\u0E2D\u0E14\u0E49\u0E27\u0E22 white-space:pre \u0E14\u0E49\u0E32\u0E19\u0E25\u0E48\u0E32\u0E07) \u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E43\u0E2B\u0E49\u0E15\u0E23\u0E07\u0E15\u0E33\u0E41\u0E2B\u0E19\u0E48\u0E07
-        // \u0E22\u0E01\u0E40\u0E27\u0E49\u0E19\u0E1C\u0E25\u0E17\u0E14\u0E2A\u0E2D\u0E1A\u0E01\u0E32\u0E23\u0E27\u0E32\u0E07\u0E1A\u0E2D\u0E01\u0E27\u0E48\u0E32 e-Office \u0E25\u0E49\u0E32\u0E07\u0E27\u0E34\u0E18\u0E35\u0E19\u0E35\u0E49\u0E17\u0E34\u0E49\u0E07 \u2192 \u0E43\u0E0A\u0E49\u0E0A\u0E48\u0E2D\u0E07\u0E27\u0E48\u0E32\u0E07\u0E2B\u0E49\u0E32\u0E21\u0E15\u0E31\u0E14\u0E1A\u0E23\u0E23\u0E17\u0E31\u0E14 8 \u0E15\u0E31\u0E27\u0E41\u0E17\u0E19
         const keepTabs = !!blockOf(n).style?.tabSize && !exportProfile.tabsAsSpaces;
         if (keepTabs && n.data.includes('\t')) tabNodes.push(n);
         n.data = n.data.replace(/\u00A0+/g, (run, off, s) => {
@@ -6847,12 +7748,13 @@ ${listCss}
         n.replaceWith(frag);
       }
       // คืนเว้นวรรคห้ามตัดบรรทัดที่ผู้ใช้ตั้งใจใส่ และถอด Word Joiner ถ้าผลทดสอบการวางบอกว่า e-Office ไม่รองรับ
-      // หรือฝัง Word Joiner อัตโนมัติในคำราชการสำคัญ เพื่อไม่ให้เบราว์เซอร์หั่นคำขาดกลางท่อน
+      // ถ้าเป็นการส่งออกสำหรับไฟล์ร่าง (forDraft: true) จะไม่ฝัง Auto-WJ ลงไปในข้อความต้นฉบับ
       const nbWalker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       const allNbWords = [...new Set([...AUTO_JOIN_WORDS, ...(noBreakWords || [])])].filter(w => w && w.length > 1);
       allNbWords.sort((a, b) => b.length - a.length);
       for (let n = nbWalker.nextNode(); n; n = nbWalker.nextNode()) {
         if (n.data.includes(NB)) n.data = n.data.replaceAll(NB, '\u00A0');
+        if (opts.forDraft) continue;
         if (exportProfile.stripWJ) {
           if (n.data.includes(WJ)) n.data = n.data.replaceAll(WJ, '');
         } else {
@@ -6878,6 +7780,7 @@ ${listCss}
       for (const li of root.querySelectorAll('li')) fontDefaults(li);
 
       // รองรับ MSO Word Filter ใน e-Office: ใส่ mso-letter-spacing ควบคู่กับ letter-spacing เสมอ
+      // และถ้าเปิด safeFontFallback (!forDraft) ให้แปลงช่องไฟติดลบเป็น micro font-size 15.75–15.9pt ควบคู่ไปด้วย
       for (const el of root.querySelectorAll('[style*="letter-spacing"], [style*="letterSpacing"]')) {
         const ls = el.style.letterSpacing;
         if (!ls || ls === 'normal' || ls === '0px') continue;
@@ -6887,6 +7790,13 @@ ${listCss}
         else if (ls.endsWith('pt')) ptVal = parseFloat(ls);
         else if (ls.endsWith('px')) ptVal = parseFloat(ls) * 0.75;
         const ptStr = `${Math.round(ptVal * 100) / 100}pt`;
+        if (exportProfile.safeFontFallback && !opts.forDraft) {
+          const curFs = el.style.fontSize;
+          if (!curFs || curFs === DEFAULTS.size || curFs === '16pt') {
+            const safePt = mapNegativeLsToSafePt(ls);
+            if (safePt) el.style.setProperty('font-size', safePt);
+          }
+        }
         const curStyle = el.getAttribute('style') || '';
         if (!curStyle.includes('mso-letter-spacing')) {
           el.setAttribute('style', `${curStyle}${curStyle.endsWith(';') ? ' ' : '; '}mso-letter-spacing: ${ptStr};`);
@@ -6904,6 +7814,13 @@ ${listCss}
             const lsTextLen = [...lsSpans].reduce((a, s) => a + s.textContent.length, 0);
             if (allSameLs && lsTextLen >= pLen * 0.8) {
               p.style.setProperty('letter-spacing', firstLs);
+              if (exportProfile.safeFontFallback && !opts.forDraft) {
+                const curPFs = p.style.fontSize;
+                if (!curPFs || curPFs === DEFAULTS.size || curPFs === '16pt') {
+                  const safePt = mapNegativeLsToSafePt(firstLs);
+                  if (safePt) p.style.setProperty('font-size', safePt);
+                }
+              }
               const fs = parseFloat(p.style.fontSize) || 16;
               let ptVal = 0;
               if (firstLs.endsWith('em')) ptVal = parseFloat(firstLs) * fs;
@@ -6929,7 +7846,13 @@ ${listCss}
       }
       // ย่อหน้าว่าง (บรรทัดเว้น) ต้องมี <br> ไม่เช่นนั้นจะยุบหายเมื่อวางใน e-Office
       for (const el of root.querySelectorAll('p,li')) if (!el.textContent && !el.querySelector('img,br')) el.append(doc.createElement('br'));
-      for (const list of root.querySelectorAll('ol,ul')) { setIf(list, 'margin-top', '0'); setIf(list, 'margin-bottom', '0'); }
+      for (const list of root.querySelectorAll('ol,ul')) {
+        setIf(list, 'margin-top', '0');
+        setIf(list, 'margin-bottom', '0');
+        if (list.parentElement && list.parentElement.closest('ol,ul')) {
+          setIf(list, 'margin-left', '1.5em');
+        }
+      }
       // เลขรายการให้ตรงกับที่เห็นในเอดิเตอร์: เลขไทยทุกระดับ หรือ 1. / a. / i. ตามระดับการซ้อนแบบ Quill
       for (const ol of root.querySelectorAll('ol')) {
         let depth = 0;
@@ -6939,6 +7862,19 @@ ${listCss}
       for (const t of root.querySelectorAll('table')) {
         setIf(t, 'border-collapse', 'collapse');
         setIf(t, 'width', t.style.width || '100%');
+        const bMode = t.dataset.border;
+        if (!bMode || bMode === 'all') {
+          t.setAttribute('border', '1');
+          t.setAttribute('cellspacing', '0');
+          t.setAttribute('cellpadding', '4');
+        } else if (bMode === 'none') {
+          t.setAttribute('border', '0');
+          t.setAttribute('cellspacing', '0');
+          t.setAttribute('cellpadding', '4');
+        } else {
+          t.setAttribute('cellspacing', '0');
+          t.setAttribute('cellpadding', '4');
+        }
         if (t.dataset.align === 'center') {
           t.style.marginLeft = 'auto'; t.style.marginRight = 'auto';
         } else if (t.dataset.align === 'right') {
@@ -6946,14 +7882,14 @@ ${listCss}
         } else if (t.dataset.align === 'left') {
           t.style.marginLeft = '0'; t.style.marginRight = 'auto';
         }
-        if (t.dataset.border === 'outside') {
+        if (bMode === 'outside') {
           t.style.border = '1px solid #000';
-        } else if (t.dataset.border === 'topbottom') {
+        } else if (bMode === 'topbottom') {
           t.style.borderTop = '1px solid #000';
           t.style.borderBottom = '1px solid #000';
           t.style.borderLeft = 'none';
           t.style.borderRight = 'none';
-        } else if (t.dataset.border === 'none') {
+        } else if (bMode === 'none') {
           t.style.border = 'none';
         }
       }
@@ -7018,7 +7954,7 @@ ${listCss}
       const useSel = mode === 'sel' || (mode === 'auto' && r);
       if (useSel && !r) return null;
       if (!useSel && isEmpty()) return null;
-      const html = useSel ? exportHtml(quill, selectionDelta(r)) : exportHtml();
+      const html = useSel ? exportHtml(quill, selectionDelta(r), { range: r }) : exportHtml();
       const text = (useSel ? quill.getText(r.index, r.length) : quill.getText()).replace(/\n+$/, '');
       const warn = copyAdvisor?.(html) || [];
       const what = useSel ? `ส่วนที่เลือก (${text.replace(/\s/g, '').length.toLocaleString()} ตัวอักษร)` : `หน้า ${cur + 1}`;
@@ -7115,17 +8051,18 @@ ${listCss}
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-    // HTML ของทุกหน้า: หน้าปัจจุบันอ่านจากเอดิเตอร์ หน้าอื่นแปลงผ่าน Quill ตัวที่ซ่อนไว้
-    function pagesHtml() {
+    // HTML ของทุกหน้า: หน้าปัจจุบันอ่านจากเอดิเตอร์ หน้าอื่นแปลงผ่าน Quill ตัวที่ซ่อนไว้พร้อม meta
+    function pagesHtml(opts = {}) {
       snapshot();
       return pages.map((p, i) => {
-        if (i === cur) return exportHtml();
+        if (i === cur) return exportHtml(quill, null, { ...opts, meta: p.meta });
         renderer.setContents(p.delta, 'silent');
-        return exportHtml(renderer);
+        if (p.meta) applyPageMeta(renderer.root, p.meta);
+        return exportHtml(renderer, null, { ...opts, meta: p.meta });
       });
     }
     function draftDocument() {
-      const body = pagesHtml().map((h, i) => `<section data-page="${i + 1}">\n${h}\n</section>`).join('\n');
+      const body = pagesHtml({ forDraft: true }).map((h, i) => `<section data-page="${i + 1}">\n${h}\n</section>`).join('\n');
       return `<!doctype html>
 <html lang="th">
 <head>
@@ -7153,13 +8090,18 @@ ${body}
       download(`${fileSafe(ensureDocName())}.html`, draftDocument());
       say(`ดาวน์โหลดไฟล์ร่างแล้ว (${pages.length} หน้า) — ไฟล์มีเนื้อหาเอกสารจริง ควรเก็บตามนโยบายหน่วยงาน`);
     }
-    // แปลงไฟล์ HTML เป็น delta ทีละหน้า (ไฟล์ร่างของแอปนี้แยกหน้าด้วย <section data-page>)
-    function htmlToPages(html) {
+    // แปลงไฟล์ HTML เป็น delta และ meta ทีละหน้า (ไฟล์ร่างของแอปนี้แยกหน้าด้วย <section data-page>)
+    function htmlToPagesWithMeta(html) {
       const doc = new DOMParser().parseFromString(html, 'text/html');
       doc.querySelectorAll('script,style,noscript,template,iframe,object,embed').forEach(n => n.remove());
       const parts = doc.querySelectorAll('section[data-page]');
-      return (parts.length ? [...parts] : [doc.body]).map(el => quill.clipboard.convert({ html: el.innerHTML, text: el.textContent }));
+      const nodes = parts.length ? [...parts] : [doc.body];
+      return {
+        deltas: nodes.map(el => quill.clipboard.convert({ html: el.innerHTML, text: el.textContent })),
+        metas: nodes.map(el => capturePageMeta(el)),
+      };
     }
+    function htmlToPages(html) { return htmlToPagesWithMeta(html).deltas; }
     function buildPrintArea() {
       $('#printArea').innerHTML = pagesHtml().map(h => `<section>${h}</section>`).join('');
     }
@@ -7217,13 +8159,15 @@ ${body}
       document.body.classList.toggle('ls-docked', on);
       $('#lsPin').setAttribute('aria-pressed', String(lsDock));
       $('#lhPin').setAttribute('aria-pressed', String(lhDock));
+      applyZoom();
       return on;
     }
-    // แผงที่ล็อกซ้าย: ช่องไฟอยู่บน ระยะบรรทัดซ้อนอยู่ใต้ช่องไฟ (ถ้าล็อกทั้งคู่)
+    // แผงที่ล็อกซ้าย: ช่องไฟอยู่บน ระยะบรรทัดซ้อนอยู่ใต้ช่องไฟ (ถ้าล็อกทั้งคู่) — หลบแผงจดบันทึก (.scratch) เมื่อเปิดอยู่
     function placeDocked(m) {
       let top = $('.topbar').getBoundingClientRect().bottom + 8;
       if (m.id === 'm-lineheight' && lsPersist) top = $('#m-charspace').getBoundingClientRect().bottom + 8;
-      m.style.left = '12px';
+      const left = document.body.classList.contains('scratch-open') && innerWidth > 1100 ? '312px' : '12px';
+      m.style.left = left;
       m.style.top = `${clamp(top, 8, Math.max(8, innerHeight - m.offsetHeight - 8))}px`;
     }
     function keepSelectionVisible(m) {
@@ -7272,7 +8216,6 @@ ${body}
       lsClose();
       menuRange = { ...r };
       lsOpen();
-      $('#lsAiOut').hidden = true;
     }
     function lhPersistShow() {
       if (!lhDock || innerWidth <= 900) return false;
@@ -7854,17 +8797,18 @@ ${body}
 
       // ปรับขนาดตารางด้วยมือจับ ⤡
       if (resizeHandle) {
-        let isResizing = false, startX = 0, startW = 0;
+        let isResizing = false, startX = 0, startW = 0, dragZ = 1;
         resizeHandle.addEventListener('pointerdown', e => {
           if (!activeTableEl) return;
           e.preventDefault(); e.stopPropagation();
           isResizing = true;
+          dragZ = editorZoom();
           startX = e.clientX;
-          startW = activeTableEl.getBoundingClientRect().width;
+          startW = activeTableEl.getBoundingClientRect().width / dragZ;
           const onMove = ev => {
             if (!isResizing || !activeTableEl) return;
-            const newW = Math.max(100, Math.min($('.editor-box').clientWidth - 40, startW + (ev.clientX - startX)));
-            activeTableEl.style.width = `${newW}px`;
+            const newW = Math.max(100, Math.min($('.editor-box').clientWidth - 40, startW + (ev.clientX - startX) / dragZ));
+            activeTableEl.style.width = `${Math.round(newW)}px`;
             updateTableOverlay(activeTableEl);
           };
           const onUp = () => {
@@ -7872,6 +8816,7 @@ ${body}
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', onUp);
             schedule();
+            scheduleSave();
           };
           window.addEventListener('pointermove', onMove);
           window.addEventListener('pointerup', onUp);
@@ -7883,8 +8828,9 @@ ${body}
       $('.editor-box').addEventListener('pointerdown', e => {
         if (!isDrawTableActive || e.button !== 0) return;
         e.preventDefault();
+        const z = editorZoom();
         const boxRect = $('.editor-box').getBoundingClientRect();
-        drawStart = { x: e.clientX - boxRect.left, y: e.clientY - boxRect.top, clientX: e.clientX, clientY: e.clientY };
+        drawStart = { x: (e.clientX - boxRect.left) / z, y: (e.clientY - boxRect.top) / z, clientX: e.clientX, clientY: e.clientY, z };
         if (drawBox) {
           drawBox.style.left = `${drawStart.x}px`;
           drawBox.style.top = `${drawStart.y}px`;
@@ -7896,7 +8842,7 @@ ${body}
 
         const onDrawMove = ev => {
           if (!drawStart || !drawBox) return;
-          const curX = ev.clientX - boxRect.left, curY = ev.clientY - boxRect.top;
+          const curX = (ev.clientX - boxRect.left) / drawStart.z, curY = (ev.clientY - boxRect.top) / drawStart.z;
           const left = Math.min(drawStart.x, curX);
           const top = Math.min(drawStart.y, curY);
           const w = Math.abs(curX - drawStart.x);
@@ -7916,8 +8862,8 @@ ${body}
           window.removeEventListener('pointermove', onDrawMove);
           window.removeEventListener('pointerup', onDrawUp);
           if (!drawStart) return;
-          const w = Math.abs((ev.clientX - boxRect.left) - drawStart.x);
-          const h = Math.abs((ev.clientY - boxRect.top) - drawStart.y);
+          const w = Math.abs((ev.clientX - boxRect.left) / drawStart.z - drawStart.x);
+          const h = Math.abs((ev.clientY - boxRect.top) / drawStart.z - drawStart.y);
           const cols = w >= 30 ? Math.max(1, Math.min(10, Math.round(w / 80) || 1)) : 2;
           const rows = h >= 25 ? Math.max(1, Math.min(15, Math.round(h / 32) || 1)) : 2;
 
@@ -7968,13 +8914,14 @@ ${body}
       const editorBox = $('.editor-box');
       if (!editorBox || !imgOverlay) return;
 
+      const z = editorZoom();
       const boxRect = editorBox.getBoundingClientRect();
       const imgRect = img.getBoundingClientRect();
 
-      const left = imgRect.left - boxRect.left;
-      const top = imgRect.top - boxRect.top;
-      const width = imgRect.width;
-      const height = imgRect.height;
+      const left = (imgRect.left - boxRect.left) / z;
+      const top = (imgRect.top - boxRect.top) / z;
+      const width = imgRect.width / z;
+      const height = imgRect.height / z;
 
       imgOverlay.style.left = `${left}px`;
       imgOverlay.style.top = `${top}px`;
@@ -7982,10 +8929,9 @@ ${body}
       imgOverlay.style.height = `${height}px`;
       imgOverlay.hidden = false;
 
-      // ป้ายบอกขนาด px และ cm
-      const k = CM * ((parseFloat($('#zoomSel')?.value) || 100) / 100);
-      const cmW = (width / k).toFixed(1);
-      const cmH = (height / k).toFixed(1);
+      // ป้ายบอกขนาด px และ cm (ใช้ขนาด CSS จริงก่อนซูม)
+      const cmW = (width / CM).toFixed(1);
+      const cmH = (height / CM).toFixed(1);
       if (imgSizeBadge) {
         imgSizeBadge.textContent = `${Math.round(width)} × ${Math.round(height)} px (${cmW} × ${cmH} ซม.)`;
       }
@@ -8121,13 +9067,14 @@ ${body}
       if (imgOverlay) imgOverlay.hidden = true;
 
       const editorBox = $('.editor-box');
+      const z = editorZoom();
       const boxRect = editorBox.getBoundingClientRect();
       const imgRect = activeImageEl.getBoundingClientRect();
 
-      const relLeft = imgRect.left - boxRect.left;
-      const relTop = imgRect.top - boxRect.top;
-      const w = imgRect.width;
-      const h = imgRect.height;
+      const relLeft = (imgRect.left - boxRect.left) / z;
+      const relTop = (imgRect.top - boxRect.top) / z;
+      const w = imgRect.width / z;
+      const h = imgRect.height / z;
 
       const padX = Math.round(w * 0.1);
       const padY = Math.round(h * 0.1);
@@ -8166,24 +9113,27 @@ ${body}
       if (!activeImageEl) return;
       const img = activeImageEl;
       const editorBox = $('.editor-box');
+      const z = editorZoom();
       const boxRect = editorBox.getBoundingClientRect();
       const imgRect = img.getBoundingClientRect();
 
-      const imgRelLeft = imgRect.left - boxRect.left;
-      const imgRelTop = imgRect.top - boxRect.top;
+      const imgRelLeft = (imgRect.left - boxRect.left) / z;
+      const imgRelTop = (imgRect.top - boxRect.top) / z;
+      const imgCssW = (imgRect.width / z) || img.clientWidth || 1;
+      const imgCssH = (imgRect.height / z) || img.clientHeight || 1;
 
       const cropXInImg = cropBoxRect.x - imgRelLeft;
       const cropYInImg = cropBoxRect.y - imgRelTop;
       const cropWInImg = cropBoxRect.w;
       const cropHInImg = cropBoxRect.h;
 
-      const scaleX = (img.naturalWidth || img.clientWidth) / (img.clientWidth || 1);
-      const scaleY = (img.naturalHeight || img.clientHeight) / (img.clientHeight || 1);
+      const scaleX = (img.naturalWidth || imgCssW) / imgCssW;
+      const scaleY = (img.naturalHeight || imgCssH) / imgCssH;
 
       const sx = Math.max(0, cropXInImg * scaleX);
       const sy = Math.max(0, cropYInImg * scaleY);
-      const sw = Math.min((img.naturalWidth || img.clientWidth) - sx, cropWInImg * scaleX);
-      const sh = Math.min((img.naturalHeight || img.clientHeight) - sy, cropHInImg * scaleY);
+      const sw = Math.min((img.naturalWidth || imgCssW) - sx, cropWInImg * scaleX);
+      const sh = Math.min((img.naturalHeight || imgCssH) - sy, cropHInImg * scaleY);
 
       isCropActive = false;
       if (imgCropOverlay) imgCropOverlay.hidden = true;
@@ -8233,6 +9183,7 @@ ${body}
         let startX = 0, startY = 0;
         let startW = 0, startH = 0;
         let aspect = 1;
+        let resizeZ = 1;
 
         imgOverlay.addEventListener('pointerdown', e => {
           const handle = e.target.closest('.img-handle');
@@ -8242,20 +9193,21 @@ ${body}
 
           isResizingImg = true;
           resizeDir = handle.dataset.dir;
+          resizeZ = editorZoom();
           startX = e.clientX;
           startY = e.clientY;
 
           const rect = activeImageEl.getBoundingClientRect();
-          startW = rect.width;
-          startH = rect.height;
+          startW = rect.width / resizeZ;
+          startH = rect.height / resizeZ;
           aspect = startW / (startH || 1);
 
           document.body.style.cursor = window.getComputedStyle(handle).cursor;
 
           const onPointerMove = ev => {
             if (!isResizingImg || !activeImageEl) return;
-            const dx = ev.clientX - startX;
-            const dy = ev.clientY - startY;
+            const dx = (ev.clientX - startX) / resizeZ;
+            const dy = (ev.clientY - startY) / resizeZ;
 
             const editorBox = $('.editor-box');
             const maxW = (editorBox ? editorBox.clientWidth : 700) - 40;
@@ -8395,17 +9347,18 @@ ${body}
           cropStartBox = { ...cropBoxRect };
 
           const editorBox = $('.editor-box');
+          const cropZ = editorZoom();
           const boxRect = editorBox.getBoundingClientRect();
           const imgRect = activeImageEl.getBoundingClientRect();
-          const minX = imgRect.left - boxRect.left;
-          const minY = imgRect.top - boxRect.top;
-          const maxX = minX + imgRect.width;
-          const maxY = minY + imgRect.height;
+          const minX = (imgRect.left - boxRect.left) / cropZ;
+          const minY = (imgRect.top - boxRect.top) / cropZ;
+          const maxX = minX + imgRect.width / cropZ;
+          const maxY = minY + imgRect.height / cropZ;
 
           const onCropPointerMove = ev => {
             if (!isCroppingDrag) return;
-            const dx = ev.clientX - cropStartX;
-            const dy = ev.clientY - cropStartY;
+            const dx = (ev.clientX - cropStartX) / cropZ;
+            const dy = (ev.clientY - cropStartY) / cropZ;
 
             if (cropDragMode === 'move') {
               let nx = cropStartBox.x + dx;
@@ -8512,8 +9465,8 @@ ${body}
     });
     addEventListener('resize', () => {
       if (innerWidth <= 900) { lsPersistHide(); lhPersistHide(); return; }
-      if (lsPersist) keepSelectionVisible($('#m-charspace'));
-      if (lhPersist) keepSelectionVisible($('#m-lineheight'));
+      if (lsPersist) { placeDocked($('#m-charspace')); keepSelectionVisible($('#m-charspace')); }
+      if (lhPersist) { placeDocked($('#m-lineheight')); keepSelectionVisible($('#m-lineheight')); }
     });
     // ลากย้ายแผงช่องไฟด้วยแถบหัวได้
     setTimeout(() => { $('#lsPin').setAttribute('aria-pressed', String(lsDock)); if (store.get('eoffice-editor:lsdock') === '1') lsPersistShow(); $('#lhPin').setAttribute('aria-pressed', String(lhDock)); if (lhDock) lhPersistShow(); }, 400);
@@ -8791,35 +9744,103 @@ ${body}
       quill.format('size', sizeSel.value === DEFAULTS.size ? false : sizeSel.value, 'user');
     });
 
+    // บีบอัดรูปภาพอัตโนมัติ (ถ้า > 800 KB หรือกว้าง/สูง > 1600px ยกเว้น GIF) เพื่อไม่ให้เอกสารบวม
+    function compressImageDataUrl(dataUrl, mimeType, rawSize) {
+      return new Promise(resolve => {
+        if (mimeType === 'image/gif') { resolve({ dataUrl, compressed: false }); return; }
+        const img = new Image();
+        img.onload = () => {
+          const nw = img.naturalWidth || 0, nh = img.naturalHeight || 0;
+          const MAX_DIM = 1600;
+          const needsResize = nw > MAX_DIM || nh > MAX_DIM;
+          const needsShrink = rawSize > 800 * 1024 || needsResize;
+          if (!needsShrink || !nw || !nh) { resolve({ dataUrl, compressed: false }); return; }
+          const scale = needsResize ? Math.min(MAX_DIM / nw, MAX_DIM / nh) : 1;
+          const cw = Math.max(1, Math.round(nw * scale));
+          const ch = Math.max(1, Math.round(nh * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = cw;
+          canvas.height = ch;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) { resolve({ dataUrl, compressed: false }); return; }
+          ctx.drawImage(img, 0, 0, cw, ch);
+          let hasAlpha = false;
+          if (mimeType === 'image/png' || mimeType === 'image/webp') {
+            try {
+              const px = ctx.getImageData(0, 0, cw, ch).data;
+              const step = Math.max(4, Math.floor(px.length / 40000) * 4);
+              for (let i = 3; i < px.length; i += step) {
+                if (px[i] < 250) { hasAlpha = true; break; }
+              }
+            } catch {}
+          }
+          let outUrl;
+          if (hasAlpha) {
+            outUrl = canvas.toDataURL('image/png');
+          } else {
+            // พื้นขาวเผื่อภาพไม่มี alpha แต่เป็น PNG
+            if (mimeType !== 'image/jpeg') {
+              const c2 = document.createElement('canvas');
+              c2.width = cw; c2.height = ch;
+              const ctx2 = c2.getContext('2d');
+              ctx2.fillStyle = '#ffffff';
+              ctx2.fillRect(0, 0, cw, ch);
+              ctx2.drawImage(canvas, 0, 0);
+              outUrl = c2.toDataURL('image/jpeg', 0.86);
+            } else {
+              outUrl = canvas.toDataURL('image/jpeg', 0.86);
+            }
+          }
+          if (outUrl.length < dataUrl.length || needsResize) {
+            resolve({ dataUrl: outUrl, compressed: true, w: cw, h: ch });
+          } else {
+            resolve({ dataUrl, compressed: false });
+          }
+        };
+        img.onerror = () => resolve({ dataUrl, compressed: false });
+        img.src = dataUrl;
+      });
+    }
+
     // รูปภาพ / เปิดไฟล์
     $('#fileImage').addEventListener('change', e => {
       const f = e.target.files[0];
       e.target.value = '';
       if (!f) return;
       if (!/^image\/(png|jpeg|gif|webp)$/.test(f.type)) { say('รองรับเฉพาะไฟล์ภาพ PNG, JPG, GIF และ WebP'); return; }
-      if (f.size > 5 * 1024 * 1024) { say('ไฟล์ภาพใหญ่เกิน 5 MB'); return; }
+      if (f.size > 20 * 1024 * 1024) { say('ไฟล์ภาพใหญ่เกิน 20 MB'); return; }
       const rd = new FileReader();
-      rd.onload = () => {
+      rd.onload = async () => {
+        const res = await compressImageDataUrl(rd.result, f.type, f.size);
+        const approxBytes = Math.round(res.dataUrl.length * 0.75);
+        if (approxBytes > 5 * 1024 * 1024) { say('ไฟล์ภาพหลังย่อขนาดยังใหญ่เกิน 5 MB'); return; }
         const r = useRange(lastRange);
-        quill.insertEmbed(r.index, 'image', rd.result, 'user');
+        quill.insertEmbed(r.index, 'image', res.dataUrl, 'user');
         quill.setSelection(r.index + 1, 0, 'user');
-        say('แทรกรูปแล้ว — e-Office อาจไม่รับรูปที่ฝังในข้อความ ควรแนบไฟล์รูปแยกด้วย');
+        say(res.compressed
+          ? `แทรกรูปแล้ว (ย่อขนาดอัตโนมัติเป็น ${res.w}×${res.h}px เพื่อประหยัดพื้นที่) — e-Office อาจไม่รับรูปที่ฝังในข้อความ ควรแนบไฟล์รูปแยกด้วย`
+          : 'แทรกรูปแล้ว — e-Office อาจไม่รับรูปที่ฝังในข้อความ ควรแนบไฟล์รูปแยกด้วย');
       };
       rd.readAsDataURL(f);
     });
     const isOwnDraft = html => /<meta name="generator" content="eoffice-editor">/.test(html);
     // โหลดข้อความจากไฟล์: ไฟล์ร่างของแอปนี้แทนที่ทั้งเอกสาร ไฟล์อื่นแทนที่เฉพาะหน้าที่เปิดอยู่ — คืน true ถ้าโหลดแล้ว
     async function loadFileText(name, text, isTxt) {
-      const deltas = isTxt ? [new Delta().insert(text.endsWith('\n') ? text : text + '\n')] : htmlToPages(text);
+      const parsed = isTxt ? { deltas: [new Delta().insert(text.endsWith('\n') ? text : text + '\n')], metas: [null] } : htmlToPagesWithMeta(text);
+      const { deltas, metas } = parsed;
       if (deltas.length > 1 || (!isTxt && isOwnDraft(text))) {
         if (!allEmpty() && !confirm(`แทนที่เอกสารทั้งหมด (${pages.length} หน้า) ด้วย “${name}” (${deltas.length} หน้า)?`)) return false;
+        if (!allEmpty()) await createSnapshot(`ก่อนเปิดไฟล์ ${name}`).catch(() => {});
         await unlinkFile();
-        replaceAllPages(deltas);
+        replaceAllPages(deltas, metas);
         setDocName(name.replace(/\.[^.]+$/, ''));
       } else {
         if (!isEmpty() && !confirm(`แทนที่เนื้อหาหน้า ${cur + 1} ด้วย “${name}”? (กดย้อนกลับได้)`)) return false;
+        if (!isEmpty()) await createSnapshot(`ก่อนเปิดไฟล์ ${name}`).catch(() => {});
         quill.setContents(deltas[0], 'user');
+        if (metas[0]) applyPageMeta(quill.root, metas[0]);
         quill.setSelection(0, 0, 'user');
+        scheduleSave();
       }
       say(`เปิด “${name}” แล้ว`);
       return true;
@@ -8985,7 +10006,7 @@ ${body}
       if (commit) {
         settings.textWidth = rulerCm;
         store.set(SETTINGS_KEY, JSON.stringify(settings));
-        setupZoom();
+        applyZoom();
         say(`ปรับความกว้างหน้ากระดาษเป็น ${rulerCm} ซม.${rulerCm === 16.25 ? ' (ค่าเริ่มต้น 16.25 ซม.)' : ''}`);
         document.dispatchEvent(new CustomEvent('eoffice:paperwidth', { detail: { width: rulerCm } }));
       }
@@ -9398,7 +10419,7 @@ ${body}
         if (!count) continue;
         total += count;
         if (p === cur) quill.updateContents(change, 'user');
-        else { pages[p] = { delta: delta.compose(change), stack: emptyStack() }; }
+        else { pages[p] = { delta: delta.compose(change), stack: emptyStack(), meta: pages[p]?.meta || null }; }
       }
       if (total && scope === 'all') scheduleSave();
       return total;
@@ -9609,6 +10630,7 @@ ${body}
       $('#docName').value = docName;
       document.title = docName ? `${docName} — SW E-Office` : 'SW E-Office';
       saveLocal();
+      document.dispatchEvent(new CustomEvent('eoffice:doc-changed'));
     }
     function ensureDocName() {
       if (!docName) setDocName(`ร่าง-${stamp()}`);
@@ -9669,12 +10691,13 @@ ${body}
     }
 
     // ---------- หลายหน้า ----------
-    // ทุกหน้าใช้เอดิเตอร์ตัวเดียว: สลับหน้าโดยเก็บ delta และประวัติย้อนกลับของหน้าเดิมไว้ แล้วโหลดหน้าใหม่
+    // ทุกหน้าใช้เอดิเตอร์ตัวเดียว: สลับหน้าโดยเก็บ delta, ประวัติย้อนกลับ และ meta (ตาราง/รูปภาพ) ของหน้าเดิมไว้ แล้วโหลดหน้าใหม่
     const emptyStack = () => ({ undo: [], redo: [] });
-    let pages = [{ delta: new Delta(), stack: emptyStack() }], cur = 0;
+    let pages = [{ delta: new Delta(), stack: emptyStack(), meta: null }], cur = 0;
     function snapshot() {
       pages[cur].delta = quill.getContents();
       pages[cur].stack = quill.history.stack;
+      pages[cur].meta = capturePageMeta(quill.root);
     }
     const allEmpty = () => { snapshot(); return pages.every(p => p.delta.length() <= 1); };
     function renderTabs() {
@@ -9687,9 +10710,12 @@ ${body}
     }
     function loadPage(i) {
       cur = i;
+      hideTableOverlay();
+      hideImageOverlay();
       // Quill 2.0.3 บันทึกการเปลี่ยนแบบ silent ลงประวัติด้วย จึงให้การโหลดหน้าไปลงกองทิ้ง แล้วค่อยใส่ประวัติของหน้านั้น
       quill.history.stack = emptyStack();
       quill.setContents(pages[i].delta, 'silent');
+      if (pages[i].meta) applyPageMeta(quill.root, pages[i].meta);
       quill.history.stack = pages[i].stack || emptyStack();
       quill.history.cutoff();
       lastRange = { index: 0, length: 0 };
@@ -9697,6 +10723,7 @@ ${body}
       renderTabs();
       refresh();
       updateCounts();
+      scheduleOverlay();
     }
     function showPage(i) {
       if (i === cur || !pages[i]) return;
@@ -9711,7 +10738,7 @@ ${body}
       closeMenu();
       quill.history.cutoff();
       snapshot();
-      pages.splice(cur + 1, 0, { delta: new Delta(), stack: emptyStack() });
+      pages.splice(cur + 1, 0, { delta: new Delta(), stack: emptyStack(), meta: null });
       loadPage(cur + 1);
       quill.focus();
       scheduleSave();
@@ -9721,15 +10748,25 @@ ${body}
       snapshot();
       if (pages.length === 1 || !pages[i]) return;
       if (pages[i].delta.length() > 1 && !confirm(`ลบหน้า ${i + 1}? เนื้อหาในหน้านี้จะหายและกดย้อนกลับไม่ได้`)) return;
+      if (pages[i].delta.length() > 1) createSnapshot(`ก่อนลบหน้า ${i + 1}`).catch(() => {});
       pages.splice(i, 1);
       loadPage(Math.min(i, pages.length - 1));
       scheduleSave();
       say(`ลบหน้าแล้ว เหลือ ${pages.length} หน้า`);
     }
-    function replaceAllPages(deltas) {
-      pages = deltas.map(d => ({ delta: d, stack: emptyStack() }));
-      loadPage(0);
+    function replaceAllPages(deltas, metas = null, curIdx = 0) {
+      pages = deltas.map((d, i) => ({
+        delta: d instanceof Delta ? d : new Delta(d),
+        stack: emptyStack(),
+        meta: metas?.[i] || null,
+      }));
+      loadPage(clamp(curIdx, 0, pages.length - 1));
       scheduleSave();
+    }
+    function loadPages(deltas, curIdx = 0, metas = null) {
+      if (!Array.isArray(deltas) || !deltas.length) return;
+      if (!allEmpty()) createSnapshot('ก่อนโหลดเอกสาร').catch(() => {});
+      replaceAllPages(deltas, metas, curIdx);
     }
     $('#btnOpenMenu').addEventListener('click', () => $('[data-cmd=open]').click());
     $('#btnAddPageMenu').addEventListener('click', () => addPage());
@@ -9756,30 +10793,13 @@ ${body}
       else if (b.dataset.page) showPage(+b.dataset.page);
     });
 
-    // ---------- บันทึกอัตโนมัติ ----------
-    // 1) ในเบราว์เซอร์ (localStorage) ทุกครั้งที่แก้ไข  2) ทับไฟล์ .html ที่ผู้ใช้เลือก (File System Access API: Chrome/Edge)
+    // ---------- บันทึกอัตโนมัติ (IndexedDB หลัก + localStorage mirror + File System Access) ----------
     const clock = d => d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const file = { handle: null, savedAt: null, error: false, supported: typeof window.showSaveFilePicker === 'function' };
-    let localSavedAt = null, localFailed = false;
-    function saveInfo() {
-      const hm = d => d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
-      const el = $('#saveInfo');
-      const text = localFailed ? '⚠ บันทึกไม่ได้' : localSavedAt ? `✓ บันทึก ${hm(localSavedAt)}` : '✓ บันทึกอัตโนมัติ';
-      const fileText = !file.handle ? '' : file.error ? ' · ไฟล์รออนุญาต' : ` · ไฟล์ ${file.savedAt ? hm(file.savedAt) : '✓'}`;
-      const cloudText = window.eofficeCloud?.getCloudDocId() ? ' · 📁 Drive' : '';
-      el.textContent = text + fileText + cloudText;
-      el.classList.toggle('warn', localFailed || (!!file.handle && file.error));
-      el.title = [localFailed ? 'บันทึกในเบราว์เซอร์ไม่ได้ (พื้นที่เต็ม)' : localSavedAt ? `บันทึกอัตโนมัติในเบราว์เซอร์ ${clock(localSavedAt)}` : 'บันทึกอัตโนมัติในเบราว์เซอร์: เปิด',
-        file.handle ? (file.error ? `ไฟล์ ${file.handle.name}: รออนุญาต` : `บันทึกทับไฟล์ ${file.handle.name}${file.savedAt ? ' ' + clock(file.savedAt) : ''}`) : ''].filter(Boolean).join(' · ');
-    }
-    function saveLocalNow() {
-      snapshot();
-      localFailed = !store.set(KEY.draft, JSON.stringify({ v: 2, cur, name: docName, pages: pages.map(p => p.delta.ops) }));
-      if (localFailed) say('บันทึกในเบราว์เซอร์ไม่ได้ (พื้นที่เต็ม เช่น มีรูปขนาดใหญ่) — ใช้ “บันทึกลงไฟล์อัตโนมัติ” แทน');
-      else localSavedAt = new Date();
-      saveInfo();
-    }
-    const saveLocal = debounce(saveLocalNow, 800);
+    let localSavedAt = null, localFailed = false, idbSavedOk = false, fileDirty = false;
+    let userEditedSinceBoot = false;
+    const tabId = `tab-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    const syncChannel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('eoffice-editor-sync') : null;
 
     const idb = {
       db: null,
@@ -9803,6 +10823,253 @@ ${body}
       set(k, v) { return this.run('readwrite', s => s.put(v, k)); },
       del(k) { return this.run('readwrite', s => s.delete(k)); },
     };
+
+    function buildDraftPayload() {
+      snapshot();
+      return {
+        v: 3,
+        savedAt: Date.now(),
+        tabId,
+        cur,
+        name: docName,
+        pages: pages.map(p => ({ ops: p.delta.ops, meta: p.meta || null })),
+      };
+    }
+
+    function parseDraftPayload(saved) {
+      if (!saved || typeof saved !== 'object') return null;
+      if (saved.v === 3 && Array.isArray(saved.pages) && saved.pages.length) {
+        return {
+          savedAt: Number(saved.savedAt) || 0,
+          cur: clamp(saved.cur | 0, 0, saved.pages.length - 1),
+          name: String(saved.name || ''),
+          pages: saved.pages.map(p => ({
+            delta: new Delta(Array.isArray(p) ? p : (p?.ops || [])),
+            stack: emptyStack(),
+            meta: (p && !Array.isArray(p) && p.meta) ? p.meta : null,
+          })),
+        };
+      }
+      const list = saved.v === 2 ? saved.pages : saved.ops ? [saved.ops] : null;
+      if (Array.isArray(list) && list.length) {
+        return {
+          savedAt: Number(saved.savedAt) || 0,
+          cur: clamp(saved.cur | 0, 0, list.length - 1),
+          name: String(saved.name || ''),
+          pages: list.map(ops => ({ delta: new Delta(ops), stack: emptyStack(), meta: null })),
+        };
+      }
+      return null;
+    }
+
+    function applyParsedDraft(parsed) {
+      if (!parsed || !parsed.pages.length) return false;
+      pages = parsed.pages;
+      cur = clamp(parsed.cur, 0, pages.length - 1);
+      docName = parsed.name || '';
+      $('#docName').value = docName;
+      document.title = docName ? `${docName} — SW E-Office` : 'SW E-Office';
+      loadPage(cur);
+      return pages.some(p => p.delta.length() > 1);
+    }
+
+    function saveInfo() {
+      const hm = d => d.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+      const el = $('#saveInfo');
+      const localOnlyFailed = localFailed && !idbSavedOk;
+      const text = localOnlyFailed ? '⚠ บันทึกไม่ได้'
+        : (localFailed && idbSavedOk) ? '✓ บันทึก (IDB)'
+        : localSavedAt ? `✓ บันทึก ${hm(localSavedAt)}` : '✓ บันทึกอัตโนมัติ';
+      const fileText = !file.handle ? '' : file.error ? ' · ไฟล์รออนุญาต' : ` · ไฟล์ ${file.savedAt ? hm(file.savedAt) : '✓'}`;
+      const cloudText = window.eofficeCloud?.getCloudDocId() ? ' · 📁 Drive' : '';
+      el.textContent = text + fileText + cloudText;
+      el.classList.toggle('warn', localOnlyFailed || (!!file.handle && file.error));
+      el.title = [
+        localOnlyFailed ? 'บันทึกในเบราว์เซอร์ไม่ได้ (พื้นที่เต็ม) — คลิกเพื่อเปิดแท็บไฟล์'
+          : (localFailed && idbSavedOk) ? `บันทึกใน IndexedDB สำเร็จ${localSavedAt ? ' ' + clock(localSavedAt) : ''} (เอกสารมีขนาดใหญ่เกิน localStorage)`
+          : localSavedAt ? `บันทึกอัตโนมัติในเบราว์เซอร์ ${clock(localSavedAt)}` : 'บันทึกอัตโนมัติในเบราว์เซอร์: เปิด',
+        file.handle ? (file.error ? `ไฟล์ ${file.handle.name}: รออนุญาต (คลิกเพื่ออนุญาตทันที)` : `บันทึกทับไฟล์ ${file.handle.name}${file.savedAt ? ' ' + clock(file.savedAt) : ''}`) : 'คลิกเพื่อดูแท็บไฟล์ / จุดกู้คืน'
+      ].filter(Boolean).join(' · ');
+    }
+
+    function saveLocalNow() {
+      const payload = buildDraftPayload();
+      let json = '';
+      try { json = JSON.stringify(payload); } catch { json = ''; }
+
+      // 1) localStorage mirror (เฉพาะเมื่อขนาด < 2.5 MB เพื่อความเร็วและกันโควต้าเต็ม)
+      if (json && json.length < 2.5 * 1024 * 1024) {
+        localFailed = !store.set(KEY.draft, json);
+      } else {
+        localFailed = true;
+      }
+      if (!localFailed) localSavedAt = new Date();
+
+      // 2) IndexedDB primary storage (เก็บได้ขนาดใหญ่กว่ามาก รวมถึงรูปภาพและ page meta)
+      idb.set('draft_v3', payload).then(() => {
+        idbSavedOk = true;
+        localSavedAt = new Date();
+        saveInfo();
+      }).catch(() => {
+        idbSavedOk = false;
+        if (localFailed) say('บันทึกในเบราว์เซอร์ไม่ได้ (พื้นที่เต็ม เช่น มีรูปขนาดใหญ่) — ใช้ “บันทึกลงไฟล์อัตโนมัติ” แทน');
+        saveInfo();
+      });
+
+      try { syncChannel?.postMessage({ type: 'draft-saved', tabId, savedAt: payload.savedAt, name: payload.name }); } catch {}
+      saveInfo();
+    }
+    const saveLocal = debounce(saveLocalNow, 800);
+
+    // คลิก #saveInfo: ถ้าไฟล์ผูกไว้รออนุญาต ให้ขอสิทธิ์และบันทึกทันที มิฉะนั้นเปิดแผงเครื่องมือแท็บไฟล์
+    $('#saveInfo')?.addEventListener('click', async () => {
+      if (file.handle && file.error) {
+        try {
+          if ((await file.handle.requestPermission({ mode: 'readwrite' })) === 'granted') {
+            file.error = false;
+            await queueWrite();
+            if (!file.error) say(`บันทึกต่อลง “${file.handle.name}” แล้ว`);
+          }
+        } catch (err) {
+          if (err?.name !== 'AbortError') say('ขอสิทธิ์บันทึกไฟล์ไม่สำเร็จ: ' + err.message);
+        }
+        renderFileBtn();
+        saveInfo();
+        return;
+      }
+      window.eofficeTools?.setOpen?.(true);
+      window.eofficeTools?.showTab?.('file');
+    });
+
+    // ---------- Multi-tab Conflict Guard ----------
+    let tabConflictBanner = null;
+    async function reloadLatestDraftFromStorage() {
+      let best = null;
+      try {
+        const ls = parseDraftPayload(JSON.parse(store.get(KEY.draft) || 'null'));
+        if (ls) best = ls;
+      } catch {}
+      try {
+        const idbDraft = parseDraftPayload(await idb.get('draft_v3'));
+        if (idbDraft && (!best || idbDraft.savedAt >= best.savedAt)) best = idbDraft;
+      } catch {}
+      if (best) {
+        applyParsedDraft(best);
+        say('โหลดเอกสารเวอร์ชันล่าสุดจากแท็บอื่นแล้ว');
+      }
+      tabConflictBanner?.remove();
+      tabConflictBanner = null;
+    }
+    function showTabConflictBanner() {
+      if (tabConflictBanner && tabConflictBanner.isConnected) return;
+      const b = document.createElement('div');
+      b.className = 'tab-conflict-banner';
+      b.setAttribute('role', 'alert');
+      b.innerHTML = '<span>⚠ เอกสารนี้ถูกแก้ไขในแท็บอื่นแล้ว</span><div class="tcb-actions"><button type="button" class="btn primary" data-tcb="reload">โหลดเวอร์ชันล่าสุด</button><button type="button" class="btn" data-tcb="dismiss">แก้ไขแท็บนี้ต่อ</button></div>';
+      b.querySelector('[data-tcb="reload"]').addEventListener('click', () => reloadLatestDraftFromStorage());
+      b.querySelector('[data-tcb="dismiss"]').addEventListener('click', () => { b.remove(); tabConflictBanner = null; });
+      const topbar = $('.topbar');
+      if (topbar) topbar.after(b);
+      else document.body.prepend(b);
+      tabConflictBanner = b;
+    }
+    if (syncChannel) {
+      syncChannel.addEventListener('message', ev => {
+        const msg = ev.data;
+        if (msg?.type === 'draft-saved' && msg.tabId && msg.tabId !== tabId) showTabConflictBanner();
+      });
+    }
+    window.addEventListener('storage', ev => {
+      if (ev.key === KEY.draft && ev.newValue) {
+        try {
+          const parsed = JSON.parse(ev.newValue);
+          if (parsed?.tabId && parsed.tabId !== tabId) showTabConflictBanner();
+        } catch {}
+      }
+    });
+
+    // ---------- Auto-Snapshots (Version History) ใน IndexedDB ----------
+    const MAX_SNAPSHOTS = 15;
+    let lastSnapshotHash = '';
+    function computeDocHash(payload) {
+      const str = JSON.stringify(payload.pages) + '|' + (payload.name || '');
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return `${str.length}:${h >>> 0}`;
+    }
+    function countDocChars(payloadPages) {
+      let n = 0;
+      for (const p of payloadPages) {
+        for (const op of (p.ops || [])) {
+          if (typeof op.insert === 'string') n += op.insert.replace(/\s/g, '').length;
+        }
+      }
+      return n;
+    }
+    async function listSnapshots() {
+      try {
+        const arr = await idb.get('snapshots');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    async function createSnapshot(reason = 'บันทึกจุดกู้คืน') {
+      const payload = buildDraftPayload();
+      const chars = countDocChars(payload.pages);
+      const hash = computeDocHash(payload);
+      const list = await listSnapshots();
+      const snap = {
+        id: `snap-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        ts: Date.now(),
+        name: payload.name || 'เอกสารไม่มีชื่อ',
+        pageCount: payload.pages.length,
+        chars,
+        reason,
+        data: { cur: payload.cur, name: payload.name, pages: payload.pages },
+      };
+      const next = [snap, ...list].slice(0, MAX_SNAPSHOTS);
+      await idb.set('snapshots', next);
+      lastSnapshotHash = hash;
+      document.dispatchEvent(new CustomEvent('eoffice:snapshots-updated'));
+      return snap;
+    }
+    async function restoreSnapshot(id) {
+      const list = await listSnapshots();
+      const target = list.find(s => s.id === id);
+      if (!target || !target.data?.pages?.length) return false;
+      if (!allEmpty()) {
+        try { await createSnapshot('ก่อนกู้คืนเวอร์ชัน'); } catch {}
+      }
+      const parsed = parseDraftPayload({ v: 3, ...target.data });
+      if (!parsed) return false;
+      applyParsedDraft(parsed);
+      scheduleSave();
+      say(`กู้คืนจุดบันทึก “${target.name}” (${target.pageCount} หน้า) แล้ว`);
+      return true;
+    }
+    async function clearSnapshots() {
+      try { await idb.set('snapshots', []); } catch {}
+      lastSnapshotHash = '';
+      document.dispatchEvent(new CustomEvent('eoffice:snapshots-updated'));
+    }
+    const snapshotsApi = {
+      list: listSnapshots,
+      restore: restoreSnapshot,
+      create: createSnapshot,
+      clear: clearSnapshots,
+    };
+    // สร้างจุดกู้คืนอัตโนมัติทุก 5 นาทีถ้าเนื้อหาเปลี่ยน
+    setInterval(() => {
+      if (allEmpty()) return;
+      const payload = buildDraftPayload();
+      const hash = computeDocHash(payload);
+      if (hash && hash !== lastSnapshotHash) {
+        createSnapshot('อัตโนมัติ (5 นาที)').catch(() => {});
+      }
+    }, 5 * 60 * 1000);
+
     let writing = Promise.resolve();
     async function writeFileNow() {
       const h = file.handle;
@@ -9814,6 +11081,7 @@ ${body}
         await w.close();
         file.savedAt = new Date();
         file.error = false;
+        fileDirty = false;
       } catch (err) {
         file.error = true;
         say(`บันทึกลงไฟล์ “${h.name}” ไม่ได้: ${err.message}`);
@@ -9822,10 +11090,18 @@ ${body}
         saveInfo();
       }
     }
-    const queueWrite = () => (writing = writing.then(writeFileNow));
+    const queueWrite = () => (writing = writing.then(writeFileNow).catch(() => {}));
     const saveFile = debounce(() => { if (file.handle && !file.error) queueWrite(); }, 1500);
-    function scheduleSave() { saveLocal(); saveFile(); }
-    quill.on('text-change', scheduleSave);
+    function scheduleSave() {
+      fileDirty = true;
+      saveLocal();
+      saveFile();
+      document.dispatchEvent(new CustomEvent('eoffice:doc-changed'));
+    }
+    quill.on('text-change', (_d, _old, source) => {
+      if (source === 'user') userEditedSinceBoot = true;
+      scheduleSave();
+    });
 
     (() => {
       const fb = $('#btnFileMenu'), pop = $('#fileMenu');
@@ -9892,7 +11168,7 @@ ${body}
     });
     addEventListener('beforeunload', e => {
       saveLocalNow();
-      if (localFailed && !file.handle && !allEmpty()) e.preventDefault();
+      if ((fileDirty && file.handle && !file.error) || (localFailed && !idbSavedOk && !allEmpty())) e.preventDefault();
     });
     addEventListener('beforeprint', buildPrintArea);
     addEventListener('afterprint', () => { $('#printArea').innerHTML = ''; });
@@ -9908,6 +11184,7 @@ ${body}
     ];
     $('#btnNew').addEventListener('click', async () => {
       if (!allEmpty() && !confirm(`เริ่มเอกสารใหม่? ทุกหน้า (${pages.length} หน้า) จะถูกล้างและกดย้อนกลับไม่ได้${file.handle ? ` และจะเลิกผูกไฟล์ “${file.handle.name}”` : ''}`)) return;
+      if (!allEmpty()) await createSnapshot('ก่อนเริ่มเอกสารใหม่').catch(() => {});
       await unlinkFile();
       settings.profile = 'standard';
       DEFAULTS.indent = PROFILES.standard.indent;
@@ -9938,16 +11215,17 @@ ${body}
       renderCopyBtn();
     }
 
-    // เริ่มต้น: กู้คืนร่างล่าสุดจากเบราว์เซอร์ (รองรับร่างรุ่นเก่าที่มีหน้าเดียว)
+    // เริ่มต้น: กู้คืนร่างล่าสุดจาก localStorage และตรวจสอบ IndexedDB (v3) ที่อาจใหม่กว่า
     let restored = false;
+    let bootSavedAt = 0;
     try {
-      const saved = JSON.parse(store.get(KEY.draft) || 'null');
-      const list = saved?.v === 2 ? saved.pages : saved?.ops ? [saved.ops] : null;
-      if (Array.isArray(list) && list.length) {
-        pages = list.map(ops => ({ delta: new Delta(ops), stack: emptyStack() }));
-        cur = clamp(saved.cur | 0, 0, pages.length - 1);
+      const parsed = parseDraftPayload(JSON.parse(store.get(KEY.draft) || 'null'));
+      if (parsed) {
+        bootSavedAt = parsed.savedAt || 0;
+        pages = parsed.pages;
+        cur = parsed.cur;
         restored = pages.some(p => p.delta.length() > 1);
-        docName = String(saved.name || '');
+        docName = parsed.name;
         $('#docName').value = docName;
         if (docName) document.title = `${docName} — SW E-Office`;
       }
@@ -9958,6 +11236,19 @@ ${body}
     saveInfo();
     quill.focus();
     say(restored ? `กู้คืนร่างล่าสุดแล้ว (${pages.length} หน้า)` : 'พร้อมใช้งาน — ตรวจสอบว่าเครื่องติดตั้งฟอนต์ TH Sarabun PSK แล้ว');
+    // กู้คืนจาก IndexedDB ถ้าใหม่กว่า localStorage (หรือ localStorage ว่าง/เก็บไม่พอ) และผู้ใช้ยังไม่ได้พิมพ์
+    idb.get('draft_v3').then(raw => {
+      if (!raw || userEditedSinceBoot) return;
+      const parsed = parseDraftPayload(raw);
+      if (!parsed) return;
+      const idbHasContent = parsed.pages.some(p => p.delta.length() > 1);
+      if ((parsed.savedAt > bootSavedAt) || (!restored && idbHasContent)) {
+        const hasAny = applyParsedDraft(parsed);
+        idbSavedOk = true;
+        if (hasAny) say(`กู้คืนร่างล่าสุดแล้ว (${pages.length} หน้า)`);
+        saveInfo();
+      }
+    }).catch(() => {});
     // จำไฟล์ที่ผูกไว้ข้ามการเปิดใหม่ (เบราว์เซอร์มักให้กดอนุญาตอีกครั้ง)
     if (file.supported) {
       idb.get('file').then(async h => {
@@ -9969,18 +11260,50 @@ ${body}
       }).catch(() => { /* ไม่มี IndexedDB */ });
     }
 
-    // ช่องทางให้ eoffice-tools.js (แผงเครื่องมือเสริม) ใช้งานเอดิเตอร์
+    function setSetting(key, value) {
+      if (!(key in settings)) return;
+      settings[key] = value;
+      if (key === 'profile' && PROFILES[value]) Object.assign(DEFAULTS, { indent: PROFILES[value].indent, lineHeight: PROFILES[value].lineHeight });
+      saveSettings();
+      document.body.classList.toggle('a4', settings.paper === 'a4');
+      document.body.classList.toggle('grid-on', !!settings.grid);
+      document.body.classList.toggle('numbers-on', !!(settings.paraNumbers || settings.lineNumbers));
+      if (key === 'paper') window.dispatchEvent(new Event('resize'));   // คำนวณซูมให้พอดีกับความกว้างกระดาษใหม่
+      renderDocCss();
+      refresh();
+      scheduleOverlay();
+    }
+
+    function applySettings(obj) {
+      if (!obj || typeof obj !== 'object') return;
+      const allowed = ['profile', 'listDigits', 'pageNumbers', 'pageDigits'];
+      for (const k of allowed) {
+        if (obj[k] !== undefined) setSetting(k, obj[k]);
+      }
+      if (obj.textWidth !== undefined && Number.isFinite(Number(obj.textWidth))) {
+        setTextWidth(Number(obj.textWidth), true);
+      }
+      if (typeof obj.marginPreset === 'string' && ['standard', 'moderate', 'narrow', 'compact'].includes(obj.marginPreset)) {
+        setMarginPreset(obj.marginPreset);
+      }
+    }
+
+    // ช่องทางให้ eoffice-tools.js และ eoffice-cloud.js ใช้งานเอดิเตอร์
     window.eofficeEditor = {
       quill, Delta, say, exportHtml, draftDocument,
       writeClipboard,
-      // ภาพถ่ายทั้งเอกสาร (ทุกหน้า + ประวัติย้อนกลับ) ใช้ย้อนกลับการแก้ที่ข้ามหลายหน้า — restoreAll คืนค่ากลับทั้งหมด
+      loadPages,
+      applySettings,
+      snapshots: snapshotsApi,
+      // ภาพถ่ายทั้งเอกสาร (ทุกหน้า + ประวัติย้อนกลับ + meta) ใช้ย้อนกลับการแก้ที่ข้ามหลายหน้า — restoreAll คืนค่ากลับทั้งหมด
       snapshotAll() {
         snapshot();
         const copy = s => ({ undo: s.undo.map(e => ({ ...e })), redo: s.redo.map(e => ({ ...e })) });
-        return { cur, pages: pages.map(p => ({ delta: p.delta, stack: copy(p.stack || emptyStack()) })) };
+        const cloneMeta = m => (m ? JSON.parse(JSON.stringify(m)) : null);
+        return { cur, pages: pages.map(p => ({ delta: p.delta, stack: copy(p.stack || emptyStack()), meta: cloneMeta(p.meta) })) };
       },
       restoreAll(snap) {
-        pages = snap.pages.map(p => ({ delta: p.delta, stack: p.stack }));
+        pages = snap.pages.map(p => ({ delta: p.delta instanceof Delta ? p.delta : new Delta(p.delta), stack: p.stack || emptyStack(), meta: p.meta || null }));
         loadPage(clamp(snap.cur, 0, pages.length - 1));
         scheduleSave();
       },
@@ -9989,12 +11312,13 @@ ${body}
         if (page === cur) return fn(quill);
         snapshot();
         renderer.setContents(pages[page].delta, 'silent');
+        if (pages[page].meta) applyPageMeta(renderer.root, pages[page].meta);
         const r = fn(renderer);
-        pages[page] = { delta: renderer.getContents(), stack: emptyStack() };
+        pages[page] = { delta: renderer.getContents(), stack: emptyStack(), meta: capturePageMeta(renderer.root) };
         scheduleSave();
         return r;
       },
-      setExportProfile: p => Object.assign(exportProfile, { stripWJ: false, tabsAsSpaces: false }, p),
+      setExportProfile: p => Object.assign(exportProfile, { stripWJ: false, tabsAsSpaces: false, safeFontFallback: false }, p),
       setCopyAdvisor: fn => { copyAdvisor = fn; },
       range: currentRange,
       useRange,
@@ -10004,19 +11328,7 @@ ${body}
       // การตั้งค่าเอกสาร (มาตรฐานย่อหน้า, เลขรายการ, เลขหน้าตอนพิมพ์)
       profiles: PROFILES,
       settings: () => ({ ...settings, defaults: { ...DEFAULTS } }),
-      setSetting(key, value) {
-        if (!(key in settings)) return;
-        settings[key] = value;
-        if (key === 'profile' && PROFILES[value]) Object.assign(DEFAULTS, { indent: PROFILES[value].indent, lineHeight: PROFILES[value].lineHeight });
-        saveSettings();
-        document.body.classList.toggle('a4', settings.paper === 'a4');
-        document.body.classList.toggle('grid-on', !!settings.grid);
-        document.body.classList.toggle('numbers-on', !!(settings.paraNumbers || settings.lineNumbers));
-        if (key === 'paper') window.dispatchEvent(new Event('resize'));   // คำนวณซูมให้พอดีกับความกว้างกระดาษใหม่
-        renderDocCss();
-        refresh();
-        scheduleOverlay();
-      },
+      setSetting,
       // ข้อมูลย่อหน้าสำหรับการปรับให้สอดคล้องกัน: scope = 'page' | 'all'
       // หน้าที่เปิดอยู่มีค่าวัดจริงจากหน้าจอด้วย (จำนวนบรรทัด, ช่องว่างที่ถูกยืดมากที่สุดเทียบกับเว้นวรรคปกติ)
       paragraphs(scope = 'page') {
@@ -10070,7 +11382,7 @@ ${body}
           const { change, count } = joinChange(q.getContents(), joinWords, a0, a0 + l.length() - 1);
           if (count) q.updateContents(change, 'user');
         }
-        if (page !== cur) { pages[page] = { delta: renderer.getContents(), stack: emptyStack() }; scheduleSave(); }
+        if (page !== cur) { pages[page] = { delta: renderer.getContents(), stack: emptyStack(), meta: pages[page]?.meta || null }; scheduleSave(); }
         return true;
       },
       // คำห้ามตัด: รับรายการจากแผงเครื่องมือ, ผูกทั้งเอกสาร, และแสดงว่า Segmenter แยกคำอย่างไร
@@ -10084,7 +11396,7 @@ ${body}
         quill.setSelection(quill.getIndex(line), Math.max(0, line.length() - 1), 'user');
         line.domNode.scrollIntoView({ block: 'center', behavior: 'smooth' });
       },
-      docName: () => docName,
+      docName: (...args) => (args.length ? (setDocName(args[0]), docName) : docName),
       setDocName,
       textWidth: () => rulerCm,
       setTextWidth: (w) => setTextWidth(w, true),
@@ -10103,7 +11415,7 @@ ${body}
       // แก้ delta ของหน้าที่ไม่ได้เปิดอยู่ (ประวัติย้อนกลับของหน้านั้นจะถูกล้าง)
       setPageDelta(i, delta) {
         if (i === cur) return;
-        pages[i] = { delta, stack: emptyStack() };
+        pages[i] = { delta, stack: emptyStack(), meta: pages[i]?.meta || null };
         scheduleSave();
       },
       // ระบบคัดลอก/ตัดรูปแบบ e-Office

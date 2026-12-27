@@ -44,7 +44,10 @@
   let folderLink = null;              // ลิงก์ไปยังโฟลเดอร์ใน Google Drive
   let autoSaveEnabled = false;
   let autoSaveTimer = null;
+  let autoSaveBound = false;
   let isSaving = false;
+  let pendingSave = false;
+  let isLoadingDoc = false;
   let lastSavedJson = '';
 
   // Google Drive State
@@ -78,13 +81,15 @@
 
   // ================= Serialization =================
   function serializeDoc() {
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
     if (!ed) return null;
     const snap = ed.snapshotAll();
     const data = {
       v: 2,
       name: ed.docName(),
       cur: snap.cur,
-      pages: snap.pages.map(p => p.delta.ops),
+      pages: snap.pages.map(p => (p.delta && Array.isArray(p.delta.ops) ? p.delta.ops : p.delta)),
+      pageMeta: snap.pages.map(p => p.meta || null),
     };
     try {
       const s = ed.settings();
@@ -94,18 +99,77 @@
   }
 
   function deserializeDoc(docData) {
-    if (!ed || !docData || !Array.isArray(docData.pages)) return false;
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
+    if (typeof docData === 'string') {
+      try { docData = JSON.parse(docData); } catch { return false; }
+    }
+    if (!ed || !docData || !Array.isArray(docData.pages) || !docData.pages.length) return false;
     const { Delta } = ed;
-    if (docData.name) {
-      const cleanName = docData.name.replace(/\.eoffice$/i, '');
-      ed.docName(cleanName);
+    isLoadingDoc = true;
+    try {
+      if (docData.name) {
+        const cleanName = String(docData.name).replace(/\.eoffice$/i, '');
+        if (typeof ed.setDocName === 'function') ed.setDocName(cleanName);
+        else if (typeof ed.docName === 'function') ed.docName(cleanName);
+      }
+      if (docData.settings && typeof docData.settings === 'object') {
+        try {
+          if (typeof ed.applySettings === 'function') {
+            ed.applySettings(docData.settings);
+          } else if (typeof ed.setSetting === 'function') {
+            const allowed = ['profile', 'listDigits', 'pageNumbers', 'pageDigits', 'textWidth', 'marginPreset'];
+            for (const k of allowed) {
+              if (docData.settings[k] !== undefined) {
+                if (k === 'textWidth' && typeof ed.setTextWidth === 'function') ed.setTextWidth(docData.settings[k]);
+                else if (k === 'marginPreset' && typeof ed.setMarginPreset === 'function') ed.setMarginPreset(docData.settings[k]);
+                else ed.setSetting(k, docData.settings[k]);
+              }
+            }
+          }
+        } catch {}
+      }
+      const pageDeltas = docData.pages.map(ops => (ops instanceof Delta ? ops : new Delta(ops)));
+      const pageMetas = Array.isArray(docData.pageMeta) ? docData.pageMeta : null;
+      const curIdx = Number.isInteger(docData.cur) && docData.cur >= 0
+        ? Math.min(docData.cur, pageDeltas.length - 1)
+        : 0;
+      if (typeof ed.loadPages === 'function') {
+        ed.loadPages(pageDeltas, curIdx, pageMetas);
+      } else if (typeof ed.restoreAll === 'function') {
+        ed.restoreAll({
+          cur: curIdx,
+          pages: pageDeltas.map((d, i) => ({
+            delta: d,
+            stack: { undo: [], redo: [] },
+            meta: pageMetas ? (pageMetas[i] || null) : null
+          }))
+        });
+      } else {
+        return false;
+      }
+      return true;
+    } finally {
+      isLoadingDoc = false;
     }
-    if (docData.settings) {
-      try { ed.settings(docData.settings); } catch {}
-    }
-    const pageDeltas = docData.pages.map(ops => new Delta(ops));
-    ed.loadPages(pageDeltas, docData.cur || 0);
-    return true;
+  }
+
+  // ================= Token Validity & 401 Recovery =================
+  function isTokenValid() {
+    return !!accessToken && (!tokenExpiry || tokenExpiry > Date.now() + 60000);
+  }
+
+  function handleAuthExpired(contextMsg = '') {
+    accessToken = null;
+    tokenExpiry = 0;
+    try {
+      sessionStorage.removeItem(KEY_SESSION_TOKEN);
+      sessionStorage.removeItem(KEY_SESSION_EXPIRY);
+    } catch {}
+    const base = 'สิทธิ์การเชื่อมต่อ Google Drive หมดอายุ กรุณาต่ออายุสิทธิ์เพื่อใช้งานต่อ (งานในเครื่องยังอยู่ครบ)';
+    const message = contextMsg ? `${base} — ${contextMsg}` : base;
+    emit('eoffice:cloud:error', { message, code: 401, expired: true });
+    emit('eoffice:cloud:token-expired', { message });
+    if (ed) ed.say(`🔑 ${message}`);
   }
 
   // ================= Google Identity Services (GIS) =================
@@ -125,8 +189,13 @@
     if (gisLoaded && window.google?.accounts?.oauth2) return;
     if (gisLoading) return gisLoading;
     gisLoading = (async () => {
-      await loadScript(GIS_SRC);
-      gisLoaded = true;
+      try {
+        await loadScript(GIS_SRC);
+        gisLoaded = true;
+      } catch (err) {
+        gisLoading = null;
+        throw err;
+      }
     })();
     return gisLoading;
   }
@@ -156,10 +225,21 @@
           sessionStorage.setItem(KEY_SESSION_EXPIRY, String(tokenExpiry));
         } catch {}
 
-        await fetchUserProfile();
-        await ensureFolder();
-        await listMyDocs();
-        emit('eoffice:cloud:ready', { user, folderLink });
+        try {
+          await fetchUserProfile();
+          if (isTokenValid()) {
+            await ensureFolder();
+            await listMyDocs();
+            if (autoSaveEnabled && currentDocId && !autoSaveBound) setupAutoSave();
+            emit('eoffice:cloud:ready', { user, folderLink });
+          }
+        } catch (err) {
+          emit('eoffice:cloud:error', { message: 'เชื่อมต่อ Google Drive ไม่สำเร็จ: ' + (err?.message || err) });
+        }
+      },
+      error_callback: (err) => {
+        console.warn('[E-Office Cloud] Google Auth popup/token error:', err);
+        emit('eoffice:cloud:error', { message: 'ไม่สามารถยืนยันตัวตน Google ได้: ' + (err?.message || err?.type || 'ถูกยกเลิก') });
       }
     });
 
@@ -171,7 +251,17 @@
         accessToken = savedToken;
         tokenExpiry = savedExp;
         await fetchUserProfile();
-        await ensureFolder();
+        if (isTokenValid()) {
+          await ensureFolder();
+          try {
+            if (!currentDocId) currentDocId = localStorage.getItem(KEY_CURRENT_DOC) || null;
+          } catch {}
+          if (autoSaveEnabled && currentDocId && !autoSaveBound) setupAutoSave();
+          if (user) emit('eoffice:cloud:ready', { user, folderLink });
+        }
+      } else if (savedToken) {
+        sessionStorage.removeItem(KEY_SESSION_TOKEN);
+        sessionStorage.removeItem(KEY_SESSION_EXPIRY);
       }
     } catch {}
 
@@ -179,11 +269,15 @@
   }
 
   async function fetchUserProfile() {
-    if (!accessToken) return null;
+    if (!isTokenValid()) return null;
     try {
       const res = await fetch(USERINFO_API, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('ยืนยันตัวตน Google ไม่ผ่าน');
+        return null;
+      }
       if (!res.ok) throw new Error('ไม่สามารถดึงข้อมูลโปรไฟล์ได้');
       const info = await res.json();
       user = {
@@ -202,8 +296,11 @@
 
   // ================= Google Drive Folder & File CRUD =================
   async function ensureFolder() {
+    if (!isTokenValid()) {
+      if (accessToken || user) handleAuthExpired('ตรวจสอบโฟลเดอร์ Google Drive');
+      return null;
+    }
     if (folderId) return folderId;
-    if (!accessToken) return null;
 
     try {
       // 1. ค้นหาว่ามีโฟลเดอร์ "E-Office Documents" อยู่แล้วหรือไม่
@@ -211,6 +308,11 @@
       const searchRes = await fetch(`${DRIVE_API}/files?q=${q}&fields=files(id,name,webViewLink)`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+
+      if (searchRes.status === 401) {
+        handleAuthExpired('ค้นหาโฟลเดอร์ Google Drive');
+        return null;
+      }
 
       if (searchRes.ok) {
         const data = await searchRes.json();
@@ -235,6 +337,11 @@
         })
       });
 
+      if (createRes.status === 401) {
+        handleAuthExpired('สร้างโฟลเดอร์ Google Drive');
+        return null;
+      }
+
       if (!createRes.ok) {
         const err = await createRes.text();
         throw new Error(`สร้างโฟลเดอร์ Google Drive ไม่สำเร็จ: ${err}`);
@@ -250,12 +357,34 @@
     }
   }
 
+  function flushPendingSave() {
+    if (!pendingSave) return;
+    pendingSave = false;
+    if (!user) return;
+    if (provider === 'gdrive' && !isTokenValid()) return;
+    const latestJson = serializeDoc();
+    if (latestJson && latestJson !== lastSavedJson) {
+      setTimeout(() => { saveToCloud(); }, 0);
+    }
+  }
+
   async function saveToDrive(options = {}) {
-    if (!accessToken || !user) {
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถบันทึกลง Google Drive ได้');
+      } else {
+        emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนบันทึก' });
+      }
+      return null;
+    }
+    if (!user) {
       emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนบันทึก' });
       return null;
     }
-    if (isSaving) return currentDocId;
+    if (isSaving) {
+      pendingSave = true;
+      return currentDocId;
+    }
     isSaving = true;
     emit('eoffice:cloud:saving', {});
 
@@ -264,6 +393,7 @@
       if (!json) throw new Error('ไม่สามารถอ่านเนื้อหาเอกสารได้');
 
       const fid = await ensureFolder();
+      if (!fid) return null;
       const docName = (ed?.docName() || 'เอกสารไม่มีชื่อ').trim();
       const fileName = docName.endsWith('.eoffice') ? docName : `${docName}.eoffice`;
 
@@ -310,6 +440,11 @@
         body: multipartBody
       });
 
+      if (res.status === 401) {
+        handleAuthExpired('บันทึกเอกสารไม่สำเร็จ (401)');
+        return null;
+      }
+
       if (!res.ok) {
         const errText = await res.text();
         throw new Error(`Google Drive API error (${res.status}): ${errText}`);
@@ -320,6 +455,7 @@
       currentDocLink = file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`;
       lastSavedJson = json;
       try { localStorage.setItem(KEY_CURRENT_DOC, file.id); } catch {}
+      if (autoSaveEnabled && !autoSaveBound) setupAutoSave();
 
       emit('eoffice:cloud:saved', {
         docId: file.id,
@@ -329,17 +465,22 @@
       if (ed) ed.say(`📁 บันทึกลง Google Drive แล้ว — ${docName}`);
       return file.id;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + err.message });
-      if (ed) ed.say('❌ บันทึกลง Google Drive ไม่สำเร็จ: ' + err.message);
+      emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + (err?.message || err) });
+      if (ed) ed.say('❌ บันทึกลง Google Drive ไม่สำเร็จ: ' + (err?.message || err));
       return null;
     } finally {
       isSaving = false;
+      flushPendingSave();
     }
   }
 
   async function loadFromDrive(fileId) {
-    if (!accessToken) {
-      emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนเปิดไฟล์' });
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถเปิดไฟล์จาก Google Drive ได้');
+      } else {
+        emit('eoffice:cloud:error', { message: 'กรุณาล็อกอิน Google Drive ก่อนเปิดไฟล์' });
+      }
       return null;
     }
     emit('eoffice:cloud:loading', {});
@@ -349,6 +490,10 @@
       const metaRes = await fetch(`${DRIVE_API}/files/${fileId}?fields=id,name,webViewLink`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (metaRes.status === 401) {
+        handleAuthExpired('เปิดไฟล์ไม่สำเร็จ (401)');
+        return null;
+      }
       if (!metaRes.ok) throw new Error('ไม่พบไฟล์นี้ใน Google Drive');
       const meta = await metaRes.json();
 
@@ -356,16 +501,23 @@
       const contentRes = await fetch(`${DRIVE_API}/files/${fileId}?alt=media`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (contentRes.status === 401) {
+        handleAuthExpired('ดาวน์โหลดเนื้อหาไฟล์ไม่สำเร็จ (401)');
+        return null;
+      }
       if (!contentRes.ok) throw new Error('ไม่สามารถดาวน์โหลดเนื้อหาไฟล์ได้');
       const data = await contentRes.json();
 
-      if (!data || !data.pages) throw new Error('รูปแบบเอกสาร E-Office ไม่ถูกต้อง');
+      if (!data || !Array.isArray(data.pages)) throw new Error('รูปแบบเอกสาร E-Office ไม่ถูกต้อง');
+
+      if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+      pendingSave = false;
 
       deserializeDoc(data);
 
       currentDocId = fileId;
       currentDocLink = meta.webViewLink || `https://drive.google.com/file/d/${fileId}/view`;
-      lastSavedJson = JSON.stringify(data);
+      lastSavedJson = serializeDoc() || JSON.stringify(data);
       try { localStorage.setItem(KEY_CURRENT_DOC, fileId); } catch {}
 
       if (autoSaveEnabled) setupAutoSave();
@@ -378,20 +530,30 @@
       if (ed) ed.say(`📂 เปิดเอกสารจาก Google Drive สำเร็จ — ${meta.name}`);
       return data;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + err.message });
-      if (ed) ed.say('❌ เปิดจาก Google Drive ไม่สำเร็จ: ' + err.message);
+      emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+      if (ed) ed.say('❌ เปิดจาก Google Drive ไม่สำเร็จ: ' + (err?.message || err));
       return null;
     }
   }
 
   async function listDriveDocs() {
-    if (!accessToken) return [];
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถโหลดรายการไฟล์จาก Google Drive ได้');
+      }
+      return [];
+    }
     try {
       const fid = await ensureFolder();
+      if (!fid) return [];
       const q = encodeURIComponent(`'${fid}' in parents and trashed = false`);
       const res = await fetch(`${DRIVE_API}/files?q=${q}&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,size,webViewLink)`, {
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('โหลดรายการไฟล์ไม่สำเร็จ (401)');
+        return [];
+      }
       if (!res.ok) throw new Error('ไม่สามารถอ่านรายการไฟล์ได้');
       const data = await res.json();
       const files = (data.files || []).map(f => ({
@@ -405,18 +567,27 @@
       emit('eoffice:cloud:list', { docs: files, folderLink });
       return files;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + err.message });
+      emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
       return [];
     }
   }
 
   async function deleteDriveDoc(fileId) {
-    if (!accessToken) return false;
+    if (!isTokenValid()) {
+      if (accessToken || user) {
+        handleAuthExpired('ไม่สามารถลบไฟล์ใน Google Drive ได้');
+      }
+      return false;
+    }
     try {
       const res = await fetch(`${DRIVE_API}/files/${fileId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${accessToken}` }
       });
+      if (res.status === 401) {
+        handleAuthExpired('ลบไฟล์ไม่สำเร็จ (401)');
+        return false;
+      }
       if (!res.ok && res.status !== 404) throw new Error('ลบไฟล์ไม่สำเร็จ');
 
       if (currentDocId === fileId) {
@@ -429,7 +600,7 @@
       await listDriveDocs();
       return true;
     } catch (err) {
-      emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + err.message });
+      emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
       return false;
     }
   }
@@ -489,12 +660,17 @@
         if (ed) ed.say('⚙️ กรุณาใส่ Google Client ID ก่อนเข้าสู่ระบบ');
         return false;
       }
-      if (!tokenClient) await initGIS();
-      if (tokenClient) {
-        tokenClient.requestAccessToken({ prompt: 'select_account' });
-        return true;
+      try {
+        if (!tokenClient) await initGIS();
+        if (tokenClient) {
+          tokenClient.requestAccessToken({ prompt: 'select_account' });
+          return true;
+        }
+        return false;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'ล็อกอินไม่สำเร็จ: ' + (err?.message || err) });
+        return false;
       }
-      return false;
     } else {
       if (!fbInitialized && !(await initFirebase())) {
         emit('eoffice:cloud:need-config', { provider: 'firebase' });
@@ -514,10 +690,35 @@
     }
   }
 
+  async function refreshToken() {
+    if (provider !== 'gdrive') return false;
+    const clientId = getGdriveClientId();
+    if (!clientId) {
+      emit('eoffice:cloud:need-config', { provider: 'gdrive' });
+      if (ed) ed.say('⚙️ กรุณาใส่ Google Client ID ก่อนเข้าสู่ระบบ');
+      return false;
+    }
+    try {
+      if (!tokenClient) await initGIS();
+      if (tokenClient) {
+        tokenClient.requestAccessToken({ prompt: '' });
+        return true;
+      }
+      return false;
+    } catch (err) {
+      emit('eoffice:cloud:error', { message: 'ต่ออายุสิทธิ์ไม่สำเร็จ: ' + (err?.message || err) });
+      return false;
+    }
+  }
+
   async function signOut() {
     teardownAutoSave();
+    pendingSave = false;
     currentDocId = null;
     currentDocLink = null;
+    folderId = null;
+    folderLink = null;
+    lastSavedJson = '';
     user = null;
     try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
 
@@ -544,25 +745,42 @@
       return saveToDrive(options);
     } else {
       if (!user) { emit('eoffice:cloud:error', { message: 'กรุณาล็อกอินก่อนบันทึก' }); return null; }
-      const json = serializeDoc();
-      if (!json) return null;
-      const now = firebase.firestore.FieldValue.serverTimestamp();
-      const name = ed.docName() || 'เอกสารไม่มีชื่อ';
-      const docData = { uid: user.uid, ownerName: user.name, name, content: json, updatedAt: now };
-      let docId = options.docId || currentDocId;
-      if (docId) {
-        await db.collection(FIREBASE_COLLECTION).doc(docId).set(docData, { merge: true });
-      } else {
-        docData.createdAt = now;
-        const newDoc = await db.collection(FIREBASE_COLLECTION).add(docData);
-        docId = newDoc.id;
+      if (isSaving) {
+        pendingSave = true;
+        return currentDocId;
       }
-      currentDocId = docId;
-      lastSavedJson = json;
-      try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
-      emit('eoffice:cloud:saved', { docId, name });
-      if (ed) ed.say(`☁️ บันทึกลง Firebase แล้ว — ${name}`);
-      return docId;
+      isSaving = true;
+      emit('eoffice:cloud:saving', {});
+      try {
+        if (!db) throw new Error('ยังไม่ได้เชื่อมต่อฐานข้อมูล Firebase');
+        const json = serializeDoc();
+        if (!json) throw new Error('ไม่สามารถอ่านเนื้อหาเอกสารได้');
+        const now = firebase.firestore.FieldValue.serverTimestamp();
+        const name = (ed?.docName() || 'เอกสารไม่มีชื่อ').trim();
+        const docData = { uid: user.uid, ownerName: user.name, name, content: json, updatedAt: now };
+        let docId = options.docId || currentDocId;
+        if (docId) {
+          await db.collection(FIREBASE_COLLECTION).doc(docId).set(docData, { merge: true });
+        } else {
+          docData.createdAt = now;
+          const newDoc = await db.collection(FIREBASE_COLLECTION).add(docData);
+          docId = newDoc.id;
+        }
+        currentDocId = docId;
+        lastSavedJson = json;
+        try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
+        if (autoSaveEnabled && !autoSaveBound) setupAutoSave();
+        emit('eoffice:cloud:saved', { docId, name });
+        if (ed) ed.say(`☁️ บันทึกลง Firebase แล้ว — ${name}`);
+        return docId;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'บันทึกไม่สำเร็จ: ' + (err?.message || err) });
+        if (ed) ed.say('❌ บันทึกลง Firebase ไม่สำเร็จ: ' + (err?.message || err));
+        return null;
+      } finally {
+        isSaving = false;
+        flushPendingSave();
+      }
     }
   }
 
@@ -570,21 +788,28 @@
     if (provider === 'gdrive') {
       return loadFromDrive(docId);
     } else {
-      if (!fbInitialized && !(await initFirebase())) return null;
-      emit('eoffice:cloud:loading', {});
-      const snap = await db.collection(FIREBASE_COLLECTION).doc(docId).get();
-      if (!snap.exists) { emit('eoffice:cloud:error', { message: 'ไม่พบเอกสารนี้' }); return null; }
-      const data = snap.data();
-      let doc;
-      try { doc = JSON.parse(data.content); } catch { doc = null; }
-      if (!doc) return null;
-      deserializeDoc(doc);
-      currentDocId = docId;
-      lastSavedJson = data.content;
-      try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
-      if (autoSaveEnabled) setupAutoSave();
-      emit('eoffice:cloud:loaded', { docId, name: data.name });
-      return doc;
+      try {
+        if (!fbInitialized && !(await initFirebase())) return null;
+        emit('eoffice:cloud:loading', {});
+        const snap = await db.collection(FIREBASE_COLLECTION).doc(docId).get();
+        if (!snap.exists) { emit('eoffice:cloud:error', { message: 'ไม่พบเอกสารนี้' }); return null; }
+        const data = snap.data();
+        let doc;
+        try { doc = JSON.parse(data.content); } catch { doc = null; }
+        if (!doc) { emit('eoffice:cloud:error', { message: 'รูปแบบเอกสารไม่ถูกต้อง' }); return null; }
+        if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+        pendingSave = false;
+        deserializeDoc(doc);
+        currentDocId = docId;
+        lastSavedJson = serializeDoc() || data.content;
+        try { localStorage.setItem(KEY_CURRENT_DOC, docId); } catch {}
+        if (autoSaveEnabled) setupAutoSave();
+        emit('eoffice:cloud:loaded', { docId, name: data.name });
+        return doc;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'เปิดไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return null;
+      }
     }
   }
 
@@ -593,21 +818,26 @@
       return listDriveDocs();
     } else {
       if (!user || !db) return [];
-      const snap = await db.collection(FIREBASE_COLLECTION)
-        .where('uid', '==', user.uid)
-        .orderBy('updatedAt', 'desc')
-        .get();
-      const docs = snap.docs.map(d => {
-        const item = d.data();
-        return {
-          id: d.id,
-          name: item.name,
-          updatedAt: item.updatedAt ? item.updatedAt.toDate() : new Date(),
-          size: (item.content || '').length
-        };
-      });
-      emit('eoffice:cloud:list', { docs });
-      return docs;
+      try {
+        const snap = await db.collection(FIREBASE_COLLECTION)
+          .where('uid', '==', user.uid)
+          .orderBy('updatedAt', 'desc')
+          .get();
+        const docs = snap.docs.map(d => {
+          const item = d.data();
+          return {
+            id: d.id,
+            name: item.name,
+            updatedAt: item.updatedAt ? item.updatedAt.toDate() : new Date(),
+            size: (item.content || '').length
+          };
+        });
+        emit('eoffice:cloud:list', { docs });
+        return docs;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'โหลดรายการไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return [];
+      }
     }
   }
 
@@ -616,18 +846,25 @@
       return deleteDriveDoc(docId);
     } else {
       if (!db) return false;
-      await db.collection(FIREBASE_COLLECTION).doc(docId).delete();
-      if (currentDocId === docId) {
-        currentDocId = null;
-        try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
+      try {
+        await db.collection(FIREBASE_COLLECTION).doc(docId).delete();
+        if (currentDocId === docId) {
+          currentDocId = null;
+          try { localStorage.removeItem(KEY_CURRENT_DOC); } catch {}
+        }
+        emit('eoffice:cloud:deleted', { docId });
+        await listMyDocs();
+        return true;
+      } catch (err) {
+        emit('eoffice:cloud:error', { message: 'ลบไฟล์ไม่สำเร็จ: ' + (err?.message || err) });
+        return false;
       }
-      emit('eoffice:cloud:deleted', { docId });
-      await listMyDocs();
-      return true;
     }
   }
 
   async function newCloudDoc() {
+    if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
+    pendingSave = false;
     currentDocId = null;
     currentDocLink = null;
     lastSavedJson = '';
@@ -638,29 +875,66 @@
 
   // ================= Auto-save (Debounce 3s) =================
   function scheduleCloudSave() {
-    if (!autoSaveEnabled || !currentDocId || !user || isSaving) return;
+    if (isLoadingDoc || !autoSaveEnabled || !currentDocId || !user) return;
+    if (isSaving) {
+      pendingSave = true;
+      return;
+    }
     if (autoSaveTimer) clearTimeout(autoSaveTimer);
     autoSaveTimer = setTimeout(async () => {
+      autoSaveTimer = null;
+      if (isSaving) {
+        pendingSave = true;
+        return;
+      }
+      if (provider === 'gdrive' && !accessToken) return;
       const json = serializeDoc();
       if (json && json !== lastSavedJson) await saveToCloud();
     }, AUTOSAVE_DELAY);
   }
 
+  function handleVisibilityChange() {
+    if (document.visibilityState !== 'hidden') return;
+    if (!autoSaveEnabled || !autoSaveTimer || !currentDocId || !user) return;
+    if (provider === 'gdrive' && !isTokenValid()) return;
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
+    if (isSaving) {
+      pendingSave = true;
+      return;
+    }
+    const json = serializeDoc();
+    if (json && json !== lastSavedJson) {
+      saveToCloud().catch(() => {});
+    }
+  }
+
   function setupAutoSave() {
     teardownAutoSave();
-    if (!ed || !ed.quill) return;
-    ed.quill.on('text-change', scheduleCloudSave);
+    if (!ed && window.eofficeEditor) ed = window.eofficeEditor;
+    if (!ed) return;
+    if (ed.quill) ed.quill.on('text-change', scheduleCloudSave);
+    document.addEventListener('eoffice:doc-changed', scheduleCloudSave);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    autoSaveBound = true;
   }
 
   function teardownAutoSave() {
     if (autoSaveTimer) { clearTimeout(autoSaveTimer); autoSaveTimer = null; }
     if (ed?.quill) ed.quill.off('text-change', scheduleCloudSave);
+    document.removeEventListener('eoffice:doc-changed', scheduleCloudSave);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    autoSaveBound = false;
   }
 
   function setAutoSave(enabled) {
     autoSaveEnabled = !!enabled;
     try { localStorage.setItem(KEY_AUTOSAVE, enabled ? '1' : '0'); } catch {}
-    if (enabled && currentDocId) setupAutoSave(); else teardownAutoSave();
+    if (enabled && currentDocId) setupAutoSave();
+    else {
+      pendingSave = false;
+      teardownAutoSave();
+    }
     emit('eoffice:cloud:autosave', { enabled: autoSaveEnabled });
   }
 
@@ -673,7 +947,7 @@
     if (!target) return;
 
     const doLoad = async () => {
-      if (provider === 'gdrive' && accessToken) {
+      if (provider === 'gdrive' && isTokenValid()) {
         await loadFromDrive(target);
       } else if (provider === 'firebase') {
         if (!fbInitialized) await initFirebase();
@@ -718,6 +992,8 @@
     // Auth
     signIn,
     signOut,
+    refreshToken,
+    isTokenValid,
     getUser: () => user,
 
     // Document CRUD
@@ -740,6 +1016,7 @@
     // Auto-save
     scheduleCloudSave,
     setupAutoSave,
+    teardownAutoSave,
     setAutoSave,
     getAutoSave: () => autoSaveEnabled,
 

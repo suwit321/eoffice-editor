@@ -132,7 +132,7 @@
     },
     {
       id: 'T13', key: 'letterspacing', label: 'ช่องไฟตัวอักษร 0.1 em', short: 'ช่องไฟตัวอักษร', props: ['letter-spacing'], used: h => /letter-spacing/i.test(h),
-      impact: 'การปรับช่องไฟเพื่อดึงคำโดดหรือลดการยืดจะไม่มีผล',
+      impact: 'การปรับช่องไฟเพื่อดึงคำโดดหรือลดการยืดจะไม่มีผล (แอปจะช่วยแปลงช่องไฟแคบเป็นบีบฟอนต์ 15.8–15.9 pt ให้อัตโนมัติ)',
       html: `<p><span style="letter-spacing:0.1em">[T13] ช่องไฟกว้างหนึ่งในสิบ</span></p>`,
       check: b => { const v = styleOf(b, 'letter-spacing'); if (!v || /^(normal|0(px|em)?)$/i.test(v)) return lost('ไม่มี letter-spacing'); return ok(v); },
     },
@@ -305,15 +305,33 @@
   // โปรไฟล์การส่งออกจากผลทดสอบ (ใช้ตั้ง ed.setExportProfile)
   const profileOf = results => {
     const st = Object.fromEntries((results || []).map(r => [r.id, r.state]));
-    return { stripWJ: !!st.T15 && st.T15 !== 'ok', tabsAsSpaces: !!st.T17 && st.T17 !== 'ok' };
+    return {
+      stripWJ: !!st.T15 && st.T15 !== 'ok',
+      tabsAsSpaces: !!st.T17 && st.T17 !== 'ok',
+      safeFontFallback: !!st.T13 && st.T13 !== 'ok',
+    };
   };
   // ฟีเจอร์ที่เอกสาร (HTML ที่ส่งออก) ใช้อยู่ แต่ e-Office จะไม่รองรับ — ใช้เป็นคำเตือนตอนคัดลอก
-  // (Word Joiner กับแท็บมีวิธีสำรองในตัวส่งออกอยู่แล้ว จึงไม่ต้องเตือน)
-  const adviceFor = (results, html) => (results || [])
-    .filter(r => r.state !== 'ok' && r.state !== 'missing')
-    .map(r => ({ r, p: PROBES.find(p => p.id === r.id) }))
-    .filter(({ p }) => p && !p.wj && !p.tab && (p.used ? p.used(html) : true))
-    .map(({ r }) => r.short || r.label);
+  // (Word Joiner กับแท็บมีวิธีสำรองในตัวส่งออกอยู่แล้ว ส่วนช่องไฟแคบมีตัวช่วยบีบฟอนต์ 15.8–15.9 pt สำรองเมื่อเปิด safeFontFallback)
+  const adviceFor = (results, html, profile) => {
+    const st = Object.fromEntries((results || []).map(r => [r.id, r.state]));
+    const prof = profile || profileOf(results);
+    const fontSizeOk = !st.T10 || st.T10 === 'ok';
+    const hasPositiveLS = [...String(html || '').matchAll(/(?:^|[;"'\s])letter-spacing\s*:\s*([^;"']+)/gi)]
+      .some(([, val]) => {
+        const n = parseFloat(val);
+        return Number.isFinite(n) && n > 0;
+      });
+    return (results || [])
+      .filter(r => r.state !== 'ok' && r.state !== 'missing')
+      .map(r => ({ r, p: PROBES.find(p => p.id === r.id) }))
+      .filter(({ r, p }) => {
+        if (!p || p.wj || p.tab) return false;
+        if (r.id === 'T13' && prof.safeFontFallback && fontSizeOk && !hasPositiveLS) return false;
+        return p.used ? p.used(html) : true;
+      })
+      .map(({ r }) => r.short || r.label);
+  };
 
   window.eofficePasteTest = { PROBES, buildHtml, buildText, analyze, simulate, profileOf, adviceFor };
 })();
